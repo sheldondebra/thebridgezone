@@ -1,4 +1,4 @@
-import { Instagram, Facebook, Twitter, Mail, MapPin, Phone } from 'lucide-react';
+import { Instagram, Mail, MapPin, Phone } from 'lucide-react';
 import logo from '@/assets/logo.png';
 
 const footerLinks = {
@@ -23,9 +23,7 @@ const footerLinks = {
 };
 
 const socialLinks = [
-  { icon: Instagram, href: 'https://www.instagram.com/thebridgezone', label: 'Instagram' },
-  { icon: Facebook, href: '#', label: 'Facebook' },
-  { icon: Twitter, href: '#', label: 'Twitter' },
+  { icon: Instagram, href: 'https://www.instagram.com/thebridgezone/?igsh=emN2NXBlNDN0c2Nm', label: 'Instagram' },
 ];
 
 const Footer = () => {
@@ -40,7 +38,7 @@ const Footer = () => {
               <img
                 src={logo}
                 alt="The BridgeZone Foundation"
-                className="h-14 w-14 object-contain"
+                className="h-14 w-14 object-contain mix-blend-multiply"
               />
               <div>
                 <span className="font-playfair font-bold text-xl block">
@@ -112,7 +110,8 @@ const Footer = () => {
               <li className="flex items-start gap-3">
                 <MapPin className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
                 <span className="font-montserrat text-sm text-secondary-foreground/70">
-                  Los Angeles, California<br />
+                  Ampomah House 1220<br />
+                  Olusegun Obasanjo Way<br />
                   Accra, Ghana
                 </span>
               </li>
@@ -128,10 +127,10 @@ const Footer = () => {
               <li className="flex items-center gap-3">
                 <Phone className="w-5 h-5 text-primary flex-shrink-0" />
                 <a
-                  href="tel:+1234567890"
+                  href="tel:+23323345559"
                   className="font-montserrat text-sm text-secondary-foreground/70 hover:text-primary transition-colors duration-300"
                 >
-                  +1 (323) 555-0100
+                  +233 23345559
                 </a>
               </li>
             </ul>
