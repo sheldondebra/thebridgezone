@@ -38,7 +38,7 @@ const Footer = () => {
               <img
                 src={logo}
                 alt="The BridgeZone Foundation"
-                className="h-14 w-14 object-contain mix-blend-multiply"
+                className="h-14 w-14 object-contain"
               />
               <div>
                 <span className="font-playfair font-bold text-xl block">

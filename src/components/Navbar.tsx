@@ -37,7 +37,7 @@ const Navbar = () => {
           <img
             src={logo}
             alt="The BridgeZone Foundation"
-            className="h-12 w-12 object-contain transition-transform duration-300 group-hover:scale-110 mix-blend-multiply"
+            className="h-12 w-12 object-contain transition-transform duration-300 group-hover:scale-110"
           />
           <div className="hidden sm:block">
             <span className={`font-playfair font-bold text-lg transition-colors duration-300 ${
