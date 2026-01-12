@@ -11,7 +11,7 @@ import gallery5 from '@/assets/gallery-5.png';
 import gallery6 from '@/assets/gallery-6.png';
 import gallery7 from '@/assets/gallery-7.png';
 
-// New event images
+// New event images - Batch 1
 import eventDiasporaDinner from '@/assets/event-diaspora-dinner.jpg';
 import eventGroupNetworking from '@/assets/event-group-networking.jpg';
 import eventKenteCouple from '@/assets/event-kente-couple.jpg';
@@ -22,6 +22,18 @@ import eventAkwaabaGroup from '@/assets/event-akwaaba-group.jpg';
 import eventLeadersFist from '@/assets/event-leaders-fist.jpg';
 import eventHolidayGroup from '@/assets/event-holiday-group.jpg';
 import eventAirportWelcome from '@/assets/event-airport-welcome.jpg';
+
+// New event images - Batch 2
+import eventSmileSuit from '@/assets/event-smile-suit.jpg';
+import eventOfficeMeeting from '@/assets/event-office-meeting.jpg';
+import eventRestaurantMeeting from '@/assets/event-restaurant-meeting.jpg';
+import eventGalaSelfie from '@/assets/event-gala-selfie.jpg';
+import eventGalaHandshake from '@/assets/event-gala-handshake.jpg';
+import eventConferenceVip from '@/assets/event-conference-vip.jpg';
+import eventBeachPalms from '@/assets/event-beach-palms.jpg';
+import eventWhiteParty from '@/assets/event-white-party.jpg';
+import eventLobbyGreeting from '@/assets/event-lobby-greeting.jpg';
+import eventParkingChat from '@/assets/event-parking-chat.jpg';
 
 const images = [
   { src: eventDiasporaDinner, alt: 'Dinner with Diaspora event' },
@@ -34,6 +46,18 @@ const images = [
   { src: eventLeadersFist, alt: 'Leaders unity gesture' },
   { src: eventHolidayGroup, alt: 'Holiday gathering with partners' },
   { src: eventAirportWelcome, alt: 'Airport welcome ceremony' },
+  // Batch 2
+  { src: eventSmileSuit, alt: 'Smiling guest in formal attire' },
+  { src: eventOfficeMeeting, alt: 'Office meeting with international partner' },
+  { src: eventRestaurantMeeting, alt: 'Restaurant meeting with delegate' },
+  { src: eventGalaSelfie, alt: 'Gala event selfie' },
+  { src: eventGalaHandshake, alt: 'Formal handshake at gala' },
+  { src: eventConferenceVip, alt: 'VIP delegates at conference' },
+  { src: eventBeachPalms, alt: 'Beach gathering under palm trees' },
+  { src: eventWhiteParty, alt: 'White party celebration' },
+  { src: eventLobbyGreeting, alt: 'Lobby greeting with community elder' },
+  { src: eventParkingChat, alt: 'Casual conversation with partners' },
+  // Original gallery
   { src: gallery1, alt: 'Community meeting with leaders' },
   { src: gallery2, alt: 'Cultural exchange event' },
   { src: gallery3, alt: 'Award ceremony' },

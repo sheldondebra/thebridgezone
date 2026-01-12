@@ -1,6 +1,6 @@
 import { ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import eventHolidayGroup from '@/assets/event-holiday-group.jpg';
+import communityMeetingEdited from '@/assets/community-meeting-edited.jpg';
 import founderImage from '@/assets/founder.png';
 
 const About = () => {
@@ -25,7 +25,7 @@ const About = () => {
           <div className="relative">
             <div className="relative rounded-2xl overflow-hidden">
               <img
-                src={eventHolidayGroup}
+                src={communityMeetingEdited}
                 alt="Bridge Zone community gathering"
                 className="w-full h-[400px] lg:h-[480px] object-cover object-center"
               />
