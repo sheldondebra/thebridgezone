@@ -49,7 +49,7 @@ const Hero = () => {
         <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center min-h-screen py-28 lg:py-20">
           
           {/* Text Content */}
-          <div className="order-2 lg:order-1 text-center lg:text-left">
+          <div className="order-1 text-center lg:text-left">
             {/* Badge */}
             <div 
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 mb-6 opacity-0 animate-fade-in-up"
@@ -147,7 +147,7 @@ const Hero = () => {
 
           {/* Founder Image */}
           <div 
-            className="order-1 lg:order-2 flex justify-center lg:justify-end opacity-0 animate-fade-in-up"
+            className="order-2 flex justify-center lg:justify-end opacity-0 animate-fade-in-up"
             style={{ animationDelay: '150ms', animationFillMode: 'forwards' }}
           >
             <div 
