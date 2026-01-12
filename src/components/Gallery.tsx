@@ -59,6 +59,18 @@ import eventKenteDress from '@/assets/event-kente-dress.jpg';
 import eventHighlifeLaunch from '@/assets/event-highlife-launch.jpg';
 import eventTeamSeven from '@/assets/event-team-seven.jpg';
 
+// New event images - Batch 5
+import eventAirportDance from '@/assets/event-airport-dance.jpg';
+import eventAirportCrowd from '@/assets/event-airport-crowd.jpg';
+import eventBlueSuitHandshake from '@/assets/event-blue-suit-handshake.jpg';
+import eventAkwaabaLarge from '@/assets/event-akwaaba-large.jpg';
+import eventFistPump from '@/assets/event-fist-pump.jpg';
+import eventHolidayTree from '@/assets/event-holiday-tree.jpg';
+import eventAirportKenteDance from '@/assets/event-airport-kente-dance.jpg';
+import eventBeardedSmile from '@/assets/event-bearded-smile.jpg';
+import eventWelcomeHug from '@/assets/event-welcome-hug.jpg';
+import eventOfficeDuo from '@/assets/event-office-duo.jpg';
+
 const images = [
   { src: eventDiasporaDinner, alt: 'Dinner with Diaspora event' },
   { src: eventGroupNetworking, alt: 'Group networking at cultural event' },
@@ -103,6 +115,17 @@ const images = [
   { src: eventKenteDress, alt: 'Elegant Kente dress at event' },
   { src: eventHighlifeLaunch, alt: 'Highlife music launch' },
   { src: eventTeamSeven, alt: 'Team photo with officials' },
+  // Batch 5
+  { src: eventAirportDance, alt: 'Traditional dance welcome at airport' },
+  { src: eventAirportCrowd, alt: 'Airport reception with delegates' },
+  { src: eventBlueSuitHandshake, alt: 'Formal greeting between leaders' },
+  { src: eventAkwaabaLarge, alt: 'Large group at Akwaaba welcome sign' },
+  { src: eventFistPump, alt: 'Fist pump celebration with partner' },
+  { src: eventHolidayTree, alt: 'Holiday gathering with Christmas tree' },
+  { src: eventAirportKenteDance, alt: 'Kente dancers welcoming at airport' },
+  { src: eventBeardedSmile, alt: 'Smiling professional at event' },
+  { src: eventWelcomeHug, alt: 'Warm welcome embrace at airport' },
+  { src: eventOfficeDuo, alt: 'Office meeting with international partner' },
   // Original gallery
   { src: gallery1, alt: 'Community meeting with leaders' },
   { src: gallery2, alt: 'Cultural exchange event' },
