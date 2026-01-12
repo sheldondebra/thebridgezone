@@ -17,7 +17,6 @@ const tourPackages = [
     description: 'Take guided trips to historical sites, including slave castles, ancestral villages, and other landmarks that tell the story of Africa\'s rich past.',
     icon: MapPin,
     highlights: ['Cape Coast Castle', 'Elmina Castle', 'Ancestral villages', 'Historical landmarks'],
-    duration: '7-10 Days',
     color: 'from-primary to-primary/60',
   },
   {
@@ -25,7 +24,6 @@ const tourPackages = [
     description: 'Engage directly with Africa\'s vibrant cultures by participating in festivals, traditional ceremonies, and community gatherings that foster authentic experiences.',
     icon: Music,
     highlights: ['Traditional festivals', 'Sacred ceremonies', 'Community gatherings', 'Local cuisine experiences'],
-    duration: '5-14 Days',
     color: 'from-highlight to-highlight/60',
   },
   {
@@ -33,7 +31,6 @@ const tourPackages = [
     description: 'Customized travel packages designed for individuals and families seeking to reconnect with their African roots and heritage in meaningful ways.',
     icon: Heart,
     highlights: ['Family tracing services', 'Naming ceremonies', 'Chief welcomes', 'DNA heritage matching'],
-    duration: '7-21 Days',
     color: 'from-accent to-accent/60',
   },
   {
@@ -41,7 +38,6 @@ const tourPackages = [
     description: 'Connect with opportunities in Ghana and across Africa. Meet entrepreneurs, explore real estate, and discover investment possibilities.',
     icon: Home,
     highlights: ['Investment opportunities', 'Business networking', 'Real estate tours', 'Government meetings'],
-    duration: '5-7 Days',
     color: 'from-ghana-gold to-primary',
   },
 ];
@@ -171,15 +167,9 @@ const Tourism = () => {
                       <div className={`w-12 h-12 bg-gradient-to-br ${tour.color} rounded-xl flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300`}>
                         <tour.icon className="w-6 h-6 text-white" />
                       </div>
-                      <div>
-                        <h3 className="font-playfair text-xl font-bold text-foreground">
-                          {tour.title}
-                        </h3>
-                        <p className="font-montserrat text-xs text-muted-foreground flex items-center gap-1">
-                          <Calendar className="w-3 h-3" />
-                          {tour.duration}
-                        </p>
-                      </div>
+                      <h3 className="font-playfair text-xl font-bold text-foreground">
+                        {tour.title}
+                      </h3>
                     </div>
                     
                     <p className="font-montserrat text-muted-foreground mb-6">

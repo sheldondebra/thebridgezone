@@ -78,6 +78,17 @@ import eventBackstageTrio from '@/assets/event-backstage-trio.jpg';
 import eventBackstageDuo from '@/assets/event-backstage-duo.jpg';
 import eventHallwayPair from '@/assets/event-hallway-pair.jpg';
 import eventForbesSign from '@/assets/event-forbes-sign.jpg';
+// Batch 9
+import eventEmbassyDuo from '@/assets/event-embassy-duo.jpg';
+import eventEmbassyGroup from '@/assets/event-embassy-group.jpg';
+import eventHotelLobby from '@/assets/event-hotel-lobby.jpg';
+import eventAirportArrivals from '@/assets/event-airport-arrivals.jpg';
+import eventRestaurantGroup from '@/assets/event-restaurant-group.jpg';
+import eventAkwaabaNight from '@/assets/event-akwaaba-night.jpg';
+import eventLibraryVisit from '@/assets/event-library-visit.jpg';
+import eventTogaHandshake from '@/assets/event-toga-handshake.jpg';
+import eventKenteCasual from '@/assets/event-kente-casual.jpg';
+import eventKenteSelfie from '@/assets/event-kente-selfie.jpg';
 
 const images = [
   eventDiasporaDinner,
@@ -154,6 +165,17 @@ const images = [
   eventBackstageDuo,
   eventHallwayPair,
   eventForbesSign,
+  // Batch 9
+  eventEmbassyDuo,
+  eventEmbassyGroup,
+  eventHotelLobby,
+  eventAirportArrivals,
+  eventRestaurantGroup,
+  eventAkwaabaNight,
+  eventLibraryVisit,
+  eventTogaHandshake,
+  eventKenteCasual,
+  eventKenteSelfie,
 ];
 
 const Gallery = () => {
