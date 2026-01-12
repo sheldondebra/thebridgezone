@@ -32,7 +32,7 @@ const teamMembers = [
     role: 'Director of International Affairs & Head of Fundraising',
     bio: 'Spearheading our international partnerships and fundraising initiatives to expand our global reach and impact. Hope leads efforts to build sustainable funding streams and cultivate relationships with donors, foundations, and international partners.',
     image: hopeSullivan,
-    imagePosition: 'object-top',
+    imagePosition: 'object-[center_25%]',
     featured: false,
   },
   {
