@@ -1,30 +1,34 @@
 import { useState } from 'react';
 import { ChevronLeft, ChevronRight, Quote } from 'lucide-react';
+import eventTraditionalDance from '@/assets/event-traditional-dance.jpg';
+import eventKenteCouple from '@/assets/event-kente-couple.jpg';
+import eventAirportWelcome from '@/assets/event-airport-welcome.jpg';
+import eventGroupNetworking from '@/assets/event-group-networking.jpg';
 
 const testimonials = [
   {
     quote: "The Homecoming Tour was a transformative experience. Reconnecting with my roots in Ghana gave me a new sense of purpose and identity. Bridge Zone truly builds bridges.",
     author: "Amara Johnson",
     role: "Diaspora Member, USA",
-    image: "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=100&h=100&fit=crop&crop=face",
+    image: eventTraditionalDance,
   },
   {
     quote: "Through the scholarship program, I was able to complete my education and now give back to my community. This organization changed the trajectory of my life.",
     author: "Kwame Asante",
     role: "Scholar & Educator, Ghana",
-    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face",
+    image: eventKenteCouple,
   },
   {
     quote: "As a partner organization, we've seen firsthand the impact of their community programs. Their commitment to sustainable development is unmatched.",
     author: "Dr. Fatima Diallo",
     role: "NGO Director, Senegal",
-    image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=100&h=100&fit=crop&crop=face",
+    image: eventAirportWelcome,
   },
   {
     quote: "The cultural preservation work being done is vital for future generations. My children now understand and appreciate their heritage like never before.",
     author: "Marcus Thompson",
     role: "Community Leader, UK",
-    image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&crop=face",
+    image: eventGroupNetworking,
   },
 ];
 

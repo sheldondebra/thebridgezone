@@ -7,7 +7,7 @@ import { Heart, Globe, Users, Target, Lightbulb, Award, ArrowRight } from 'lucid
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
 import founderImage from '@/assets/founder.png';
-import communityMeeting from '@/assets/community-meeting.png';
+import eventAkwaabaGroup from '@/assets/event-akwaaba-group.jpg';
 import heroCommunity from '@/assets/hero-community.png';
 
 const values = [
@@ -110,7 +110,7 @@ const About = () => {
               <div className="relative group">
                 <div className="absolute -inset-4 bg-gradient-to-br from-primary/20 to-accent/10 rounded-3xl blur-2xl opacity-60 group-hover:opacity-100 transition-opacity duration-500" />
                 <img
-                  src={communityMeeting}
+                  src={eventAkwaabaGroup}
                   alt="Bridge Zone community gathering"
                   className="relative rounded-2xl shadow-xl w-full object-cover aspect-[4/3] transition-transform duration-700 group-hover:scale-[1.02]"
                 />

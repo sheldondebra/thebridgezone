@@ -6,10 +6,10 @@ import FloatingElements from '@/components/FloatingElements';
 import { Plane, MapPin, Calendar, Users, Star, CheckCircle, Home, Music, Heart } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
-import ghanaVillage from '@/assets/ghana-village.png';
-import villageTour from '@/assets/village-tour.png';
-import diasporaAlliance from '@/assets/diaspora-alliance.png';
-import africaConnections from '@/assets/africa-connections.png';
+import eventAirportWelcome from '@/assets/event-airport-welcome.jpg';
+import eventDiasporaDinner from '@/assets/event-diaspora-dinner.jpg';
+import eventMusicaLaunch from '@/assets/event-musica-launch.jpg';
+import eventAkwaabaGroup from '@/assets/event-akwaaba-group.jpg';
 
 const tourPackages = [
   {
@@ -91,8 +91,8 @@ const Tourism = () => {
               <div className="relative">
                 <div className="absolute -inset-4 bg-gradient-to-br from-primary/20 to-accent/10 rounded-3xl blur-2xl" />
                 <img
-                  src={ghanaVillage}
-                  alt="Ghana village"
+                  src={eventAirportWelcome}
+                  alt="Airport welcome ceremony"
                   className="relative rounded-2xl shadow-xl w-full object-cover aspect-[4/3]"
                 />
                 <div className="absolute -bottom-6 -right-6 bg-background p-4 rounded-xl shadow-lg border border-border animate-float">
@@ -238,9 +238,9 @@ const Tourism = () => {
             
             <ScrollReveal animation="fade-left" delay={150}>
               <div className="relative">
-                <img
-                  src={villageTour}
-                  alt="Village cultural tour"
+              <img
+                  src={eventDiasporaDinner}
+                  alt="Diaspora dinner event"
                   className="rounded-2xl shadow-xl w-full object-cover aspect-[4/3]"
                 />
               </div>
@@ -284,8 +284,8 @@ const Tourism = () => {
           <ScrollReveal animation="zoom-in">
             <div className="relative rounded-3xl overflow-hidden">
               <img
-                src={africaConnections}
-                alt="Connecting cultures across the globe"
+                src={eventAkwaabaGroup}
+                alt="Akwaaba welcome group"
                 className="w-full object-cover aspect-[16/9]"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-secondary/90 via-secondary/30 to-transparent flex items-end">
@@ -306,7 +306,7 @@ const Tourism = () => {
 
       {/* Parallax CTA */}
       <ParallaxSection
-        backgroundImage={diasporaAlliance}
+        backgroundImage={eventMusicaLaunch}
         speed={0.3}
         className="py-32"
         overlayOpacity={0.7}
