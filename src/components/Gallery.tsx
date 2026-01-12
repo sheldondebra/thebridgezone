@@ -47,6 +47,18 @@ import eventPinningMoment from '@/assets/event-pinning-moment.jpg';
 import eventLtsMeeting from '@/assets/event-lts-meeting.jpg';
 import eventForbesSummit from '@/assets/event-forbes-summit.jpg';
 
+// New event images - Batch 4
+import eventYellowSweater from '@/assets/event-yellow-sweater.jpg';
+import eventLobbyGroup from '@/assets/event-lobby-group.jpg';
+import eventMissUniverseGroup from '@/assets/event-miss-universe-group.jpg';
+import eventForbesBackdrop from '@/assets/event-forbes-backdrop.jpg';
+import eventGhanaVillage from '@/assets/event-ghana-village.jpg';
+import eventDinnerDiasporaBlue from '@/assets/event-dinner-diaspora-blue.jpg';
+import eventGroupFour from '@/assets/event-group-four.jpg';
+import eventKenteDress from '@/assets/event-kente-dress.jpg';
+import eventHighlifeLaunch from '@/assets/event-highlife-launch.jpg';
+import eventTeamSeven from '@/assets/event-team-seven.jpg';
+
 const images = [
   { src: eventDiasporaDinner, alt: 'Dinner with Diaspora event' },
   { src: eventGroupNetworking, alt: 'Group networking at cultural event' },
@@ -80,6 +92,17 @@ const images = [
   { src: eventPinningMoment, alt: 'Pinning ceremony moment' },
   { src: eventLtsMeeting, alt: 'LTS business meeting with Ghana delegates' },
   { src: eventForbesSummit, alt: 'ForbesBLK Summit networking' },
+  // Batch 4
+  { src: eventYellowSweater, alt: 'Casual networking event' },
+  { src: eventLobbyGroup, alt: 'Lobby discussion with delegates' },
+  { src: eventMissUniverseGroup, alt: 'Miss Universe Ghana group photo' },
+  { src: eventForbesBackdrop, alt: 'ForbesBLK Summit photo opportunity' },
+  { src: eventGhanaVillage, alt: 'Village visit in Ghana' },
+  { src: eventDinnerDiasporaBlue, alt: 'Dinner with Diaspora gala' },
+  { src: eventGroupFour, alt: 'Group of four at cultural event' },
+  { src: eventKenteDress, alt: 'Elegant Kente dress at event' },
+  { src: eventHighlifeLaunch, alt: 'Highlife music launch' },
+  { src: eventTeamSeven, alt: 'Team photo with officials' },
   // Original gallery
   { src: gallery1, alt: 'Community meeting with leaders' },
   { src: gallery2, alt: 'Cultural exchange event' },
