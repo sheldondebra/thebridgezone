@@ -9,6 +9,7 @@ import hopeSullivan from '@/assets/hope-sullivan.jpg';
 import anneMathis from '@/assets/anne-mathis.jpg';
 import asorKyei from '@/assets/asor-kyei.jpg';
 import brightAdase from '@/assets/bright-adase.jpg';
+import jazielMensah from '@/assets/jaziel-mensah.jpg';
 
 const teamMembers = [
   {
@@ -31,6 +32,7 @@ const teamMembers = [
     role: 'Director of International Affairs & Head of Fundraising',
     bio: 'Spearheading our international partnerships and fundraising initiatives to expand our global reach and impact. Hope leads efforts to build sustainable funding streams and cultivate relationships with donors, foundations, and international partners.',
     image: hopeSullivan,
+    imagePosition: 'object-top',
     featured: false,
   },
   {
@@ -51,7 +53,7 @@ const teamMembers = [
     name: 'Jaziel Mensah',
     role: 'PR / Social Media',
     bio: 'Crafting our brand narrative and managing digital presence to connect with audiences worldwide. Jaziel creates compelling content that tells the stories of diaspora homecoming and cultural connection.',
-    image: null,
+    image: jazielMensah,
     featured: false,
   },
 ];
@@ -145,7 +147,7 @@ const Team = () => {
                       <img
                         src={member.image}
                         alt={member.name}
-                        className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-110"
+                        className={`w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 ${(member as any).imagePosition || 'object-center'}`}
                       />
                     ) : (
                       <div className="w-full h-full bg-gradient-to-br from-primary/20 via-muted to-accent/10 flex items-center justify-center">
