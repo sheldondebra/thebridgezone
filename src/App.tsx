@@ -19,6 +19,12 @@ import Blog from "./pages/Blog";
 import Contact from "./pages/Contact";
 import Donate from "./pages/Donate";
 import NotFound from "./pages/NotFound";
+import HomecomingTours from "./pages/programs/HomecomingTours";
+import EducationalPrograms from "./pages/programs/EducationalPrograms";
+import EconomicPartnerships from "./pages/programs/EconomicPartnerships";
+import CommunityBuilding from "./pages/programs/CommunityBuilding";
+import HeritagePreservation from "./pages/programs/HeritagePreservation";
+import HumanitarianOutreach from "./pages/programs/HumanitarianOutreach";
 
 const queryClient = new QueryClient();
 
@@ -37,6 +43,12 @@ const App = () => (
           <Route path="/what-we-do/tourism" element={<Tourism />} />
           <Route path="/what-we-do/charity" element={<Charity />} />
           <Route path="/what-we-do/events" element={<EventsPage />} />
+          <Route path="/programs/homecoming-tours" element={<HomecomingTours />} />
+          <Route path="/programs/educational-programs" element={<EducationalPrograms />} />
+          <Route path="/programs/economic-partnerships" element={<EconomicPartnerships />} />
+          <Route path="/programs/community-building" element={<CommunityBuilding />} />
+          <Route path="/programs/heritage-preservation" element={<HeritagePreservation />} />
+          <Route path="/programs/humanitarian-outreach" element={<HumanitarianOutreach />} />
           <Route path="/get-involved" element={<GetInvolved />} />
           <Route path="/gallery" element={<GalleryPage />} />
           <Route path="/news" element={<News />} />
