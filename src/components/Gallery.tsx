@@ -1,3 +1,8 @@
+import { useState } from 'react';
+import { X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Dialog, DialogContent } from '@/components/ui/dialog';
+
+// Original gallery images
 import gallery1 from '@/assets/gallery-1.png';
 import gallery2 from '@/assets/gallery-2.png';
 import gallery3 from '@/assets/gallery-3.png';
@@ -6,7 +11,29 @@ import gallery5 from '@/assets/gallery-5.png';
 import gallery6 from '@/assets/gallery-6.png';
 import gallery7 from '@/assets/gallery-7.png';
 
+// New event images
+import eventDiasporaDinner from '@/assets/event-diaspora-dinner.jpg';
+import eventGroupNetworking from '@/assets/event-group-networking.jpg';
+import eventKenteCouple from '@/assets/event-kente-couple.jpg';
+import eventMusicaLaunch from '@/assets/event-musica-launch.jpg';
+import eventTeamMeeting from '@/assets/event-team-meeting.jpg';
+import eventTraditionalDance from '@/assets/event-traditional-dance.jpg';
+import eventAkwaabaGroup from '@/assets/event-akwaaba-group.jpg';
+import eventLeadersFist from '@/assets/event-leaders-fist.jpg';
+import eventHolidayGroup from '@/assets/event-holiday-group.jpg';
+import eventAirportWelcome from '@/assets/event-airport-welcome.jpg';
+
 const images = [
+  { src: eventDiasporaDinner, alt: 'Dinner with Diaspora event' },
+  { src: eventGroupNetworking, alt: 'Group networking at cultural event' },
+  { src: eventKenteCouple, alt: 'Guests in traditional Kente attire' },
+  { src: eventMusicaLaunch, alt: 'Musica Highlife launch event' },
+  { src: eventTeamMeeting, alt: 'Team meeting with delegates' },
+  { src: eventTraditionalDance, alt: 'Traditional Ghanaian dance welcome' },
+  { src: eventAkwaabaGroup, alt: 'Akwaaba welcome group at airport' },
+  { src: eventLeadersFist, alt: 'Leaders unity gesture' },
+  { src: eventHolidayGroup, alt: 'Holiday gathering with partners' },
+  { src: eventAirportWelcome, alt: 'Airport welcome ceremony' },
   { src: gallery1, alt: 'Community meeting with leaders' },
   { src: gallery2, alt: 'Cultural exchange event' },
   { src: gallery3, alt: 'Award ceremony' },
@@ -17,6 +44,37 @@ const images = [
 ];
 
 const Gallery = () => {
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const [isOpen, setIsOpen] = useState(false);
+
+  const openLightbox = (index: number) => {
+    setSelectedIndex(index);
+    setIsOpen(true);
+  };
+
+  const closeLightbox = () => {
+    setIsOpen(false);
+    setSelectedIndex(null);
+  };
+
+  const goToPrevious = () => {
+    if (selectedIndex !== null) {
+      setSelectedIndex((selectedIndex - 1 + images.length) % images.length);
+    }
+  };
+
+  const goToNext = () => {
+    if (selectedIndex !== null) {
+      setSelectedIndex((selectedIndex + 1) % images.length);
+    }
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'ArrowLeft') goToPrevious();
+    if (e.key === 'ArrowRight') goToNext();
+    if (e.key === 'Escape') closeLightbox();
+  };
+
   return (
     <section id="gallery" className="py-16 bg-background">
       <div className="container mx-auto px-6">
@@ -25,22 +83,37 @@ const Gallery = () => {
           <h2 className="font-playfair text-3xl md:text-4xl font-bold text-foreground mb-3">
             Our Community in Action
           </h2>
+          <p className="font-montserrat text-muted-foreground mb-4">
+            Click any image to view the full gallery slideshow
+          </p>
           <div className="w-24 h-1 bg-gradient-to-r from-ghana-red via-ghana-gold to-ghana-green mx-auto" />
         </div>
 
-        {/* Compact Gallery Grid */}
-        <div className="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-2 md:gap-3">
+        {/* Masonry-style Gallery Grid */}
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4">
           {images.map((image, index) => (
             <div
               key={index}
-              className="group relative aspect-square overflow-hidden rounded-lg cursor-pointer"
+              onClick={() => openLightbox(index)}
+              className={`group relative overflow-hidden rounded-xl cursor-pointer transition-all duration-300 hover:shadow-2xl hover:scale-[1.02] ${
+                index % 5 === 0 ? 'row-span-2 aspect-[3/4]' : 'aspect-square'
+              }`}
             >
               <img
                 src={image.src}
                 alt={image.alt}
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-secondary/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              <div className="absolute inset-0 bg-gradient-to-t from-secondary/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              <div className="absolute bottom-0 left-0 right-0 p-3 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                <p className="font-montserrat text-xs text-white truncate">{image.alt}</p>
+              </div>
+              {/* Click indicator */}
+              <div className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                <svg className="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
+                </svg>
+              </div>
             </div>
           ))}
         </div>
@@ -60,6 +133,79 @@ const Gallery = () => {
           </a>
         </div>
       </div>
+
+      {/* Lightbox Modal */}
+      <Dialog open={isOpen} onOpenChange={setIsOpen}>
+        <DialogContent 
+          className="max-w-[95vw] max-h-[95vh] p-0 bg-black/95 border-none"
+          onKeyDown={handleKeyDown}
+        >
+          {selectedIndex !== null && (
+            <div className="relative flex items-center justify-center h-[90vh]">
+              {/* Close Button */}
+              <button
+                onClick={closeLightbox}
+                className="absolute top-4 right-4 z-50 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors"
+                aria-label="Close gallery"
+              >
+                <X className="w-6 h-6 text-white" />
+              </button>
+
+              {/* Previous Button */}
+              <button
+                onClick={goToPrevious}
+                className="absolute left-4 z-50 w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors"
+                aria-label="Previous image"
+              >
+                <ChevronLeft className="w-8 h-8 text-white" />
+              </button>
+
+              {/* Image */}
+              <div className="flex flex-col items-center max-w-full max-h-full px-16">
+                <img
+                  src={images[selectedIndex].src}
+                  alt={images[selectedIndex].alt}
+                  className="max-h-[80vh] max-w-full object-contain rounded-lg"
+                />
+                <p className="mt-4 font-montserrat text-white/80 text-center">
+                  {images[selectedIndex].alt}
+                </p>
+                <p className="mt-2 font-montserrat text-white/50 text-sm">
+                  {selectedIndex + 1} of {images.length}
+                </p>
+              </div>
+
+              {/* Next Button */}
+              <button
+                onClick={goToNext}
+                className="absolute right-4 z-50 w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors"
+                aria-label="Next image"
+              >
+                <ChevronRight className="w-8 h-8 text-white" />
+              </button>
+
+              {/* Thumbnail Strip */}
+              <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 overflow-x-auto max-w-[80vw] p-2 bg-black/50 rounded-lg">
+                {images.map((image, index) => (
+                  <button
+                    key={index}
+                    onClick={() => setSelectedIndex(index)}
+                    className={`flex-shrink-0 w-12 h-12 rounded overflow-hidden transition-all ${
+                      index === selectedIndex ? 'ring-2 ring-primary scale-110' : 'opacity-50 hover:opacity-100'
+                    }`}
+                  >
+                    <img
+                      src={image.src}
+                      alt={image.alt}
+                      className="w-full h-full object-cover"
+                    />
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
     </section>
   );
 };
