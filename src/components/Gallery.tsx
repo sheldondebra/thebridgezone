@@ -35,6 +35,18 @@ import eventWhiteParty from '@/assets/event-white-party.jpg';
 import eventLobbyGreeting from '@/assets/event-lobby-greeting.jpg';
 import eventParkingChat from '@/assets/event-parking-chat.jpg';
 
+// New event images - Batch 3
+import eventCoupleOutdoor from '@/assets/event-couple-outdoor.jpg';
+import eventTourismAwards from '@/assets/event-tourism-awards.jpg';
+import eventMissGhana from '@/assets/event-miss-ghana.jpg';
+import eventUsbankKente from '@/assets/event-usbank-kente.jpg';
+import eventUsbankDuo from '@/assets/event-usbank-duo.jpg';
+import eventUsbankPartners from '@/assets/event-usbank-partners.jpg';
+import eventPinningCeremony from '@/assets/event-pinning-ceremony.jpg';
+import eventPinningMoment from '@/assets/event-pinning-moment.jpg';
+import eventLtsMeeting from '@/assets/event-lts-meeting.jpg';
+import eventForbesSummit from '@/assets/event-forbes-summit.jpg';
+
 const images = [
   { src: eventDiasporaDinner, alt: 'Dinner with Diaspora event' },
   { src: eventGroupNetworking, alt: 'Group networking at cultural event' },
@@ -57,6 +69,17 @@ const images = [
   { src: eventWhiteParty, alt: 'White party celebration' },
   { src: eventLobbyGreeting, alt: 'Lobby greeting with community elder' },
   { src: eventParkingChat, alt: 'Casual conversation with partners' },
+  // Batch 3
+  { src: eventCoupleOutdoor, alt: 'Couple at outdoor venue' },
+  { src: eventTourismAwards, alt: 'National Tourism Awards ceremony' },
+  { src: eventMissGhana, alt: 'Miss Universe Ghana with founder' },
+  { src: eventUsbankKente, alt: 'US Bank meeting in Kente attire' },
+  { src: eventUsbankDuo, alt: 'Partnership celebration at US Bank' },
+  { src: eventUsbankPartners, alt: 'Business partners at US Bank' },
+  { src: eventPinningCeremony, alt: 'Special pinning ceremony' },
+  { src: eventPinningMoment, alt: 'Pinning ceremony moment' },
+  { src: eventLtsMeeting, alt: 'LTS business meeting with Ghana delegates' },
+  { src: eventForbesSummit, alt: 'ForbesBLK Summit networking' },
   // Original gallery
   { src: gallery1, alt: 'Community meeting with leaders' },
   { src: gallery2, alt: 'Cultural exchange event' },
