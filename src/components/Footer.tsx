@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Instagram, Mail, MapPin, Phone, ArrowRight, Send } from 'lucide-react';
+import { Instagram, Facebook, Mail, MapPin, Phone, ArrowRight, Send } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
@@ -28,6 +28,7 @@ const footerLinks = {
 };
 
 const socialLinks = [
+  { icon: Facebook, href: 'https://www.facebook.com/share/17obDVkBkK/?mibextid=wwXIfr', label: 'Facebook' },
   { icon: Instagram, href: 'https://www.instagram.com/thebridgezone/?igsh=emN2NXBlNDN0c2Nm', label: 'Instagram' },
 ];
 
@@ -104,19 +105,23 @@ const Footer = () => {
               Reconnecting Africa with its global diaspora through culture, 
               education, and community empowerment. Building bridges that last generations.
             </p>
-            <div className="flex gap-3">
-              {socialLinks.map((social) => (
-                <a
-                  key={social.label}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-10 h-10 rounded-full bg-secondary-foreground/10 flex items-center justify-center hover:bg-primary hover:scale-110 transition-all duration-300"
-                  aria-label={social.label}
-                >
-                  <social.icon className="w-5 h-5" />
-                </a>
-              ))}
+            {/* Stay Connected Section */}
+            <div className="mt-6">
+              <h4 className="font-playfair font-bold text-lg mb-4">Stay Connected</h4>
+              <div className="flex gap-3">
+                {socialLinks.map((social) => (
+                  <a
+                    key={social.label}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-10 h-10 rounded-full bg-secondary-foreground/10 flex items-center justify-center hover:bg-primary hover:scale-110 transition-all duration-300"
+                    aria-label={social.label}
+                  >
+                    <social.icon className="w-5 h-5" />
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
 
