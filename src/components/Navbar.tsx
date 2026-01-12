@@ -35,6 +35,7 @@ const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+  const [bannerHeight, setBannerHeight] = useState(40);
   const location = useLocation();
 
   useEffect(() => {
@@ -48,8 +49,35 @@ const Navbar = () => {
     setOpenDropdown(null);
   }, [location]);
 
+  useEffect(() => {
+    const updateBannerHeight = () => {
+      const banner = document.querySelector('[data-announcement-banner]');
+      if (banner) {
+        setBannerHeight(banner.clientHeight);
+      } else {
+        setBannerHeight(0);
+      }
+    };
+
+    updateBannerHeight();
+    
+    // Create a mutation observer to watch for banner removal
+    const observer = new MutationObserver(updateBannerHeight);
+    observer.observe(document.body, { childList: true, subtree: true });
+    
+    window.addEventListener('resize', updateBannerHeight);
+    
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', updateBannerHeight);
+    };
+  }, []);
+
   return (
-    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? 'bg-background/95 backdrop-blur-md shadow-md py-2' : 'bg-transparent py-4'}`}>
+    <nav 
+      className={`fixed left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? 'bg-background/95 backdrop-blur-md shadow-md py-2' : 'bg-transparent py-4'}`}
+      style={{ top: `${bannerHeight}px` }}
+    >
       <div className="container mx-auto px-4 lg:px-8 flex items-center justify-between">
         <Link to="/" className="flex items-center gap-2.5 group">
           <img src={logo} alt="Bridge Zone Global" className="h-10 w-10 lg:h-11 lg:w-11 object-contain transition-transform duration-300 group-hover:scale-105" />
