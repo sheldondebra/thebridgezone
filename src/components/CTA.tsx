@@ -1,5 +1,6 @@
 import { Button } from '@/components/ui/button';
 import { ArrowRight, Heart, Users, Mail } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 const CTA = () => {
   return (
@@ -27,10 +28,10 @@ const CTA = () => {
               className="min-w-[200px] shadow-lg shadow-primary/25"
               asChild
             >
-              <a href="#donate" className="flex items-center gap-2">
+              <Link to="/donate" className="flex items-center gap-2">
                 <Heart className="w-5 h-5" />
                 Donate Now
-              </a>
+              </Link>
             </Button>
             <Button 
               variant="outline" 
@@ -38,10 +39,10 @@ const CTA = () => {
               className="min-w-[200px]"
               asChild
             >
-              <a href="#volunteer" className="flex items-center gap-2">
+              <Link to="/get-involved" className="flex items-center gap-2">
                 <Users className="w-5 h-5" />
                 Become a Volunteer
-              </a>
+              </Link>
             </Button>
           </div>
         </div>
@@ -57,7 +58,7 @@ const CTA = () => {
               Your contribution directly funds programs that reunite families and empower communities.
             </p>
             <Button variant="outline" size="sm" className="w-full" asChild>
-              <a href="#donate">Donate <ArrowRight className="w-4 h-4 ml-2" /></a>
+              <Link to="/donate">Donate <ArrowRight className="w-4 h-4 ml-2" /></Link>
             </Button>
           </div>
 
@@ -70,7 +71,7 @@ const CTA = () => {
               Share your skills and time to help coordinate events, mentor youth, or support programs.
             </p>
             <Button variant="outline" size="sm" className="w-full" asChild>
-              <a href="#volunteer">Join Us <ArrowRight className="w-4 h-4 ml-2" /></a>
+              <Link to="/get-involved">Join Us <ArrowRight className="w-4 h-4 ml-2" /></Link>
             </Button>
           </div>
 
@@ -83,7 +84,7 @@ const CTA = () => {
               Subscribe to our newsletter for updates on events, stories, and opportunities to engage.
             </p>
             <Button variant="outline" size="sm" className="w-full" asChild>
-              <a href="#contact">Subscribe <ArrowRight className="w-4 h-4 ml-2" /></a>
+              <Link to="/contact">Subscribe <ArrowRight className="w-4 h-4 ml-2" /></Link>
             </Button>
           </div>
         </div>

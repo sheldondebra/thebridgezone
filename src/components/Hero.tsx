@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, Play } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import founderImage from '@/assets/founder-hero.png';
 
 const Hero = () => {
@@ -84,10 +85,10 @@ const Hero = () => {
                 className="min-w-[180px] group shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/30"
                 asChild
               >
-                <a href="#involved" className="flex items-center gap-2">
+                <Link to="/get-involved" className="flex items-center gap-2">
                   Get Involved
                   <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                </a>
+                </Link>
               </Button>
               <Button 
                 variant="outline" 
@@ -95,7 +96,7 @@ const Hero = () => {
                 className="min-w-[160px] border-foreground/20 hover:border-foreground/40 hover:bg-foreground/5"
                 asChild
               >
-                <a href="#about">Learn More</a>
+                <Link to="/about">Learn More</Link>
               </Button>
             </div>
 
@@ -172,15 +173,15 @@ const Hero = () => {
         className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 opacity-0 animate-fade-in"
         style={{ animationDelay: '800ms', animationFillMode: 'forwards' }}
       >
-        <a
-          href="#about"
+        <Link
+          to="/about"
           className="flex flex-col items-center gap-2 text-muted-foreground/60 hover:text-primary transition-colors group"
         >
           <span className="font-montserrat text-[10px] uppercase tracking-[0.2em]">Scroll</span>
           <div className="w-5 h-8 rounded-full border-2 border-current flex items-start justify-center p-1">
             <div className="w-1 h-2 rounded-full bg-current animate-bounce" />
           </div>
-        </a>
+        </Link>
       </div>
     </section>
   );
