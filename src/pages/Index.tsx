@@ -1,11 +1,14 @@
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
 import About from '@/components/About';
-import Gallery from '@/components/Gallery';
-import FounderMessage from '@/components/FounderMessage';
-import Programs from '@/components/Programs';
-import GetInvolved from '@/components/GetInvolved';
+import ImpactStats from '@/components/ImpactStats';
+import Services from '@/components/Services';
+import Events from '@/components/Events';
+import Testimonials from '@/components/Testimonials';
+import NewsInsights from '@/components/NewsInsights';
+import CTA from '@/components/CTA';
 import Footer from '@/components/Footer';
+import { Toaster } from '@/components/ui/toaster';
 
 const Index = () => {
   return (
@@ -14,12 +17,15 @@ const Index = () => {
       <main>
         <Hero />
         <About />
-        <Gallery />
-        <FounderMessage />
-        <Programs />
-        <GetInvolved />
+        <ImpactStats />
+        <Services />
+        <Events />
+        <Testimonials />
+        <NewsInsights />
+        <CTA />
       </main>
       <Footer />
+      <Toaster />
     </div>
   );
 };
