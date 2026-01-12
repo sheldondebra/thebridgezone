@@ -2,19 +2,9 @@ import { useState } from 'react';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Dialog, DialogContent } from '@/components/ui/dialog';
 
-// Original gallery images
-import gallery1 from '@/assets/gallery-1.png';
-import gallery2 from '@/assets/gallery-2.png';
-import gallery3 from '@/assets/gallery-3.png';
-import gallery4 from '@/assets/gallery-4.png';
-import gallery5 from '@/assets/gallery-5.png';
-import gallery6 from '@/assets/gallery-6.png';
-import gallery7 from '@/assets/gallery-7.png';
-
-// New event images - Batch 1
+// Event images - All unique photos
 import eventDiasporaDinner from '@/assets/event-diaspora-dinner.jpg';
 import eventGroupNetworking from '@/assets/event-group-networking.jpg';
-import eventKenteCouple from '@/assets/event-kente-couple.jpg';
 import eventMusicaLaunch from '@/assets/event-musica-launch.jpg';
 import eventTeamMeeting from '@/assets/event-team-meeting.jpg';
 import eventTraditionalDance from '@/assets/event-traditional-dance.jpg';
@@ -22,8 +12,6 @@ import eventAkwaabaGroup from '@/assets/event-akwaaba-group.jpg';
 import eventLeadersFist from '@/assets/event-leaders-fist.jpg';
 import eventHolidayGroup from '@/assets/event-holiday-group.jpg';
 import eventAirportWelcome from '@/assets/event-airport-welcome.jpg';
-
-// New event images - Batch 2
 import eventSmileSuit from '@/assets/event-smile-suit.jpg';
 import eventOfficeMeeting from '@/assets/event-office-meeting.jpg';
 import eventRestaurantMeeting from '@/assets/event-restaurant-meeting.jpg';
@@ -34,8 +22,6 @@ import eventBeachPalms from '@/assets/event-beach-palms.jpg';
 import eventWhiteParty from '@/assets/event-white-party.jpg';
 import eventLobbyGreeting from '@/assets/event-lobby-greeting.jpg';
 import eventParkingChat from '@/assets/event-parking-chat.jpg';
-
-// New event images - Batch 3
 import eventCoupleOutdoor from '@/assets/event-couple-outdoor.jpg';
 import eventTourismAwards from '@/assets/event-tourism-awards.jpg';
 import eventMissGhana from '@/assets/event-miss-ghana.jpg';
@@ -46,8 +32,6 @@ import eventPinningCeremony from '@/assets/event-pinning-ceremony.jpg';
 import eventPinningMoment from '@/assets/event-pinning-moment.jpg';
 import eventLtsMeeting from '@/assets/event-lts-meeting.jpg';
 import eventForbesSummit from '@/assets/event-forbes-summit.jpg';
-
-// New event images - Batch 4
 import eventYellowSweater from '@/assets/event-yellow-sweater.jpg';
 import eventLobbyGroup from '@/assets/event-lobby-group.jpg';
 import eventMissUniverseGroup from '@/assets/event-miss-universe-group.jpg';
@@ -58,8 +42,6 @@ import eventGroupFour from '@/assets/event-group-four.jpg';
 import eventKenteDress from '@/assets/event-kente-dress.jpg';
 import eventHighlifeLaunch from '@/assets/event-highlife-launch.jpg';
 import eventTeamSeven from '@/assets/event-team-seven.jpg';
-
-// New event images - Batch 5
 import eventAirportDance from '@/assets/event-airport-dance.jpg';
 import eventAirportCrowd from '@/assets/event-airport-crowd.jpg';
 import eventBlueSuitHandshake from '@/assets/event-blue-suit-handshake.jpg';
@@ -70,8 +52,6 @@ import eventAirportKenteDance from '@/assets/event-airport-kente-dance.jpg';
 import eventBeardedSmile from '@/assets/event-bearded-smile.jpg';
 import eventWelcomeHug from '@/assets/event-welcome-hug.jpg';
 import eventOfficeDuo from '@/assets/event-office-duo.jpg';
-
-// New event images - Batch 6
 import eventGtaHandshake from '@/assets/event-gta-handshake.jpg';
 import eventRestaurantDuo from '@/assets/event-restaurant-duo.jpg';
 import eventGalaTrio from '@/assets/event-gala-trio.jpg';
@@ -82,81 +62,86 @@ import eventWhiteGallery from '@/assets/event-white-gallery.jpg';
 import eventLobbyElder from '@/assets/event-lobby-elder.jpg';
 import eventStreetTrio from '@/assets/event-street-trio.jpg';
 import eventOutdoorCouple from '@/assets/event-outdoor-couple.jpg';
+// Batch 7
+import eventTourismCouple from '@/assets/event-tourism-couple.jpg';
+import eventStairwayHandshake from '@/assets/event-stairway-handshake.jpg';
+import eventNightGarden from '@/assets/event-night-garden.jpg';
+import eventMissGhanaFlag from '@/assets/event-miss-ghana-flag.jpg';
+import eventStreetFestival from '@/assets/event-street-festival.jpg';
+import eventUsbankLady from '@/assets/event-usbank-lady.jpg';
+import eventUsbankFriends from '@/assets/event-usbank-friends.jpg';
+import eventOfficeGroupFive from '@/assets/event-office-group-five.jpg';
+import eventOfficeGroupWide from '@/assets/event-office-group-wide.jpg';
 
 const images = [
-  { src: eventDiasporaDinner, alt: 'Dinner with Diaspora event' },
-  { src: eventGroupNetworking, alt: 'Group networking at cultural event' },
-  { src: eventKenteCouple, alt: 'Guests in traditional Kente attire' },
-  { src: eventMusicaLaunch, alt: 'Musica Highlife launch event' },
-  { src: eventTeamMeeting, alt: 'Team meeting with delegates' },
-  { src: eventTraditionalDance, alt: 'Traditional Ghanaian dance welcome' },
-  { src: eventAkwaabaGroup, alt: 'Akwaaba welcome group at airport' },
-  { src: eventLeadersFist, alt: 'Leaders unity gesture' },
-  { src: eventHolidayGroup, alt: 'Holiday gathering with partners' },
-  { src: eventAirportWelcome, alt: 'Airport welcome ceremony' },
-  // Batch 2
-  { src: eventSmileSuit, alt: 'Smiling guest in formal attire' },
-  { src: eventOfficeMeeting, alt: 'Office meeting with international partner' },
-  { src: eventRestaurantMeeting, alt: 'Restaurant meeting with delegate' },
-  { src: eventGalaSelfie, alt: 'Gala event selfie' },
-  { src: eventGalaHandshake, alt: 'Formal handshake at gala' },
-  { src: eventConferenceVip, alt: 'VIP delegates at conference' },
-  { src: eventBeachPalms, alt: 'Beach gathering under palm trees' },
-  { src: eventWhiteParty, alt: 'White party celebration' },
-  { src: eventLobbyGreeting, alt: 'Lobby greeting with community elder' },
-  { src: eventParkingChat, alt: 'Casual conversation with partners' },
-  // Batch 3
-  { src: eventCoupleOutdoor, alt: 'Couple at outdoor venue' },
-  { src: eventTourismAwards, alt: 'National Tourism Awards ceremony' },
-  { src: eventMissGhana, alt: 'Miss Universe Ghana with founder' },
-  { src: eventUsbankKente, alt: 'US Bank meeting in Kente attire' },
-  { src: eventUsbankDuo, alt: 'Partnership celebration at US Bank' },
-  { src: eventUsbankPartners, alt: 'Business partners at US Bank' },
-  { src: eventPinningCeremony, alt: 'Special pinning ceremony' },
-  { src: eventPinningMoment, alt: 'Pinning ceremony moment' },
-  { src: eventLtsMeeting, alt: 'LTS business meeting with Ghana delegates' },
-  { src: eventForbesSummit, alt: 'ForbesBLK Summit networking' },
-  // Batch 4
-  { src: eventYellowSweater, alt: 'Casual networking event' },
-  { src: eventLobbyGroup, alt: 'Lobby discussion with delegates' },
-  { src: eventMissUniverseGroup, alt: 'Miss Universe Ghana group photo' },
-  { src: eventForbesBackdrop, alt: 'ForbesBLK Summit photo opportunity' },
-  { src: eventGhanaVillage, alt: 'Village visit in Ghana' },
-  { src: eventDinnerDiasporaBlue, alt: 'Dinner with Diaspora gala' },
-  { src: eventGroupFour, alt: 'Group of four at cultural event' },
-  { src: eventKenteDress, alt: 'Elegant Kente dress at event' },
-  { src: eventHighlifeLaunch, alt: 'Highlife music launch' },
-  { src: eventTeamSeven, alt: 'Team photo with officials' },
-  // Batch 5
-  { src: eventAirportDance, alt: 'Traditional dance welcome at airport' },
-  { src: eventAirportCrowd, alt: 'Airport reception with delegates' },
-  { src: eventBlueSuitHandshake, alt: 'Formal greeting between leaders' },
-  { src: eventAkwaabaLarge, alt: 'Large group at Akwaaba welcome sign' },
-  { src: eventFistPump, alt: 'Fist pump celebration with partner' },
-  { src: eventHolidayTree, alt: 'Holiday gathering with Christmas tree' },
-  { src: eventAirportKenteDance, alt: 'Kente dancers welcoming at airport' },
-  { src: eventBeardedSmile, alt: 'Smiling professional at event' },
-  { src: eventWelcomeHug, alt: 'Warm welcome embrace at airport' },
-  { src: eventOfficeDuo, alt: 'Office meeting with international partner' },
-  // Batch 6
-  { src: eventGtaHandshake, alt: 'Ghana Tourism Authority handshake' },
-  { src: eventRestaurantDuo, alt: 'Restaurant meeting with partner' },
-  { src: eventGalaTrio, alt: 'Gala event with entrepreneurs' },
-  { src: eventNightFormal, alt: 'Formal night event' },
-  { src: eventConferenceFour, alt: 'Conference with international guests' },
-  { src: eventPalmTreeChat, alt: 'Outdoor conversation under palm trees' },
-  { src: eventWhiteGallery, alt: 'White party at art gallery' },
-  { src: eventLobbyElder, alt: 'Lobby meeting with community elder' },
-  { src: eventStreetTrio, alt: 'Street conversation with partners' },
-  { src: eventOutdoorCouple, alt: 'Outdoor couple portrait' },
-  // Original gallery
-  { src: gallery1, alt: 'Community meeting with leaders' },
-  { src: gallery2, alt: 'Cultural exchange event' },
-  { src: gallery3, alt: 'Award ceremony' },
-  { src: gallery4, alt: 'Group photo at event' },
-  { src: gallery5, alt: 'Formal handshake' },
-  { src: gallery6, alt: 'Youth education program' },
-  { src: gallery7, alt: 'Community outreach' },
+  eventDiasporaDinner,
+  eventGroupNetworking,
+  eventMusicaLaunch,
+  eventTeamMeeting,
+  eventTraditionalDance,
+  eventAkwaabaGroup,
+  eventLeadersFist,
+  eventHolidayGroup,
+  eventAirportWelcome,
+  eventSmileSuit,
+  eventOfficeMeeting,
+  eventRestaurantMeeting,
+  eventGalaSelfie,
+  eventGalaHandshake,
+  eventConferenceVip,
+  eventBeachPalms,
+  eventWhiteParty,
+  eventLobbyGreeting,
+  eventParkingChat,
+  eventCoupleOutdoor,
+  eventTourismAwards,
+  eventMissGhana,
+  eventUsbankKente,
+  eventUsbankDuo,
+  eventUsbankPartners,
+  eventPinningCeremony,
+  eventPinningMoment,
+  eventLtsMeeting,
+  eventForbesSummit,
+  eventYellowSweater,
+  eventLobbyGroup,
+  eventMissUniverseGroup,
+  eventForbesBackdrop,
+  eventGhanaVillage,
+  eventDinnerDiasporaBlue,
+  eventGroupFour,
+  eventKenteDress,
+  eventHighlifeLaunch,
+  eventTeamSeven,
+  eventAirportDance,
+  eventAirportCrowd,
+  eventBlueSuitHandshake,
+  eventAkwaabaLarge,
+  eventFistPump,
+  eventHolidayTree,
+  eventAirportKenteDance,
+  eventBeardedSmile,
+  eventWelcomeHug,
+  eventOfficeDuo,
+  eventGtaHandshake,
+  eventRestaurantDuo,
+  eventGalaTrio,
+  eventNightFormal,
+  eventConferenceFour,
+  eventPalmTreeChat,
+  eventWhiteGallery,
+  eventLobbyElder,
+  eventStreetTrio,
+  eventOutdoorCouple,
+  eventTourismCouple,
+  eventStairwayHandshake,
+  eventNightGarden,
+  eventMissGhanaFlag,
+  eventStreetFestival,
+  eventUsbankLady,
+  eventUsbankFriends,
+  eventOfficeGroupFive,
+  eventOfficeGroupWide,
 ];
 
 const Gallery = () => {
@@ -205,7 +190,7 @@ const Gallery = () => {
           <div className="w-24 h-1 bg-gradient-to-r from-ghana-red via-ghana-gold to-ghana-green mx-auto" />
         </div>
 
-        {/* Masonry-style Gallery Grid */}
+        {/* Masonry-style Gallery Grid - No captions */}
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4">
           {images.map((image, index) => (
             <div
@@ -216,14 +201,11 @@ const Gallery = () => {
               }`}
             >
               <img
-                src={image.src}
-                alt={image.alt}
+                src={image}
+                alt="Bridge Zone Global community event"
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-secondary/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-              <div className="absolute bottom-0 left-0 right-0 p-3 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
-                <p className="font-montserrat text-xs text-white truncate">{image.alt}</p>
-              </div>
+              <div className="absolute inset-0 bg-gradient-to-t from-secondary/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               {/* Click indicator */}
               <div className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                 <svg className="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -279,14 +261,11 @@ const Gallery = () => {
               {/* Image */}
               <div className="flex flex-col items-center max-w-full max-h-full px-16">
                 <img
-                  src={images[selectedIndex].src}
-                  alt={images[selectedIndex].alt}
+                  src={images[selectedIndex]}
+                  alt="Bridge Zone Global community event"
                   className="max-h-[80vh] max-w-full object-contain rounded-lg"
                 />
-                <p className="mt-4 font-montserrat text-white/80 text-center">
-                  {images[selectedIndex].alt}
-                </p>
-                <p className="mt-2 font-montserrat text-white/50 text-sm">
+                <p className="mt-4 font-montserrat text-white/50 text-sm">
                   {selectedIndex + 1} of {images.length}
                 </p>
               </div>
@@ -311,8 +290,8 @@ const Gallery = () => {
                     }`}
                   >
                     <img
-                      src={image.src}
-                      alt={image.alt}
+                      src={image}
+                      alt="Thumbnail"
                       className="w-full h-full object-cover"
                     />
                   </button>
