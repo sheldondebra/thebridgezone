@@ -54,6 +54,7 @@ const teamMembers = [
     role: 'PR / Social Media',
     bio: 'Crafting our brand narrative and managing digital presence to connect with audiences worldwide. Jaziel creates compelling content that tells the stories of diaspora homecoming and cultural connection.',
     image: jazielMensah,
+    imagePosition: 'object-[center_20%]',
     featured: false,
   },
 ];
