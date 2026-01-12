@@ -1,7 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react';
-import mapboxgl from 'mapbox-gl';
-import 'mapbox-gl/dist/mapbox-gl.css';
-import { MapPin, Globe, Users } from 'lucide-react';
+import React from 'react';
+import { MapPin, Globe, Users, ExternalLink } from 'lucide-react';
 import ScrollReveal from '@/components/ScrollReveal';
 
 // Impact locations data
@@ -23,125 +21,19 @@ const impactLocations = [
   { name: 'Lagos', country: 'Nigeria', coordinates: [3.379, 6.524], programs: 3, people: 500 },
 ];
 
-interface ImpactMapProps {
-  mapboxToken?: string;
-}
+// Group locations by country
+const locationsByCountry = impactLocations.reduce((acc, loc) => {
+  if (!acc[loc.country]) {
+    acc[loc.country] = [];
+  }
+  acc[loc.country].push(loc);
+  return acc;
+}, {} as Record<string, typeof impactLocations>);
 
-const ImpactMap: React.FC<ImpactMapProps> = ({ mapboxToken }) => {
-  const mapContainer = useRef<HTMLDivElement>(null);
-  const map = useRef<mapboxgl.Map | null>(null);
-  const [selectedLocation, setSelectedLocation] = useState<typeof impactLocations[0] | null>(null);
-  const [token, setToken] = useState(mapboxToken || '');
-  const [isMapReady, setIsMapReady] = useState(false);
-  const [showTokenInput, setShowTokenInput] = useState(!mapboxToken);
-
+const ImpactMap: React.FC = () => {
   const totalPrograms = impactLocations.reduce((sum, loc) => sum + loc.programs, 0);
   const totalPeople = impactLocations.reduce((sum, loc) => sum + loc.people, 0);
   const totalCountries = [...new Set(impactLocations.map(loc => loc.country))].length;
-
-  useEffect(() => {
-    if (!mapContainer.current || !token) return;
-
-    try {
-      mapboxgl.accessToken = token;
-      
-      map.current = new mapboxgl.Map({
-        container: mapContainer.current,
-        style: 'mapbox://styles/mapbox/dark-v11',
-        projection: 'globe',
-        zoom: 1.8,
-        center: [-20, 15],
-        pitch: 30,
-      });
-
-      map.current.addControl(
-        new mapboxgl.NavigationControl({
-          visualizePitch: true,
-        }),
-        'top-right'
-      );
-
-      map.current.scrollZoom.disable();
-
-      map.current.on('style.load', () => {
-        map.current?.setFog({
-          color: 'rgb(20, 20, 30)',
-          'high-color': 'rgb(40, 40, 60)',
-          'horizon-blend': 0.3,
-        });
-        setIsMapReady(true);
-      });
-
-      // Add markers for each location
-      map.current.on('load', () => {
-        impactLocations.forEach((location) => {
-          const el = document.createElement('div');
-          el.className = 'impact-marker';
-          el.innerHTML = `
-            <div class="w-4 h-4 bg-primary rounded-full border-2 border-white shadow-lg cursor-pointer hover:scale-125 transition-transform animate-pulse"></div>
-          `;
-          
-          el.addEventListener('click', () => {
-            setSelectedLocation(location);
-            map.current?.flyTo({
-              center: location.coordinates as [number, number],
-              zoom: 5,
-              duration: 1500,
-            });
-          });
-
-          new mapboxgl.Marker(el)
-            .setLngLat(location.coordinates as [number, number])
-            .addTo(map.current!);
-        });
-      });
-
-      // Rotation animation
-      const secondsPerRevolution = 180;
-      const maxSpinZoom = 5;
-      const slowSpinZoom = 3;
-      let userInteracting = false;
-      let spinEnabled = true;
-
-      function spinGlobe() {
-        if (!map.current) return;
-        
-        const zoom = map.current.getZoom();
-        if (spinEnabled && !userInteracting && zoom < maxSpinZoom) {
-          let distancePerSecond = 360 / secondsPerRevolution;
-          if (zoom > slowSpinZoom) {
-            const zoomDif = (maxSpinZoom - zoom) / (maxSpinZoom - slowSpinZoom);
-            distancePerSecond *= zoomDif;
-          }
-          const center = map.current.getCenter();
-          center.lng -= distancePerSecond;
-          map.current.easeTo({ center, duration: 1000, easing: (n) => n });
-        }
-      }
-
-      map.current.on('mousedown', () => { userInteracting = true; });
-      map.current.on('dragstart', () => { userInteracting = true; });
-      map.current.on('mouseup', () => { userInteracting = false; spinGlobe(); });
-      map.current.on('touchend', () => { userInteracting = false; spinGlobe(); });
-      map.current.on('moveend', () => { spinGlobe(); });
-
-      spinGlobe();
-    } catch (error) {
-      console.error('Map initialization error:', error);
-      setShowTokenInput(true);
-    }
-
-    return () => {
-      map.current?.remove();
-    };
-  }, [token]);
-
-  const handleTokenSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (token.trim()) {
-      setShowTokenInput(false);
-    }
-  };
 
   return (
     <div className="relative">
@@ -166,101 +58,175 @@ const ImpactMap: React.FC<ImpactMapProps> = ({ mapboxToken }) => {
         </div>
       </ScrollReveal>
 
-      {/* Map Container */}
-      <div className="relative rounded-2xl overflow-hidden border border-border shadow-xl bg-secondary/50" style={{ height: '500px' }}>
-        {showTokenInput ? (
-          <div className="absolute inset-0 flex items-center justify-center bg-secondary/90 backdrop-blur-sm z-20">
-            <div className="bg-card border border-border rounded-2xl p-8 max-w-md mx-4 text-center">
-              <Globe className="w-12 h-12 text-primary mx-auto mb-4" />
-              <h3 className="font-playfair text-xl font-bold text-foreground mb-2">Interactive Globe Map</h3>
-              <p className="font-montserrat text-sm text-muted-foreground mb-6">
-                To view our interactive impact map, please enter your Mapbox public token. 
-                Get one free at <a href="https://mapbox.com" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">mapbox.com</a>
-              </p>
-              <form onSubmit={handleTokenSubmit} className="space-y-4">
-                <input
-                  type="text"
-                  value={token}
-                  onChange={(e) => setToken(e.target.value)}
-                  placeholder="pk.eyJ1Ijoi..."
-                  className="w-full px-4 py-3 rounded-lg border border-border bg-background text-foreground font-montserrat text-sm focus:outline-none focus:ring-2 focus:ring-primary"
-                />
-                <button
-                  type="submit"
-                  className="w-full px-6 py-3 bg-primary text-primary-foreground rounded-lg font-montserrat font-semibold hover:bg-primary/90 transition-colors"
-                >
-                  Load Map
-                </button>
-              </form>
+      {/* World Map Visual */}
+      <ScrollReveal animation="fade-up" delay={100}>
+        <div className="relative rounded-2xl overflow-hidden border border-border shadow-xl bg-secondary" style={{ height: '450px' }}>
+          {/* SVG World Map */}
+          <div className="absolute inset-0 flex items-center justify-center">
+            <svg
+              viewBox="0 0 1000 500"
+              className="w-full h-full"
+              style={{ maxHeight: '100%' }}
+            >
+              {/* Background */}
+              <rect x="0" y="0" width="1000" height="500" fill="hsl(var(--secondary))" />
+              
+              {/* Simplified world map paths */}
+              <g fill="hsl(var(--muted))" opacity="0.3">
+                {/* North America */}
+                <path d="M150,100 Q200,80 250,100 L280,150 Q260,200 220,180 L180,200 Q140,180 130,140 Z" />
+                <path d="M180,180 Q220,200 260,220 L280,280 Q220,300 180,280 L140,240 Q150,200 180,180 Z" />
+                
+                {/* South America */}
+                <path d="M220,300 Q260,290 280,320 L300,400 Q280,450 250,440 L220,400 Q200,350 220,300 Z" />
+                
+                {/* Europe */}
+                <path d="M450,100 Q500,80 530,100 L540,150 Q520,170 480,160 L450,140 Q440,120 450,100 Z" />
+                
+                {/* Africa */}
+                <path d="M460,200 Q520,180 560,220 L580,320 Q560,400 500,400 L460,350 Q440,280 460,200 Z" />
+                
+                {/* Asia */}
+                <path d="M560,80 Q650,60 750,100 L800,180 Q780,240 700,220 L600,180 Q550,140 560,80 Z" />
+                
+                {/* Australia */}
+                <path d="M780,340 Q830,320 860,350 L870,400 Q840,420 800,410 L770,380 Q760,360 780,340 Z" />
+              </g>
+
+              {/* Grid lines */}
+              <g stroke="hsl(var(--border))" strokeWidth="0.5" opacity="0.3">
+                <line x1="0" y1="125" x2="1000" y2="125" />
+                <line x1="0" y1="250" x2="1000" y2="250" />
+                <line x1="0" y1="375" x2="1000" y2="375" />
+                <line x1="200" y1="0" x2="200" y2="500" />
+                <line x1="400" y1="0" x2="400" y2="500" />
+                <line x1="600" y1="0" x2="600" y2="500" />
+                <line x1="800" y1="0" x2="800" y2="500" />
+              </g>
+
+              {/* Location markers with approximate positions */}
+              {/* Ghana - Africa */}
+              <g>
+                <circle cx="485" cy="260" r="12" fill="hsl(var(--primary))" opacity="0.3">
+                  <animate attributeName="r" values="12;18;12" dur="2s" repeatCount="indefinite" />
+                </circle>
+                <circle cx="485" cy="260" r="6" fill="hsl(var(--primary))" />
+                <text x="485" y="285" textAnchor="middle" fill="hsl(var(--foreground))" fontSize="10" fontFamily="var(--font-montserrat)">Ghana</text>
+              </g>
+
+              {/* USA - East Coast */}
+              <g>
+                <circle cx="220" cy="160" r="10" fill="hsl(var(--accent))" opacity="0.3">
+                  <animate attributeName="r" values="10;14;10" dur="2.5s" repeatCount="indefinite" />
+                </circle>
+                <circle cx="220" cy="160" r="5" fill="hsl(var(--accent))" />
+                <text x="220" y="145" textAnchor="middle" fill="hsl(var(--foreground))" fontSize="10" fontFamily="var(--font-montserrat)">USA</text>
+              </g>
+
+              {/* Panama */}
+              <g>
+                <circle cx="240" cy="270" r="8" fill="hsl(var(--highlight))" opacity="0.3">
+                  <animate attributeName="r" values="8;12;8" dur="2.2s" repeatCount="indefinite" />
+                </circle>
+                <circle cx="240" cy="270" r="4" fill="hsl(var(--highlight))" />
+                <text x="240" y="290" textAnchor="middle" fill="hsl(var(--foreground))" fontSize="9" fontFamily="var(--font-montserrat)">Panama</text>
+              </g>
+
+              {/* Colombia */}
+              <g>
+                <circle cx="260" cy="295" r="6" fill="hsl(var(--primary))" opacity="0.3">
+                  <animate attributeName="r" values="6;10;6" dur="2.3s" repeatCount="indefinite" />
+                </circle>
+                <circle cx="260" cy="295" r="3" fill="hsl(var(--primary))" />
+              </g>
+
+              {/* UK */}
+              <g>
+                <circle cx="460" cy="120" r="7" fill="hsl(var(--accent))" opacity="0.3">
+                  <animate attributeName="r" values="7;11;7" dur="2.1s" repeatCount="indefinite" />
+                </circle>
+                <circle cx="460" cy="120" r="4" fill="hsl(var(--accent))" />
+                <text x="460" y="108" textAnchor="middle" fill="hsl(var(--foreground))" fontSize="9" fontFamily="var(--font-montserrat)">UK</text>
+              </g>
+
+              {/* Nigeria */}
+              <g>
+                <circle cx="505" cy="270" r="6" fill="hsl(var(--highlight))" opacity="0.3">
+                  <animate attributeName="r" values="6;10;6" dur="2.4s" repeatCount="indefinite" />
+                </circle>
+                <circle cx="505" cy="270" r="3" fill="hsl(var(--highlight))" />
+              </g>
+
+              {/* Connection lines */}
+              <g stroke="hsl(var(--primary))" strokeWidth="1" opacity="0.2" fill="none" strokeDasharray="5,5">
+                <path d="M220,160 Q350,100 460,120" />
+                <path d="M220,160 Q350,250 485,260" />
+                <path d="M240,270 Q360,280 485,260" />
+                <path d="M460,120 Q470,180 485,260" />
+              </g>
+            </svg>
+          </div>
+
+          {/* Legend */}
+          <div className="absolute top-4 left-4 bg-card/90 backdrop-blur-sm border border-border rounded-lg p-3 z-10">
+            <p className="font-montserrat text-xs text-muted-foreground mb-2">Our Global Reach</p>
+            <div className="flex flex-col gap-1.5">
+              <div className="flex items-center gap-2">
+                <div className="w-3 h-3 bg-primary rounded-full" />
+                <span className="font-montserrat text-xs text-foreground">Primary Hub</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <div className="w-3 h-3 bg-accent rounded-full" />
+                <span className="font-montserrat text-xs text-foreground">Partner Cities</span>
+              </div>
             </div>
           </div>
-        ) : (
-          <>
-            <div ref={mapContainer} className="absolute inset-0" />
-            
-            {/* Selected Location Info */}
-            {selectedLocation && (
-              <div className="absolute bottom-4 left-4 bg-card/95 backdrop-blur-sm border border-border rounded-xl p-4 max-w-xs z-10 animate-fade-in">
-                <button 
-                  onClick={() => {
-                    setSelectedLocation(null);
-                    map.current?.flyTo({ center: [-20, 15], zoom: 1.8, duration: 1500 });
-                  }}
-                  className="absolute top-2 right-2 text-muted-foreground hover:text-foreground"
-                >
-                  ×
-                </button>
-                <h4 className="font-playfair text-lg font-bold text-foreground">
-                  {selectedLocation.name}
-                </h4>
-                <p className="font-montserrat text-xs text-primary uppercase tracking-wider mb-3">
-                  {selectedLocation.country}
-                </p>
-                <div className="flex gap-4">
-                  <div>
-                    <p className="font-playfair text-xl font-bold text-foreground">{selectedLocation.programs}</p>
-                    <p className="font-montserrat text-xs text-muted-foreground">Programs</p>
-                  </div>
-                  <div>
-                    <p className="font-playfair text-xl font-bold text-foreground">{selectedLocation.people.toLocaleString()}</p>
-                    <p className="font-montserrat text-xs text-muted-foreground">People Impacted</p>
-                  </div>
-                </div>
-              </div>
-            )}
 
-            {/* Legend */}
-            <div className="absolute top-4 left-4 bg-card/90 backdrop-blur-sm border border-border rounded-lg p-3 z-10">
-              <p className="font-montserrat text-xs text-muted-foreground mb-2">Click markers to explore</p>
-              <div className="flex items-center gap-2">
-                <div className="w-3 h-3 bg-primary rounded-full animate-pulse" />
-                <span className="font-montserrat text-xs text-foreground">Impact Location</span>
-              </div>
-            </div>
-          </>
-        )}
-      </div>
+          {/* Total impact badge */}
+          <div className="absolute bottom-4 right-4 bg-primary text-primary-foreground rounded-xl px-4 py-3 shadow-lg">
+            <p className="font-playfair text-2xl font-bold">{totalPrograms}+</p>
+            <p className="font-montserrat text-xs uppercase tracking-wider opacity-90">Programs Worldwide</p>
+          </div>
+        </div>
+      </ScrollReveal>
 
-      {/* Location List */}
+      {/* Location Cards by Country */}
       <ScrollReveal animation="fade-up" delay={200}>
-        <div className="mt-8 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
-          {impactLocations.slice(0, 10).map((location) => (
-            <div 
-              key={location.name}
-              className="bg-card border border-border rounded-lg p-3 text-center hover:border-primary/30 transition-colors cursor-pointer hover-lift"
-              onClick={() => {
-                setSelectedLocation(location);
-                if (map.current) {
-                  map.current.flyTo({
-                    center: location.coordinates as [number, number],
-                    zoom: 5,
-                    duration: 1500,
-                  });
-                }
-              }}
-            >
-              <p className="font-montserrat text-sm font-medium text-foreground">{location.name}</p>
-              <p className="font-montserrat text-xs text-muted-foreground">{location.country}</p>
+        <div className="mt-8 space-y-6">
+          {Object.entries(locationsByCountry).map(([country, locations]) => (
+            <div key={country} className="bg-card border border-border rounded-xl p-5">
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-8 h-8 bg-primary/10 rounded-lg flex items-center justify-center">
+                  <Globe className="w-4 h-4 text-primary" />
+                </div>
+                <h3 className="font-playfair text-lg font-bold text-foreground">{country}</h3>
+                <span className="ml-auto font-montserrat text-xs text-muted-foreground bg-muted px-2 py-1 rounded-full">
+                  {locations.length} {locations.length === 1 ? 'city' : 'cities'}
+                </span>
+              </div>
+              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+                {locations.map((location) => (
+                  <div 
+                    key={location.name}
+                    className="bg-muted/50 rounded-lg p-3 hover:bg-muted transition-colors"
+                  >
+                    <div className="flex items-start gap-2">
+                      <MapPin className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />
+                      <div>
+                        <p className="font-montserrat text-sm font-medium text-foreground">{location.name}</p>
+                        <div className="flex gap-3 mt-1">
+                          <span className="font-montserrat text-xs text-muted-foreground">
+                            {location.programs} programs
+                          </span>
+                          <span className="font-montserrat text-xs text-muted-foreground">
+                            {location.people.toLocaleString()} impacted
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           ))}
         </div>
