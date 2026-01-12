@@ -5,6 +5,9 @@ import ImpactMap from '@/components/ImpactMap';
 import ScrollReveal from '@/components/ScrollReveal';
 import { Heart, Users, Calendar, Share2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import tbzStairs from '@/assets/tbz-stairs.jpg';
+import tbzStadium from '@/assets/tbz-stadium.jpg';
+import tbzBeach from '@/assets/tbz-beach.jpg';
 
 const ways = [
   { icon: Heart, title: 'Donate', description: 'Support our programs financially.', link: '/donate', color: 'bg-accent' },
@@ -17,6 +20,40 @@ const GetInvolved = () => (
   <Layout>
     <PageHeader title="Get Involved" subtitle="Join our mission to reconnect communities across continents." />
     
+    {/* Hero Image Grid */}
+    <section className="py-12 bg-muted/20">
+      <div className="container mx-auto px-4 lg:px-8">
+        <ScrollReveal animation="fade-up">
+          <div className="grid md:grid-cols-3 gap-4 max-w-5xl mx-auto">
+            <div className="relative overflow-hidden rounded-2xl aspect-[3/4] group">
+              <img 
+                src={tbzStairs} 
+                alt="Bridge Zone team members" 
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-secondary/60 via-transparent to-transparent" />
+            </div>
+            <div className="relative overflow-hidden rounded-2xl aspect-[3/4] group md:mt-8">
+              <img 
+                src={tbzStadium} 
+                alt="Bridge Zone community volunteers" 
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-secondary/60 via-transparent to-transparent" />
+            </div>
+            <div className="relative overflow-hidden rounded-2xl aspect-[3/4] group">
+              <img 
+                src={tbzBeach} 
+                alt="Bridge Zone team at the coast" 
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-secondary/60 via-transparent to-transparent" />
+            </div>
+          </div>
+        </ScrollReveal>
+      </div>
+    </section>
+
     {/* Ways to Get Involved */}
     <section className="py-20">
       <div className="container mx-auto px-4 lg:px-8">
