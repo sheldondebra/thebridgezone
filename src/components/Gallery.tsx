@@ -100,6 +100,13 @@ import eventPanafest from '@/assets/event-panafest.jpg';
 import eventDignitaries from '@/assets/event-dignitaries.jpg';
 import eventChiefGreeting from '@/assets/event-chief-greeting.jpg';
 import eventWhiteFormal from '@/assets/event-white-formal.jpg';
+// Batch 11
+import eventGalaDuo from '@/assets/event-gala-duo.jpg';
+import eventGalaThree from '@/assets/event-gala-three.jpg';
+import eventWakandaGroup from '@/assets/event-wakanda-group.jpg';
+import eventKenteBlue from '@/assets/event-kente-blue.jpg';
+import eventAirportDashiki from '@/assets/event-airport-dashiki.jpg';
+import eventCommunityKids from '@/assets/event-community-kids.jpg';
 
 const images = [
   eventDiasporaDinner,
@@ -198,6 +205,13 @@ const images = [
   eventDignitaries,
   eventChiefGreeting,
   eventWhiteFormal,
+  // Batch 11
+  eventGalaDuo,
+  eventGalaThree,
+  eventWakandaGroup,
+  eventKenteBlue,
+  eventAirportDashiki,
+  eventCommunityKids,
 ];
 
 const Gallery = () => {
