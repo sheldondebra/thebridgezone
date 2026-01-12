@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { MapPin, Globe, Users } from 'lucide-react';
 import ScrollReveal from '@/components/ScrollReveal';
+import RealisticGlobe from '@/components/RealisticGlobe';
 
 // Impact locations data
 const impactLocations = [
@@ -62,132 +63,9 @@ const ImpactMap: React.FC = () => {
 
       {/* 3D Globe Visualization */}
       <ScrollReveal animation="fade-up" delay={100}>
-        <div className="relative rounded-2xl overflow-hidden border border-border shadow-xl bg-gradient-to-b from-[#0a1628] to-[#1a2744]" style={{ height: '500px' }}>
-          {/* Stars background */}
-          <div className="absolute inset-0 overflow-hidden">
-            {[...Array(100)].map((_, i) => (
-              <div
-                key={i}
-                className="absolute w-px h-px bg-white rounded-full animate-pulse"
-                style={{
-                  left: `${Math.random() * 100}%`,
-                  top: `${Math.random() * 100}%`,
-                  animationDelay: `${Math.random() * 3}s`,
-                  opacity: Math.random() * 0.7 + 0.3,
-                }}
-              />
-            ))}
-          </div>
-
-          {/* Globe Container */}
-          <div className="absolute inset-0 flex items-center justify-center">
-            <div className="relative w-[320px] h-[320px] md:w-[400px] md:h-[400px]">
-              {/* Globe glow effect */}
-              <div className="absolute inset-0 rounded-full bg-primary/20 blur-3xl animate-pulse" />
-              
-              {/* Main Globe */}
-              <div 
-                className="relative w-full h-full rounded-full overflow-hidden"
-                style={{
-                  background: 'radial-gradient(circle at 30% 30%, #1e5631 0%, #0d3320 40%, #051510 80%)',
-                  boxShadow: `
-                    inset -20px -20px 60px rgba(0,0,0,0.6),
-                    inset 10px 10px 40px rgba(255,255,255,0.1),
-                    0 0 60px rgba(212, 168, 83, 0.3)
-                  `,
-                  animation: 'spin 60s linear infinite',
-                }}
-              >
-                {/* Atmospheric glow */}
-                <div 
-                  className="absolute inset-0 rounded-full"
-                  style={{
-                    background: 'radial-gradient(circle at 30% 30%, rgba(255,255,255,0.3) 0%, transparent 60%)',
-                  }}
-                />
-                
-                {/* Continents representation using SVG */}
-                <svg 
-                  viewBox="0 0 200 200" 
-                  className="absolute inset-0 w-full h-full"
-                  style={{ animation: 'spin 60s linear infinite' }}
-                >
-                  {/* Africa - centered and prominent */}
-                  <ellipse cx="110" cy="100" rx="25" ry="35" fill="rgba(30, 86, 49, 0.9)" stroke="rgba(212, 168, 83, 0.5)" strokeWidth="0.5" />
-                  <ellipse cx="108" cy="85" rx="12" ry="10" fill="rgba(30, 86, 49, 0.9)" />
-                  
-                  {/* Europe */}
-                  <ellipse cx="105" cy="55" rx="15" ry="10" fill="rgba(30, 86, 49, 0.8)" />
-                  
-                  {/* North America */}
-                  <ellipse cx="45" cy="60" rx="20" ry="25" fill="rgba(30, 86, 49, 0.7)" />
-                  
-                  {/* South America */}
-                  <ellipse cx="55" cy="130" rx="12" ry="25" fill="rgba(30, 86, 49, 0.7)" />
-                  
-                  {/* Connecting lines from Ghana to diaspora */}
-                  <path 
-                    d="M 110 100 Q 80 80 45 60" 
-                    stroke="rgba(212, 168, 83, 0.4)" 
-                    strokeWidth="1" 
-                    fill="none"
-                    strokeDasharray="4,4"
-                    className="animate-pulse"
-                  />
-                  <path 
-                    d="M 110 100 Q 85 115 55 130" 
-                    stroke="rgba(212, 168, 83, 0.4)" 
-                    strokeWidth="1" 
-                    fill="none"
-                    strokeDasharray="4,4"
-                    className="animate-pulse"
-                  />
-                  <path 
-                    d="M 110 100 Q 107 75 105 55" 
-                    stroke="rgba(212, 168, 83, 0.4)" 
-                    strokeWidth="1" 
-                    fill="none"
-                    strokeDasharray="4,4"
-                    className="animate-pulse"
-                  />
-                  
-                  {/* Ghana marker (pulsing) */}
-                  <circle cx="108" cy="98" r="5" fill="rgba(212, 168, 83, 1)" className="animate-ping" style={{ animationDuration: '2s' }} />
-                  <circle cx="108" cy="98" r="3" fill="rgba(212, 168, 83, 1)" />
-                  
-                  {/* USA markers */}
-                  <circle cx="40" cy="55" r="2.5" fill="rgba(212, 168, 83, 0.9)" />
-                  <circle cx="50" cy="65" r="2" fill="rgba(212, 168, 83, 0.8)" />
-                  
-                  {/* Panama/Colombia markers */}
-                  <circle cx="50" cy="105" r="2" fill="rgba(212, 168, 83, 0.8)" />
-                  
-                  {/* UK marker */}
-                  <circle cx="100" cy="50" r="2" fill="rgba(212, 168, 83, 0.8)" />
-                  
-                  {/* Nigeria marker */}
-                  <circle cx="115" cy="100" r="2" fill="rgba(212, 168, 83, 0.8)" />
-                </svg>
-                
-                {/* Latitude lines */}
-                <div className="absolute inset-0 rounded-full overflow-hidden opacity-10">
-                  {[...Array(5)].map((_, i) => (
-                    <div
-                      key={i}
-                      className="absolute left-0 right-0 h-px bg-white"
-                      style={{ top: `${20 + i * 15}%` }}
-                    />
-                  ))}
-                </div>
-              </div>
-              
-              {/* Orbit ring */}
-              <div 
-                className="absolute inset-[-10%] rounded-full border border-primary/20"
-                style={{ transform: 'rotateX(75deg)' }}
-              />
-            </div>
-          </div>
+        <div className="relative rounded-2xl overflow-hidden border border-border shadow-xl" style={{ height: '500px' }}>
+          {/* 3D Globe */}
+          <RealisticGlobe />
 
           {/* Legend */}
           <div className="absolute top-4 left-4 bg-card/90 backdrop-blur-sm border border-border rounded-lg p-3 z-10">
