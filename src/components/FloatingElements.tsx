@@ -4,6 +4,7 @@ import { cn } from '@/lib/utils';
 interface FloatingElementsProps {
   className?: string;
   variant?: 'dots' | 'circles' | 'lines' | 'mixed';
+  density?: 'low' | 'medium' | 'high';
 }
 
 const FloatingElements: React.FC<FloatingElementsProps> = ({

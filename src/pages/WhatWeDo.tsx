@@ -3,8 +3,8 @@ import PageHeader from '@/components/PageHeader';
 import { GraduationCap, Plane, Heart, Calendar, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
-import ghanaVillage from '@/assets/ghana-village.png';
-import communityMeeting from '@/assets/community-meeting.png';
+import diasporaAlliance from '@/assets/diaspora-alliance.png';
+import africaConnections from '@/assets/africa-connections.png';
 
 const programs = [
   {
@@ -113,13 +113,13 @@ const WhatWeDo = () => {
             <div className="relative">
               <div className="grid grid-cols-2 gap-4">
                 <img
-                  src={ghanaVillage}
-                  alt="Ghana village community"
+                  src={africaConnections}
+                  alt="Connecting cultures across Africa"
                   className="rounded-2xl shadow-lg w-full aspect-square object-cover"
                 />
                 <img
-                  src={communityMeeting}
-                  alt="Community meeting"
+                  src={diasporaAlliance}
+                  alt="African diaspora alliance"
                   className="rounded-2xl shadow-lg w-full aspect-square object-cover mt-8"
                 />
               </div>

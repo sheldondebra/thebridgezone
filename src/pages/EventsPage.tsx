@@ -3,33 +3,39 @@ import PageHeader from '@/components/PageHeader';
 import Events from '@/components/Events';
 import ScrollReveal from '@/components/ScrollReveal';
 import ParallaxSection from '@/components/ParallaxSection';
-import { Calendar, MapPin, Users, Clock, Star } from 'lucide-react';
+import FloatingElements from '@/components/FloatingElements';
+import { Calendar, MapPin, Users, Clock, Star, Music, Briefcase, GraduationCap, CheckCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
 import gallery4 from '@/assets/gallery-4.png';
 import gallery5 from '@/assets/gallery-5.png';
-import heroCommunity from '@/assets/hero-community.png';
+import diasporaAlliance from '@/assets/diaspora-alliance.png';
+import africaConnections from '@/assets/africa-connections.png';
 
 const eventTypes = [
   {
-    title: 'Cultural Celebrations',
-    description: 'Annual festivals celebrating African heritage, music, and traditions.',
-    icon: Calendar,
+    title: 'Cultural Festivals',
+    description: 'Highlighting the diversity of African music, dance, fashion, and art, our festivals bring Africa\'s culture to a global audience.',
+    icon: Music,
+    color: 'from-highlight to-highlight/60',
   },
   {
-    title: 'Networking Events',
-    description: 'Connecting diaspora professionals and entrepreneurs.',
-    icon: Users,
+    title: 'Business Networking Forums',
+    description: 'A space for entrepreneurs, business leaders, and investors to come together and build cross-continental partnerships that promote growth and innovation.',
+    icon: Briefcase,
+    color: 'from-primary to-primary/60',
   },
   {
-    title: 'Educational Workshops',
-    description: 'Learning opportunities about history, culture, and business.',
-    icon: Clock,
+    title: 'Workshops and Conferences',
+    description: 'Focused on critical issues such as diaspora integration, African development, and personal growth, these gatherings offer opportunities to engage in thought-provoking discussions.',
+    icon: GraduationCap,
+    color: 'from-accent to-accent/60',
   },
   {
     title: 'Community Gatherings',
-    description: 'Building connections within local diaspora communities.',
-    icon: MapPin,
+    description: 'Building connections within local diaspora communities through cultural celebrations, networking events, and shared experiences.',
+    icon: Users,
+    color: 'from-ghana-gold to-primary',
   },
 ];
 
@@ -50,8 +56,30 @@ const EventsPage = () => {
         subtitle="Join our vibrant community through cultural celebrations, educational programs, and transformative gatherings."
       />
 
+      {/* Mission Statement */}
+      <section className="py-20 relative overflow-hidden">
+        <FloatingElements density="low" />
+        <div className="container mx-auto px-4 lg:px-8 relative z-10">
+          <ScrollReveal animation="fade-up">
+            <div className="max-w-4xl mx-auto text-center">
+              <span className="font-montserrat text-xs font-semibold text-primary uppercase tracking-widest">
+                Celebrating African Culture
+              </span>
+              <h2 className="font-playfair text-3xl md:text-5xl font-bold text-foreground mt-4 mb-6">
+                Platforms for Connection
+              </h2>
+              <p className="font-montserrat text-lg text-muted-foreground leading-relaxed">
+                Our events are platforms that celebrate African culture and create opportunities for collaboration 
+                between Africa and its diaspora. We organize gatherings that nurture dialogue, promote exchange, 
+                and empower individuals in various sectors.
+              </p>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
       {/* Event Types */}
-      <section className="py-20">
+      <section className="py-20 bg-muted/30">
         <div className="container mx-auto px-4 lg:px-8">
           <ScrollReveal animation="fade-up">
             <div className="text-center max-w-2xl mx-auto mb-12">
@@ -64,19 +92,23 @@ const EventsPage = () => {
             </div>
           </ScrollReveal>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+          <div className="grid md:grid-cols-2 gap-8">
             {eventTypes.map((type, index) => (
               <ScrollReveal key={type.title} animation="fade-up" delay={index * 100}>
-                <div className="bg-card border border-border rounded-xl p-6 text-center hover-lift h-full group">
-                  <div className="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:bg-primary group-hover:scale-110 transition-all duration-300">
-                    <type.icon className="w-7 h-7 text-primary group-hover:text-primary-foreground transition-colors" />
+                <div className="group relative bg-card border border-border rounded-2xl p-8 hover-lift h-full overflow-hidden">
+                  <div className={`absolute top-0 right-0 w-40 h-40 bg-gradient-to-br ${type.color} opacity-10 rounded-full blur-3xl transition-all duration-500 group-hover:opacity-20 group-hover:scale-150`} />
+                  
+                  <div className="relative z-10">
+                    <div className={`w-14 h-14 bg-gradient-to-br ${type.color} rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-all duration-300 shadow-lg`}>
+                      <type.icon className="w-7 h-7 text-white" />
+                    </div>
+                    <h3 className="font-playfair text-xl font-bold text-foreground mb-3">
+                      {type.title}
+                    </h3>
+                    <p className="font-montserrat text-muted-foreground">
+                      {type.description}
+                    </p>
                   </div>
-                  <h3 className="font-playfair text-lg font-bold text-foreground mb-2">
-                    {type.title}
-                  </h3>
-                  <p className="font-montserrat text-sm text-muted-foreground">
-                    {type.description}
-                  </p>
                 </div>
               </ScrollReveal>
             ))}
@@ -85,7 +117,7 @@ const EventsPage = () => {
       </section>
 
       {/* 2026 Highlights */}
-      <section className="py-16 bg-muted/30">
+      <section className="py-16">
         <div className="container mx-auto px-4 lg:px-8">
           <ScrollReveal animation="fade-up">
             <div className="max-w-4xl mx-auto">
@@ -101,12 +133,38 @@ const EventsPage = () => {
               <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-4">
                 {highlights.map((highlight, index) => (
                   <ScrollReveal key={highlight} animation="zoom-in" delay={index * 75}>
-                    <div className="flex items-center gap-3 bg-card border border-border rounded-lg p-4 hover:border-primary/30 transition-colors">
+                    <div className="flex items-center gap-3 bg-card border border-border rounded-lg p-4 hover:border-primary/30 hover-lift transition-all">
                       <Star className="w-5 h-5 text-primary flex-shrink-0" />
                       <span className="font-montserrat text-sm text-foreground">{highlight}</span>
                     </div>
                   </ScrollReveal>
                 ))}
+              </div>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* Events Visual */}
+      <section className="py-20 bg-muted/30">
+        <div className="container mx-auto px-4 lg:px-8">
+          <ScrollReveal animation="zoom-in">
+            <div className="relative rounded-3xl overflow-hidden">
+              <img
+                src={africaConnections}
+                alt="Connecting cultures through events"
+                className="w-full object-cover aspect-[16/9]"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-secondary/90 via-secondary/30 to-transparent flex items-end">
+                <div className="p-8 md:p-12">
+                  <h3 className="font-playfair text-2xl md:text-4xl font-bold text-white mb-4">
+                    Connecting Cultures. Building Futures.
+                  </h3>
+                  <p className="font-montserrat text-white/90 max-w-2xl">
+                    Through our events, we create spaces where African heritage is celebrated, 
+                    connections are forged, and futures are built together.
+                  </p>
+                </div>
               </div>
             </div>
           </ScrollReveal>
@@ -171,7 +229,7 @@ const EventsPage = () => {
 
       {/* Parallax CTA */}
       <ParallaxSection
-        backgroundImage={heroCommunity}
+        backgroundImage={diasporaAlliance}
         speed={0.3}
         className="py-32"
         overlayOpacity={0.75}
