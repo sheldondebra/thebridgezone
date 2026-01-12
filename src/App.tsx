@@ -4,6 +4,20 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
+import About from "./pages/About";
+import Team from "./pages/Team";
+import WhatWeDo from "./pages/WhatWeDo";
+import Education from "./pages/Education";
+import Tourism from "./pages/Tourism";
+import Charity from "./pages/Charity";
+import EventsPage from "./pages/EventsPage";
+import GetInvolved from "./pages/GetInvolved";
+import GalleryPage from "./pages/GalleryPage";
+import News from "./pages/News";
+import UpcomingEvents from "./pages/UpcomingEvents";
+import Blog from "./pages/Blog";
+import Contact from "./pages/Contact";
+import Donate from "./pages/Donate";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -16,7 +30,20 @@ const App = () => (
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Index />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+          <Route path="/about" element={<About />} />
+          <Route path="/team" element={<Team />} />
+          <Route path="/what-we-do" element={<WhatWeDo />} />
+          <Route path="/what-we-do/education" element={<Education />} />
+          <Route path="/what-we-do/tourism" element={<Tourism />} />
+          <Route path="/what-we-do/charity" element={<Charity />} />
+          <Route path="/what-we-do/events" element={<EventsPage />} />
+          <Route path="/get-involved" element={<GetInvolved />} />
+          <Route path="/gallery" element={<GalleryPage />} />
+          <Route path="/news" element={<News />} />
+          <Route path="/news/events" element={<UpcomingEvents />} />
+          <Route path="/news/blog" element={<Blog />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/donate" element={<Donate />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
