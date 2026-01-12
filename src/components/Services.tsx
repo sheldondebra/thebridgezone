@@ -8,42 +8,36 @@ const services = [
     title: 'Homecoming Tours',
     description: 'Immersive cultural journeys that reconnect the diaspora with their ancestral roots through curated experiences in Ghana.',
     color: 'bg-primary/10 text-primary',
-    link: '/what-we-do/tourism',
   },
   {
     icon: GraduationCap,
     title: 'Educational Programs',
     description: 'Scholarships, mentorship, and skill-building initiatives that empower the next generation of African leaders.',
     color: 'bg-accent/10 text-accent',
-    link: '/what-we-do/education',
   },
   {
     icon: Handshake,
     title: 'Economic Partnerships',
     description: 'Connecting diaspora entrepreneurs with investment opportunities and business networks across the continent.',
     color: 'bg-highlight/10 text-highlight',
-    link: '/what-we-do/tourism',
   },
   {
     icon: Users,
     title: 'Community Building',
     description: 'Creating spaces for meaningful connections, cultural exchange, and collaborative community development.',
     color: 'bg-ghana-gold/10 text-ghana-gold',
-    link: '/what-we-do/events',
   },
   {
     icon: MapPin,
     title: 'Heritage Preservation',
     description: 'Documenting, protecting, and celebrating African cultural traditions, languages, and historical narratives.',
     color: 'bg-ghana-green/10 text-ghana-green',
-    link: '/what-we-do/education',
   },
   {
     icon: Heart,
     title: 'Humanitarian Outreach',
     description: 'Direct support for underserved communities through healthcare access, infrastructure, and essential services.',
     color: 'bg-ghana-red/10 text-ghana-red',
-    link: '/what-we-do/charity',
   },
 ];
 
@@ -68,7 +62,7 @@ const Services = () => {
           {services.map((service, index) => (
             <Link
               key={service.title}
-              to={service.link}
+              to="/what-we-do"
               className="group p-6 lg:p-8 rounded-2xl bg-card border border-border hover:border-primary/30 hover:shadow-lg transition-all duration-300"
             >
               <div className={`w-14 h-14 rounded-xl ${service.color} flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300`}>
