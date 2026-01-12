@@ -8,6 +8,7 @@ import founderImage from '@/assets/founder.png';
 import hopeSullivan from '@/assets/hope-sullivan.jpg';
 import anneMathis from '@/assets/anne-mathis.jpg';
 import asorKyei from '@/assets/asor-kyei.jpg';
+import brightAdase from '@/assets/bright-adase.jpg';
 
 const teamMembers = [
   {
@@ -36,7 +37,7 @@ const teamMembers = [
     name: 'Bright Adase',
     role: 'Director of Operations (Ghana)',
     bio: 'Managing our on-ground operations in Ghana, ensuring seamless program delivery and community engagement. Bright coordinates local partnerships, logistics, and ensures every visitor experiences the authentic warmth of Ghanaian hospitality.',
-    image: null,
+    image: brightAdase,
     featured: false,
   },
   {
