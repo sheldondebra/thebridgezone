@@ -48,11 +48,11 @@ const Hero = () => {
       <div className="relative z-10 container mx-auto px-4 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center min-h-screen py-28 lg:py-20">
           
-          {/* Text Content */}
-          <div className="order-1 text-center lg:text-left">
+          {/* Text Content - Mobile: single column with specific order */}
+          <div className="text-center lg:text-left flex flex-col">
             {/* Badge */}
             <div 
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 mb-6 opacity-0 animate-fade-in-up"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 mb-6 opacity-0 animate-fade-in-up self-center lg:self-start"
               style={{ animationDelay: '100ms', animationFillMode: 'forwards' }}
             >
               <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
@@ -85,6 +85,48 @@ const Hero = () => {
               Bridging the African diaspora through culture, education, and 
               economic empowerment. Join a global movement creating lasting change.
             </p>
+
+            {/* Founder Image - Mobile Only (between subtitle and CTAs) */}
+            <div 
+              className="lg:hidden flex justify-center mb-8 opacity-0 animate-fade-in-up"
+              style={{ animationDelay: '350ms', animationFillMode: 'forwards' }}
+            >
+              <div 
+                className="relative"
+                style={{ transform: `translateY(${offsetY * 0.1}px)` }}
+              >
+                {/* Background Elements */}
+                <div className="absolute -inset-8 bg-gradient-to-br from-primary/20 via-primary/10 to-transparent rounded-full blur-2xl" />
+                
+                {/* Image Container */}
+                <div className="relative w-48 sm:w-56">
+                  {/* Decorative Ring */}
+                  <div className="absolute inset-0 rounded-full border-2 border-primary/20 scale-110" />
+                  <div className="absolute inset-0 rounded-full border border-primary/10 scale-[1.2]" />
+                  
+                  {/* Image with Mask */}
+                  <div 
+                    className="relative overflow-hidden rounded-full bg-gradient-to-b from-muted/50 to-muted"
+                    style={{ aspectRatio: '1' }}
+                  >
+                    <img
+                      src={founderImage}
+                      alt="Prince Anthony Bart-Appiah, Founder of Bridge Zone Global"
+                      className="w-full h-full object-cover object-top scale-110"
+                    />
+                  </div>
+                  
+                  {/* Founder Badge */}
+                  <div 
+                    className="absolute -bottom-4 left-1/2 -translate-x-1/2 bg-background shadow-lg px-4 py-2 rounded-full border border-border opacity-0 animate-fade-in-up"
+                    style={{ animationDelay: '500ms', animationFillMode: 'forwards' }}
+                  >
+                    <p className="font-montserrat text-[9px] uppercase tracking-[0.15em] text-primary font-medium text-center">Founder</p>
+                    <p className="font-playfair text-xs text-foreground font-medium whitespace-nowrap">Prince Anthony Bart-Appiah</p>
+                  </div>
+                </div>
+              </div>
+            </div>
 
             {/* CTAs */}
             <div 
@@ -145,9 +187,9 @@ const Hero = () => {
             </div>
           </div>
 
-          {/* Founder Image */}
+          {/* Founder Image - Desktop Only */}
           <div 
-            className="order-2 flex justify-center lg:justify-end opacity-0 animate-fade-in-up"
+            className="hidden lg:flex justify-center lg:justify-end opacity-0 animate-fade-in-up"
             style={{ animationDelay: '150ms', animationFillMode: 'forwards' }}
           >
             <div 
@@ -166,9 +208,7 @@ const Hero = () => {
                 {/* Image with Mask */}
                 <div 
                   className="relative overflow-hidden rounded-full bg-gradient-to-b from-muted/50 to-muted"
-                  style={{ 
-                    aspectRatio: '1',
-                  }}
+                  style={{ aspectRatio: '1' }}
                 >
                   <img
                     src={founderImage}
