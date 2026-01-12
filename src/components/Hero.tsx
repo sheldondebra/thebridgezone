@@ -130,12 +130,12 @@ const Hero = () => {
                 
                 {/* Founder Label - Minimal & Elegant */}
                 <div 
-                  className="absolute bottom-8 left-1/2 -translate-x-1/2 opacity-0 animate-fade-in-up"
+                  className="absolute -bottom-4 left-1/2 -translate-x-1/2 opacity-0 animate-fade-in-up bg-background/80 backdrop-blur-sm px-5 py-2.5 rounded-full shadow-sm"
                   style={{ animationDelay: '900ms', animationFillMode: 'forwards' }}
                 >
                   <div className="text-center">
-                    <p className="font-montserrat text-[10px] uppercase tracking-[0.2em] text-muted-foreground/60 mb-0.5">Founder</p>
-                    <p className="font-playfair text-sm text-foreground/80 font-medium">Prince Anthony Bart-Appiah</p>
+                    <p className="font-montserrat text-[10px] uppercase tracking-[0.2em] text-primary mb-0.5">Founder</p>
+                    <p className="font-playfair text-sm text-foreground font-medium">Prince Anthony Bart-Appiah</p>
                   </div>
                 </div>
               </div>
