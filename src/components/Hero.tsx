@@ -46,7 +46,7 @@ const Hero = () => {
 
       {/* Content */}
       <div className="relative z-10 container mx-auto px-4 lg:px-8">
-        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center min-h-screen py-28 lg:py-20">
+        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center min-h-screen py-32 lg:py-24">
           
           {/* Text Content - Mobile: single column with specific order */}
           <div className="text-center lg:text-left flex flex-col">
