@@ -72,6 +72,12 @@ import eventUsbankLady from '@/assets/event-usbank-lady.jpg';
 import eventUsbankFriends from '@/assets/event-usbank-friends.jpg';
 import eventOfficeGroupFive from '@/assets/event-office-group-five.jpg';
 import eventOfficeGroupWide from '@/assets/event-office-group-wide.jpg';
+// Batch 8
+import eventKinSummit from '@/assets/event-kin-summit.jpg';
+import eventBackstageTrio from '@/assets/event-backstage-trio.jpg';
+import eventBackstageDuo from '@/assets/event-backstage-duo.jpg';
+import eventHallwayPair from '@/assets/event-hallway-pair.jpg';
+import eventForbesSign from '@/assets/event-forbes-sign.jpg';
 
 const images = [
   eventDiasporaDinner,
@@ -142,6 +148,12 @@ const images = [
   eventUsbankFriends,
   eventOfficeGroupFive,
   eventOfficeGroupWide,
+  // Batch 8
+  eventKinSummit,
+  eventBackstageTrio,
+  eventBackstageDuo,
+  eventHallwayPair,
+  eventForbesSign,
 ];
 
 const Gallery = () => {

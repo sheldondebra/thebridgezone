@@ -140,9 +140,6 @@ const Tourism = () => {
                   </div>
                 </div>
                 
-                <Button variant="gold" size="lg" asChild>
-                  <Link to="/contact">Book a Tour</Link>
-                </Button>
               </div>
             </ScrollReveal>
           </div>
@@ -198,9 +195,6 @@ const Tourism = () => {
                       ))}
                     </ul>
                     
-                    <Button variant="outline" size="sm" asChild className="group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
-                      <Link to="/contact">Inquire Now</Link>
-                    </Button>
                   </div>
                 </div>
               </ScrollReveal>
