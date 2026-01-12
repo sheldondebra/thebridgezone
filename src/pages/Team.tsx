@@ -1,49 +1,55 @@
 import Layout from '@/components/Layout';
 import PageHeader from '@/components/PageHeader';
+import ScrollReveal from '@/components/ScrollReveal';
+import FloatingElements from '@/components/FloatingElements';
 import { Linkedin, Mail } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import founderImage from '@/assets/founder.png';
+import hopeSullivan from '@/assets/hope-sullivan.jpg';
+import anneMathis from '@/assets/anne-mathis.jpg';
+import asorKyei from '@/assets/asor-kyei.jpg';
 
 const teamMembers = [
   {
     name: 'Prince Anthony Bart-Appiah',
     role: 'Founder',
-    bio: 'A Ghanaian royal from the Akwamu Traditional Family, entrepreneur, and cultural diplomat. Educated at the University of Greenwich and the London Academy of Diplomacy. Founder of The BridgeZone Global and President of AfroPanama International.',
+    bio: 'A Ghanaian royal, entrepreneur, and cultural diplomat from the Akwamu Traditional Family of Ghana. Educated at the University of Greenwich and the London Academy of Diplomacy. Prince Anthony served in the British Army before transitioning to public service roles. He founded The BridgeZone Global in 2017 and serves as President of AfroPanama International, strengthening ties between West Africa and Afro-descendant communities in Latin America.',
+    extendedBio: 'In May 2022, Prince Anthony married Kayra Harding, who at the time served as Vice President of the National Assembly of Panama. The wedding incorporated elements of Akwamu royal tradition and Panamanian cultural practices. His work emphasizes heritage tourism and the reinterpretation of historical sites associated with the transatlantic slave trade, following Ghana\'s 2019 Year of Return initiative and the Beyond the Return program.',
     image: founderImage,
     featured: true,
   },
   {
     name: 'Mrs. Asor Kyei',
     role: 'Chief Executive Officer (CEO)',
-    bio: 'Leading our strategic operations and organizational growth with extensive experience in nonprofit management and community development.',
-    image: null,
+    bio: 'Leading our strategic operations and organizational growth with extensive experience in nonprofit management and community development. Mrs. Kyei brings decades of expertise in organizational leadership, ensuring Bridge Zone Global delivers on its mission to connect the diaspora with their heritage.',
+    image: asorKyei,
     featured: false,
   },
   {
     name: 'Hope Sullivan',
     role: 'Director of International Affairs & Head of Fundraising',
-    bio: 'Spearheading our international partnerships and fundraising initiatives to expand our global reach and impact.',
-    image: null,
+    bio: 'Spearheading our international partnerships and fundraising initiatives to expand our global reach and impact. Hope leads efforts to build sustainable funding streams and cultivate relationships with donors, foundations, and international partners.',
+    image: hopeSullivan,
     featured: false,
   },
   {
     name: 'Bright Adase',
     role: 'Director of Operations (Ghana)',
-    bio: 'Managing our on-ground operations in Ghana, ensuring seamless program delivery and community engagement.',
+    bio: 'Managing our on-ground operations in Ghana, ensuring seamless program delivery and community engagement. Bright coordinates local partnerships, logistics, and ensures every visitor experiences the authentic warmth of Ghanaian hospitality.',
     image: null,
     featured: false,
   },
   {
     name: 'Anne Mathis',
     role: 'Director of Partnerships',
-    bio: 'Building strategic alliances with organizations, governments, and communities to amplify our collective impact.',
-    image: null,
+    bio: 'Building strategic alliances with organizations, governments, and communities to amplify our collective impact. Anne identifies collaboration opportunities and nurtures relationships that advance our shared vision of diaspora reconnection.',
+    image: anneMathis,
     featured: false,
   },
   {
     name: 'Jaziel Mensah',
     role: 'PR / Social Media',
-    bio: 'Crafting our brand narrative and managing digital presence to connect with audiences worldwide.',
+    bio: 'Crafting our brand narrative and managing digital presence to connect with audiences worldwide. Jaziel creates compelling content that tells the stories of diaspora homecoming and cultural connection.',
     image: null,
     featured: false,
   },
@@ -61,111 +67,136 @@ const Team = () => {
       />
 
       {/* Founder Section */}
-      <section className="py-20">
+      <section className="py-20 relative overflow-hidden">
+        <FloatingElements variant="circles" />
         <div className="container mx-auto px-4 lg:px-8">
-          <div className="max-w-4xl mx-auto">
+          <div className="max-w-5xl mx-auto">
             <div className="grid md:grid-cols-2 gap-12 items-center">
-              <div className="relative group">
-                <div className="absolute -inset-4 bg-gradient-to-br from-primary/30 to-accent/20 rounded-3xl blur-2xl opacity-60 group-hover:opacity-100 transition-opacity duration-500" />
-                <div className="relative overflow-hidden rounded-2xl">
-                  <img
-                    src={founder?.image || ''}
-                    alt={founder?.name}
-                    className="w-full aspect-[3/4] object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-secondary/80 via-transparent to-transparent" />
+              <ScrollReveal animation="fade-right" duration={800}>
+                <div className="relative group">
+                  <div className="absolute -inset-4 bg-gradient-to-br from-primary/30 to-accent/20 rounded-3xl blur-2xl opacity-60 group-hover:opacity-100 transition-opacity duration-500" />
+                  <div className="relative overflow-hidden rounded-2xl">
+                    <img
+                      src={founder?.image || ''}
+                      alt={founder?.name}
+                      className="w-full aspect-[3/4] object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-secondary/80 via-transparent to-transparent" />
+                  </div>
+                  {/* Floating badge */}
+                  <div className="absolute -right-4 top-8 bg-primary text-primary-foreground px-4 py-2 rounded-full font-montserrat text-xs font-semibold uppercase tracking-wider shadow-lg animate-bounce-subtle">
+                    Akwamu Royal Family
+                  </div>
                 </div>
-              </div>
+              </ScrollReveal>
               
-              <div>
-                <span className="inline-block px-3 py-1 bg-primary/10 text-primary text-xs font-montserrat font-semibold uppercase tracking-wider rounded-full mb-4 animate-float">
-                  {founder?.role}
-                </span>
-                <h2 className="font-playfair text-3xl md:text-4xl font-bold text-foreground mb-4">
-                  {founder?.name}
-                </h2>
-                <div className="w-16 h-1 bg-gradient-to-r from-ghana-red via-ghana-gold to-ghana-green mb-6" />
-                <p className="font-montserrat text-muted-foreground leading-relaxed mb-6">
-                  {founder?.bio}
-                </p>
-                <p className="font-montserrat text-muted-foreground leading-relaxed mb-6">
-                  In May 2022, Prince Anthony married Kayra Harding, who at the time served as 
-                  Vice President of the National Assembly of Panama. The wedding incorporated 
-                  elements of Akwamu royal tradition and Panamanian cultural practices, 
-                  symbolizing the bridges he continues to build between cultures.
-                </p>
-              </div>
+              <ScrollReveal animation="fade-left" delay={200} duration={800}>
+                <div>
+                  <span className="inline-block px-4 py-1.5 bg-gradient-to-r from-primary/20 to-accent/10 text-primary text-xs font-montserrat font-semibold uppercase tracking-wider rounded-full mb-4 animate-shimmer">
+                    {founder?.role}
+                  </span>
+                  <h2 className="font-playfair text-3xl md:text-4xl font-bold text-foreground mb-4">
+                    {founder?.name}
+                  </h2>
+                  <div className="w-20 h-1 bg-gradient-to-r from-ghana-red via-ghana-gold to-ghana-green mb-6 rounded-full" />
+                  <p className="font-montserrat text-muted-foreground leading-relaxed mb-4">
+                    {founder?.bio}
+                  </p>
+                  <p className="font-montserrat text-muted-foreground leading-relaxed">
+                    {(founder as any)?.extendedBio}
+                  </p>
+                </div>
+              </ScrollReveal>
             </div>
           </div>
         </div>
       </section>
 
       {/* Leadership Team */}
-      <section className="py-20 bg-muted/30">
+      <section className="py-20 bg-muted/30 relative overflow-hidden">
+        <FloatingElements variant="dots" />
         <div className="container mx-auto px-4 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <span className="font-montserrat text-xs font-semibold text-primary uppercase tracking-widest">
-              Leadership Team
-            </span>
-            <h2 className="font-playfair text-3xl md:text-4xl font-bold text-foreground mt-2 mb-4">
-              Meet Our Leaders
-            </h2>
-            <p className="font-montserrat text-muted-foreground">
-              A dedicated team of professionals committed to our mission.
-            </p>
-          </div>
+          <ScrollReveal animation="fade-up">
+            <div className="text-center max-w-2xl mx-auto mb-16">
+              <span className="font-montserrat text-xs font-semibold text-primary uppercase tracking-widest">
+                Leadership Team
+              </span>
+              <h2 className="font-playfair text-3xl md:text-4xl font-bold text-foreground mt-2 mb-4">
+                Meet Our Leaders
+              </h2>
+              <p className="font-montserrat text-muted-foreground">
+                A dedicated team of professionals committed to bridging continents and cultures.
+              </p>
+            </div>
+          </ScrollReveal>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {leadership.map((member, index) => (
-              <div
+              <ScrollReveal
                 key={member.name}
-                className="group bg-card border border-border rounded-2xl overflow-hidden hover-lift opacity-0 animate-fade-in-up"
-                style={{ animationDelay: `${index * 100}ms`, animationFillMode: 'forwards' }}
+                animation="zoom-in"
+                delay={index * 100}
               >
-                {/* Placeholder Image */}
-                <div className="aspect-[4/3] bg-gradient-to-br from-primary/20 via-muted to-accent/10 flex items-center justify-center relative overflow-hidden">
-                  <div className="w-24 h-24 rounded-full bg-primary/20 flex items-center justify-center border-4 border-background shadow-lg">
-                    <span className="font-playfair text-3xl font-bold text-primary">
-                      {member.name.split(' ').map(n => n[0]).join('')}
-                    </span>
+                <div className="group bg-card border border-border rounded-2xl overflow-hidden hover-lift">
+                  {/* Image Section */}
+                  <div className="aspect-[4/3] relative overflow-hidden">
+                    {member.image ? (
+                      <img
+                        src={member.image}
+                        alt={member.name}
+                        className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-110"
+                      />
+                    ) : (
+                      <div className="w-full h-full bg-gradient-to-br from-primary/20 via-muted to-accent/10 flex items-center justify-center">
+                        <div className="w-24 h-24 rounded-full bg-primary/20 flex items-center justify-center border-4 border-background shadow-lg group-hover:scale-110 transition-transform duration-500">
+                          <span className="font-playfair text-3xl font-bold text-primary">
+                            {member.name.split(' ').map(n => n[0]).join('')}
+                          </span>
+                        </div>
+                      </div>
+                    )}
+                    {/* Overlay on hover */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-secondary/90 via-secondary/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                   </div>
-                  {/* Decorative elements */}
-                  <div className="absolute top-4 right-4 w-16 h-16 bg-primary/10 rounded-full blur-xl" />
-                  <div className="absolute bottom-4 left-4 w-12 h-12 bg-accent/10 rounded-full blur-lg" />
+                  
+                  <div className="p-6 text-center relative">
+                    {/* Decorative line */}
+                    <div className="absolute top-0 left-1/2 -translate-x-1/2 w-12 h-0.5 bg-gradient-to-r from-ghana-red via-ghana-gold to-ghana-green" />
+                    
+                    <h3 className="font-playfair text-xl font-bold text-foreground mb-1 group-hover:text-primary transition-colors duration-300">
+                      {member.name}
+                    </h3>
+                    <p className="font-montserrat text-xs text-primary font-semibold uppercase tracking-wider mb-4">
+                      {member.role}
+                    </p>
+                    <p className="font-montserrat text-sm text-muted-foreground leading-relaxed">
+                      {member.bio}
+                    </p>
+                  </div>
                 </div>
-                
-                <div className="p-6 text-center">
-                  <h3 className="font-playfair text-xl font-bold text-foreground mb-1 group-hover:text-primary transition-colors">
-                    {member.name}
-                  </h3>
-                  <p className="font-montserrat text-xs text-primary font-semibold uppercase tracking-wider mb-4">
-                    {member.role}
-                  </p>
-                  <p className="font-montserrat text-sm text-muted-foreground leading-relaxed">
-                    {member.bio}
-                  </p>
-                </div>
-              </div>
+              </ScrollReveal>
             ))}
           </div>
         </div>
       </section>
 
       {/* Join Our Team CTA */}
-      <section className="py-20">
+      <section className="py-20 relative">
         <div className="container mx-auto px-4 lg:px-8">
-          <div className="max-w-3xl mx-auto text-center">
-            <h2 className="font-playfair text-3xl font-bold text-foreground mb-4">
-              Want to Join Our Team?
-            </h2>
-            <p className="font-montserrat text-muted-foreground mb-8">
-              We're always looking for passionate individuals who share our vision 
-              of reconnecting communities and building cultural bridges.
-            </p>
-            <Button variant="gold" size="lg" asChild>
-              <a href="/contact">Get in Touch</a>
-            </Button>
-          </div>
+          <ScrollReveal animation="fade-up">
+            <div className="max-w-3xl mx-auto text-center">
+              <h2 className="font-playfair text-3xl font-bold text-foreground mb-4">
+                Want to Join Our Team?
+              </h2>
+              <p className="font-montserrat text-muted-foreground mb-8">
+                We're always looking for passionate individuals who share our vision 
+                of reconnecting communities and building cultural bridges.
+              </p>
+              <Button variant="gold" size="lg" asChild className="hover-scale">
+                <a href="/contact">Get in Touch</a>
+              </Button>
+            </div>
+          </ScrollReveal>
         </div>
       </section>
     </Layout>
