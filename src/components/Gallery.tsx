@@ -118,6 +118,16 @@ import eventConferenceDuo from '@/assets/event-conference-duo.jpg';
 import eventConferenceChat from '@/assets/event-conference-chat.jpg';
 import eventFoodService from '@/assets/event-food-service.jpg';
 import eventRelaxGroup from '@/assets/event-relax-group.jpg';
+// Batch 13
+import eventLobbyTrio from '@/assets/event-lobby-trio.jpg';
+import eventNightGala from '@/assets/event-night-gala.jpg';
+import eventRadioInterview from '@/assets/event-radio-interview.jpg';
+import eventPanamaChat from '@/assets/event-panama-chat.jpg';
+import eventKenteHandshake from '@/assets/event-kente-handshake.jpg';
+import eventClubDuo from '@/assets/event-club-duo.jpg';
+import eventPanamaDancers from '@/assets/event-panama-dancers.jpg';
+import eventBeyondReturnTeam from '@/assets/event-beyond-return-team.jpg';
+import eventEmotionalMoment from '@/assets/event-emotional-moment.jpg';
 
 const images = [
   eventDiasporaDinner,
@@ -234,6 +244,16 @@ const images = [
   eventConferenceChat,
   eventFoodService,
   eventRelaxGroup,
+  // Batch 13
+  eventLobbyTrio,
+  eventNightGala,
+  eventRadioInterview,
+  eventPanamaChat,
+  eventKenteHandshake,
+  eventClubDuo,
+  eventPanamaDancers,
+  eventBeyondReturnTeam,
+  eventEmotionalMoment,
 ];
 
 const Gallery = () => {
