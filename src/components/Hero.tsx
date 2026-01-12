@@ -88,7 +88,7 @@ const Hero = () => {
 
             {/* CTAs */}
             <div 
-              className="flex flex-col sm:flex-row items-center lg:items-start justify-center lg:justify-start gap-4 mb-10 opacity-0 animate-fade-in-up"
+              className="flex flex-col sm:flex-row flex-wrap items-center lg:items-start justify-center lg:justify-start gap-4 mb-10 opacity-0 animate-fade-in-up"
               style={{ animationDelay: '400ms', animationFillMode: 'forwards' }}
             >
               <Button 
@@ -99,6 +99,17 @@ const Hero = () => {
               >
                 <Link to="/get-involved" className="flex items-center gap-2">
                   Get Involved
+                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                </Link>
+              </Button>
+              <Button 
+                variant="hero" 
+                size="xl" 
+                className="min-w-[200px] group"
+                asChild
+              >
+                <Link to="/what-we-do/events" className="flex items-center gap-2">
+                  Akwamu Rising 2026
                   <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                 </Link>
               </Button>
