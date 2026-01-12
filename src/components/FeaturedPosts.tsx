@@ -1,40 +1,44 @@
-import { ArrowRight, Calendar, Clock } from 'lucide-react';
+import { ArrowRight, Calendar, Clock, ExternalLink } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
-import ghanaVillage from '@/assets/ghana-village.png';
-import communityMeeting from '@/assets/community-meeting.png';
-import gallery1 from '@/assets/gallery-1.png';
+import articleNdgVisit from '@/assets/article-ndg-visit.jpg';
+import articleMyjoyTourism from '@/assets/article-myjoy-tourism.jpg';
+import articleGhanawebDiaspora from '@/assets/article-ghanaweb-diaspora.jpg';
+import articlePulseDiaspora from '@/assets/article-pulse-diaspora.jpg';
 
 const featuredPosts = [
   {
     id: 1,
-    title: 'Year of Return: Reconnecting the African Diaspora',
-    excerpt: 'Discover how our heritage tours are helping diaspora communities reconnect with their roots in Ghana.',
-    image: ghanaVillage,
-    date: '2024-01-15',
-    readTime: '5 min read',
-    category: 'Heritage',
+    title: 'Prince Anthony Bart-Appiah to Visit the United States for Strategic Dialogue',
+    excerpt: 'The Ghanaian royal and cultural steward will travel to the U.S. for high-level meetings focused on education, heritage, and global partnership.',
+    image: articleNdgVisit,
+    date: '2026-01-07',
+    readTime: '4 min read',
+    category: 'News',
     featured: true,
+    externalLink: 'https://northdallasgazette.com/2026/01/07/ghanaian-royal-prince-anthony-bart-appiah-to-visit-the-united-states-in-january-for-strategic-dialogue-on-education-heritage-and-global-partnership/',
   },
   {
     id: 2,
-    title: 'Building Bridges Between Ghana and Panama',
-    excerpt: 'The historic Ghana-Panama Parliamentary Friendship Agreement marks a new era of cooperation.',
-    image: communityMeeting,
-    date: '2024-01-10',
-    readTime: '4 min read',
-    category: 'Partnerships',
+    title: "How Ghana's Prince Anthony is Transforming Diaspora Tourism",
+    excerpt: 'Ghanaian royal Prince Anthony Bart-Appiah is on a mission to elevate tourism by reconnecting souls and healing hearts through heritage.',
+    image: articleMyjoyTourism,
+    date: '2025-06-02',
+    readTime: '5 min read',
+    category: 'Tourism',
     featured: false,
+    externalLink: 'https://www.myjoyonline.com/how-ghanas-prince-anthony-is-transforming-diaspora-tourism-in-africa/',
   },
   {
     id: 3,
-    title: 'Empowering Youth Through Education',
-    excerpt: 'Our creative education programs are transforming lives in communities across Ghana.',
-    image: gallery1,
-    date: '2024-01-05',
-    readTime: '3 min read',
-    category: 'Education',
+    title: "Reconnecting the Diaspora: Tourism Mission Gains Global Attention",
+    excerpt: 'Through The BridgeZone Global, Prince Anthony is reshaping how visitors experience Ghana with authentic cultural immersion.',
+    image: articleGhanawebDiaspora,
+    date: '2025-06-01',
+    readTime: '4 min read',
+    category: 'Heritage',
     featured: false,
+    externalLink: 'https://www.ghanaweb.com/GhanaHomePage/entertainment/Reconnecting-the-Diaspora-Prince-Anthony-Bart-Appiah-s-tourism-mission-gains-global-attention-1986272',
   },
 ];
 
@@ -45,12 +49,15 @@ const FeaturedPosts = () => {
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-12">
           <div>
-            <span className="font-montserrat text-xs font-semibold text-primary uppercase tracking-widest">
+            <span className="font-montserrat text-xs font-semibold text-primary uppercase tracking-widest animate-float">
               Latest Stories
             </span>
             <h2 className="font-playfair text-3xl md:text-4xl font-bold text-foreground mt-2">
               Featured Posts
             </h2>
+            <p className="font-montserrat text-muted-foreground mt-2 max-w-lg">
+              Stay updated with the latest news about our mission to reconnect the African diaspora.
+            </p>
           </div>
           <Link to="/news/blog">
             <Button variant="outline" className="group">
@@ -66,9 +73,11 @@ const FeaturedPosts = () => {
           {featuredPosts
             .filter((post) => post.featured)
             .map((post) => (
-              <Link
+              <a
                 key={post.id}
-                to="/news/blog"
+                href={post.externalLink}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="group relative overflow-hidden rounded-2xl bg-card border border-border hover-lift"
               >
                 <div className="aspect-[4/3] overflow-hidden">
@@ -80,8 +89,9 @@ const FeaturedPosts = () => {
                 </div>
                 <div className="absolute inset-0 bg-gradient-to-t from-secondary via-secondary/40 to-transparent" />
                 <div className="absolute bottom-0 left-0 right-0 p-6 md:p-8">
-                  <span className="inline-block px-3 py-1 bg-primary text-primary-foreground text-xs font-montserrat font-medium rounded-full mb-3 animate-float">
+                  <span className="inline-flex items-center gap-1 px-3 py-1 bg-primary text-primary-foreground text-xs font-montserrat font-medium rounded-full mb-3 animate-pulse-glow">
                     {post.category}
+                    <ExternalLink className="w-3 h-3" />
                   </span>
                   <h3 className="font-playfair text-2xl md:text-3xl font-bold text-secondary-foreground mb-2 group-hover:text-primary transition-colors">
                     {post.title}
@@ -104,7 +114,7 @@ const FeaturedPosts = () => {
                     </span>
                   </div>
                 </div>
-              </Link>
+              </a>
             ))}
 
           {/* Secondary Posts */}
@@ -112,9 +122,11 @@ const FeaturedPosts = () => {
             {featuredPosts
               .filter((post) => !post.featured)
               .map((post, index) => (
-                <Link
+                <a
                   key={post.id}
-                  to="/news/blog"
+                  href={post.externalLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="group flex gap-4 bg-card border border-border rounded-xl overflow-hidden hover-lift opacity-0 animate-fade-in-up"
                   style={{ animationDelay: `${(index + 1) * 100}ms`, animationFillMode: 'forwards' }}
                 >
@@ -126,8 +138,9 @@ const FeaturedPosts = () => {
                     />
                   </div>
                   <div className="flex flex-col justify-center py-4 pr-4">
-                    <span className="font-montserrat text-[10px] font-semibold text-primary uppercase tracking-wider mb-1">
+                    <span className="inline-flex items-center gap-1 font-montserrat text-[10px] font-semibold text-primary uppercase tracking-wider mb-1">
                       {post.category}
+                      <ExternalLink className="w-2.5 h-2.5" />
                     </span>
                     <h4 className="font-playfair text-base md:text-lg font-bold text-foreground group-hover:text-primary transition-colors line-clamp-2 mb-2">
                       {post.title}
@@ -146,7 +159,7 @@ const FeaturedPosts = () => {
                       </span>
                     </div>
                   </div>
-                </Link>
+                </a>
               ))}
           </div>
         </div>

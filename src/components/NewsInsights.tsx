@@ -1,33 +1,47 @@
-import { ArrowRight, Calendar } from 'lucide-react';
+import { ArrowRight, Calendar, ExternalLink } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Link } from 'react-router-dom';
+import articleNdgVisit from '@/assets/article-ndg-visit.jpg';
+import articleMyjoyTourism from '@/assets/article-myjoy-tourism.jpg';
+import articleGhanawebDiaspora from '@/assets/article-ghanaweb-diaspora.jpg';
+import articlePulseDiaspora from '@/assets/article-pulse-diaspora.jpg';
 
 const articles = [
   {
     id: 1,
-    title: 'Bridging Generations: The Power of Cultural Exchange',
-    excerpt: 'How our homecoming programs are creating lasting bonds between diaspora youth and their ancestral communities.',
-    date: 'January 8, 2025',
-    category: 'Culture',
-    image: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600&h=400&fit=crop',
-    link: 'https://share.google/AwiSNkhKWQ0inETfI',
+    title: 'Prince Anthony Bart-Appiah to Visit the United States for Strategic Dialogue on Education, Heritage, and Global Partnership',
+    excerpt: 'The Ghanaian royal and cultural steward will travel to the U.S. this January 9-17 for high-level meetings and public engagements focused on Africa\'s role in shaping a shared global future.',
+    date: 'January 7, 2026',
+    category: 'News',
+    image: articleNdgVisit,
+    link: 'https://northdallasgazette.com/2026/01/07/ghanaian-royal-prince-anthony-bart-appiah-to-visit-the-united-states-in-january-for-strategic-dialogue-on-education-heritage-and-global-partnership/',
   },
   {
     id: 2,
-    title: 'Economic Empowerment: Success Stories from Ghana',
-    excerpt: 'Meet the entrepreneurs building thriving businesses through our partnership programs.',
-    date: 'January 3, 2025',
-    category: 'Business',
-    image: 'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=600&h=400&fit=crop',
-    link: 'https://share.google/B3UqRnoWQigu2nqAv',
+    title: "How Ghana's Prince Anthony is Transforming Diaspora Tourism in Africa",
+    excerpt: 'Ghanaian royal Prince Anthony Bart-Appiah is on a mission to elevate tourism—believing it should heal hearts and reconnect souls through The BridgeZone Global.',
+    date: 'June 2, 2025',
+    category: 'Tourism',
+    image: articleMyjoyTourism,
+    link: 'https://www.myjoyonline.com/how-ghanas-prince-anthony-is-transforming-diaspora-tourism-in-africa/',
   },
   {
     id: 3,
-    title: 'Year of Return 2025: What to Expect',
-    excerpt: 'A preview of the upcoming celebrations and how you can be part of this historic moment.',
-    date: 'December 28, 2024',
-    category: 'Events',
-    image: 'https://images.unsplash.com/photo-1523365280197-f1783db9fe62?w=600&h=400&fit=crop',
-    link: '#',
+    title: "Reconnecting the Diaspora: Prince Anthony Bart-Appiah's Tourism Mission Gains Global Attention",
+    excerpt: 'Tourism should go beyond sightseeing—it\'s a tool to reconnect Africa with its global diaspora and facilitate emotional healing through shared heritage.',
+    date: 'June 1, 2025',
+    category: 'Heritage',
+    image: articleGhanawebDiaspora,
+    link: 'https://www.ghanaweb.com/GhanaHomePage/entertainment/Reconnecting-the-Diaspora-Prince-Anthony-Bart-Appiah-s-tourism-mission-gains-global-attention-1986272',
+  },
+  {
+    id: 4,
+    title: "The Ghanaian Royal Bridging Africa and Its Diaspora",
+    excerpt: 'Prince Anthony Bart-Appiah is quietly becoming one of the most influential cultural diplomats—building powerful bridges through storytelling, partnerships, and policy diplomacy.',
+    date: 'March 30, 2024',
+    category: 'Culture',
+    image: articlePulseDiaspora,
+    link: 'https://www.pulse.com.gh/story/prince-anthony-bart-appiah-the-ghanaian-royal-bridging-africa-and-its-diaspora-2025060118273311885',
   },
 ];
 
@@ -38,19 +52,21 @@ const NewsInsights = () => {
         {/* Section Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
           <div>
-            <p className="font-montserrat text-sm uppercase tracking-[0.2em] text-primary mb-3">News & Insights</p>
+            <p className="font-montserrat text-sm uppercase tracking-[0.2em] text-primary mb-3 animate-float">
+              News & Insights
+            </p>
             <h2 className="font-playfair text-3xl md:text-4xl lg:text-5xl font-bold text-secondary-foreground mb-4">
               Stories That Inspire
             </h2>
             <p className="font-montserrat text-secondary-foreground/70 text-lg max-w-xl">
-              Discover the latest updates, success stories, and insights from our global community.
+              Read the latest press coverage and updates about our mission to reconnect the African diaspora with their heritage.
             </p>
           </div>
           <Button variant="heroOutline" size="lg" asChild className="self-start lg:self-auto">
-            <a href="#" className="flex items-center gap-2">
+            <Link to="/news" className="flex items-center gap-2">
               View All Articles
               <ArrowRight className="w-4 h-4" />
-            </a>
+            </Link>
           </Button>
         </div>
 
@@ -62,7 +78,7 @@ const NewsInsights = () => {
               href={articles[0].link}
               target="_blank"
               rel="noopener noreferrer"
-              className="group block h-full bg-secondary-foreground/5 rounded-2xl overflow-hidden border border-secondary-foreground/10 hover:border-primary/50 transition-all duration-300"
+              className="group block h-full bg-secondary-foreground/5 rounded-2xl overflow-hidden border border-secondary-foreground/10 hover:border-primary/50 transition-all duration-300 hover-lift"
             >
               <div className="relative h-64 lg:h-80 overflow-hidden">
                 <img
@@ -71,8 +87,9 @@ const NewsInsights = () => {
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-secondary/80 to-transparent" />
-                <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-primary text-primary-foreground font-montserrat text-xs font-medium uppercase tracking-wider">
+                <span className="absolute top-4 left-4 inline-flex items-center gap-1 px-3 py-1 rounded-full bg-primary text-primary-foreground font-montserrat text-xs font-medium uppercase tracking-wider animate-pulse-glow">
                   {articles[0].category}
+                  <ExternalLink className="w-3 h-3" />
                 </span>
               </div>
               <div className="p-6 lg:p-8">
@@ -94,13 +111,14 @@ const NewsInsights = () => {
           </div>
 
           {/* Side Articles */}
-          {articles.slice(1).map((article) => (
+          {articles.slice(1).map((article, index) => (
             <a
               key={article.id}
               href={article.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="group bg-secondary-foreground/5 rounded-2xl overflow-hidden border border-secondary-foreground/10 hover:border-primary/50 transition-all duration-300"
+              className="group bg-secondary-foreground/5 rounded-2xl overflow-hidden border border-secondary-foreground/10 hover:border-primary/50 transition-all duration-300 hover-lift opacity-0 animate-fade-in-up"
+              style={{ animationDelay: `${(index + 1) * 150}ms`, animationFillMode: 'forwards' }}
             >
               <div className="relative h-48 overflow-hidden">
                 <img
@@ -108,8 +126,9 @@ const NewsInsights = () => {
                   alt={article.title}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
-                <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-primary text-primary-foreground font-montserrat text-xs font-medium uppercase tracking-wider">
+                <span className="absolute top-4 left-4 inline-flex items-center gap-1 px-3 py-1 rounded-full bg-primary text-primary-foreground font-montserrat text-xs font-medium uppercase tracking-wider">
                   {article.category}
+                  <ExternalLink className="w-3 h-3" />
                 </span>
               </div>
               <div className="p-5">
