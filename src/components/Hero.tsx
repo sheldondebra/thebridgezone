@@ -3,6 +3,7 @@ import { Button } from '@/components/ui/button';
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import founderImage from '@/assets/founder-hero.png';
+import heroCommunityBg from '@/assets/hero-community-bg.jpg';
 
 const Hero = () => {
   const [offsetY, setOffsetY] = useState(0);
@@ -17,8 +18,19 @@ const Hero = () => {
 
   return (
     <section id="home" className="relative min-h-screen flex items-center overflow-hidden">
-      {/* Background Gradient */}
-      <div className="absolute inset-0 bg-gradient-to-br from-background via-muted/30 to-primary/5" />
+      {/* Community Background Image - Very Subtle */}
+      <div 
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{
+          backgroundImage: `url(${heroCommunityBg})`,
+        }}
+      />
+      
+      {/* Overlay to make background subtle */}
+      <div className="absolute inset-0 bg-background/90" />
+      
+      {/* Additional Gradient for depth */}
+      <div className="absolute inset-0 bg-gradient-to-br from-background via-background/95 to-primary/5" />
       
       {/* Subtle Grid Pattern */}
       <div 

@@ -71,6 +71,18 @@ import eventBeardedSmile from '@/assets/event-bearded-smile.jpg';
 import eventWelcomeHug from '@/assets/event-welcome-hug.jpg';
 import eventOfficeDuo from '@/assets/event-office-duo.jpg';
 
+// New event images - Batch 6
+import eventGtaHandshake from '@/assets/event-gta-handshake.jpg';
+import eventRestaurantDuo from '@/assets/event-restaurant-duo.jpg';
+import eventGalaTrio from '@/assets/event-gala-trio.jpg';
+import eventNightFormal from '@/assets/event-night-formal.jpg';
+import eventConferenceFour from '@/assets/event-conference-four.jpg';
+import eventPalmTreeChat from '@/assets/event-palm-tree-chat.jpg';
+import eventWhiteGallery from '@/assets/event-white-gallery.jpg';
+import eventLobbyElder from '@/assets/event-lobby-elder.jpg';
+import eventStreetTrio from '@/assets/event-street-trio.jpg';
+import eventOutdoorCouple from '@/assets/event-outdoor-couple.jpg';
+
 const images = [
   { src: eventDiasporaDinner, alt: 'Dinner with Diaspora event' },
   { src: eventGroupNetworking, alt: 'Group networking at cultural event' },
@@ -126,6 +138,17 @@ const images = [
   { src: eventBeardedSmile, alt: 'Smiling professional at event' },
   { src: eventWelcomeHug, alt: 'Warm welcome embrace at airport' },
   { src: eventOfficeDuo, alt: 'Office meeting with international partner' },
+  // Batch 6
+  { src: eventGtaHandshake, alt: 'Ghana Tourism Authority handshake' },
+  { src: eventRestaurantDuo, alt: 'Restaurant meeting with partner' },
+  { src: eventGalaTrio, alt: 'Gala event with entrepreneurs' },
+  { src: eventNightFormal, alt: 'Formal night event' },
+  { src: eventConferenceFour, alt: 'Conference with international guests' },
+  { src: eventPalmTreeChat, alt: 'Outdoor conversation under palm trees' },
+  { src: eventWhiteGallery, alt: 'White party at art gallery' },
+  { src: eventLobbyElder, alt: 'Lobby meeting with community elder' },
+  { src: eventStreetTrio, alt: 'Street conversation with partners' },
+  { src: eventOutdoorCouple, alt: 'Outdoor couple portrait' },
   // Original gallery
   { src: gallery1, alt: 'Community meeting with leaders' },
   { src: gallery2, alt: 'Cultural exchange event' },
