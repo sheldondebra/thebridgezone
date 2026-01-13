@@ -1,4 +1,8 @@
 import { Play, ExternalLink } from 'lucide-react';
+import videoThumb1 from '@/assets/video-thumb-1.jpg';
+import videoThumb2 from '@/assets/video-thumb-2.jpg';
+import videoThumb3 from '@/assets/video-thumb-3.jpg';
+import videoThumbInstagram from '@/assets/video-thumb-instagram.jpg';
 
 interface VideoItem {
   id: number;
@@ -12,11 +16,35 @@ interface VideoItem {
 const videoArticles: VideoItem[] = [
   {
     id: 1,
-    title: 'Year of Return Experience in Ghana',
-    description: 'Another great experience in Ghana courtesy of TheBridgeZone who took these travelers on an unforgettable journey.',
-    thumbnailUrl: 'https://scontent.facc6-1.fna.fbcdn.net/v/t15.5256-10/69953916_508017389729127_2652408614700834816_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=df419e&_nc_ohc=GqgONqaP2bkQ7kNvgGTwQWM&_nc_zt=23&_nc_ht=scontent.facc6-1.fna',
-    videoUrl: 'https://www.facebook.com/yearofreturn/videos/141430231180908/',
-    source: 'Facebook',
+    title: 'Diaspora Homecoming Experience',
+    description: 'Experience the joy and celebration as the diaspora reconnects with their roots in Ghana.',
+    thumbnailUrl: videoThumb1,
+    videoUrl: '/videos/tbz-video-1.mp4',
+    source: 'TBZ',
+  },
+  {
+    id: 2,
+    title: 'Village Heritage Tour',
+    description: 'Explore the rich cultural heritage and historic villages of Ghana with TheBridgeZone.',
+    thumbnailUrl: videoThumb2,
+    videoUrl: '/videos/tbz-video-2.mp4',
+    source: 'TBZ',
+  },
+  {
+    id: 3,
+    title: 'Cultural Reunion Ceremony',
+    description: 'Witness the emotional reunions and traditional ceremonies that bring the diaspora home.',
+    thumbnailUrl: videoThumb3,
+    videoUrl: '/videos/tbz-video-3.mp4',
+    source: 'TBZ',
+  },
+  {
+    id: 4,
+    title: 'Arrival at Kotoka International',
+    description: 'The moment of arrival - touching down in Ghana and beginning the journey home.',
+    thumbnailUrl: videoThumbInstagram,
+    videoUrl: 'https://www.instagram.com/reel/DTN3v1yjWMr/?igsh=Mzk1OTlyM295Zzh2',
+    source: 'Instagram',
   },
 ];
 
@@ -37,14 +65,14 @@ const VideoSection = () => {
           </p>
         </div>
 
-        {/* Video Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {/* Video Grid - 2x2 layout for balance */}
+        <div className="grid md:grid-cols-2 gap-6">
           {videoArticles.map((video, index) => (
             <a
               key={video.id}
               href={video.videoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+              target={video.source === 'Instagram' ? '_blank' : undefined}
+              rel={video.source === 'Instagram' ? 'noopener noreferrer' : undefined}
               className="group relative overflow-hidden rounded-xl bg-card border border-border opacity-0 animate-fade-in-up hover-lift"
               style={{ animationDelay: `${(index + 1) * 150}ms`, animationFillMode: 'forwards' }}
             >
@@ -54,9 +82,6 @@ const VideoSection = () => {
                   src={video.thumbnailUrl}
                   alt={video.title}
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  onError={(e) => {
-                    e.currentTarget.src = 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=600&h=400&fit=crop';
-                  }}
                 />
                 
                 {/* Dark overlay */}

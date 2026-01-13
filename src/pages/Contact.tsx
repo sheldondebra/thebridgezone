@@ -27,7 +27,7 @@ const Contact = () => (
                   <div className="space-y-1">
                     <div>
                       <span className="font-montserrat text-xs text-muted-foreground">US Number:</span>
-                      <a href="tel:+233243024314" className="font-montserrat text-sm text-primary hover:underline block">+233 24 302 4314</a>
+                      <a href="tel:+14437690162" className="font-montserrat text-sm text-primary hover:underline block">+1 443 769 0162</a>
                     </div>
                     <div>
                       <span className="font-montserrat text-xs text-muted-foreground">Local Ghana:</span>

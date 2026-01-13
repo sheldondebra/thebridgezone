@@ -1,9 +1,8 @@
-import { Calendar, Clock, ExternalLink, Play } from 'lucide-react';
+import { Calendar, Clock, ExternalLink, Play, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import articleNdgVisit from '@/assets/article-ndg-visit.jpg';
 import articleMyjoyTourism from '@/assets/article-myjoy-tourism.jpg';
 import articleGhanawebDiaspora from '@/assets/article-ghanaweb-diaspora.jpg';
-import articlePulseDiaspora from '@/assets/article-pulse-diaspora.jpg';
 
 interface Post {
   id: number;
@@ -193,6 +192,17 @@ const FeaturedPosts = () => {
                   </div>
                 </a>
               ))}
+            
+            {/* View More Link */}
+            <Link
+              to="/blog"
+              className="group flex items-center justify-center gap-2 py-4 bg-card border border-border rounded-xl hover:border-primary hover:bg-primary/5 transition-all duration-300"
+            >
+              <span className="font-montserrat text-sm font-medium text-foreground group-hover:text-primary transition-colors">
+                View All Articles
+              </span>
+              <ArrowRight className="w-4 h-4 text-primary group-hover:translate-x-1 transition-transform" />
+            </Link>
           </div>
         </div>
       </div>
