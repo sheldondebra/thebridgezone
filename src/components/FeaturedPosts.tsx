@@ -195,7 +195,7 @@ const FeaturedPosts = () => {
             
             {/* View More Link */}
             <Link
-              to="/blog"
+              to="/news/blog"
               className="group flex items-center justify-center gap-2 py-4 bg-card border border-border rounded-xl hover:border-primary hover:bg-primary/5 transition-all duration-300"
             >
               <span className="font-montserrat text-sm font-medium text-foreground group-hover:text-primary transition-colors">
