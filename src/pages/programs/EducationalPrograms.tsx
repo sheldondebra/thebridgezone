@@ -100,12 +100,12 @@ const EducationalPrograms = () => {
               <img 
                 src={eventTeamMeeting} 
                 alt="Educational workshop" 
-                className="rounded-xl w-full object-cover aspect-video"
+                className="rounded-xl w-full object-cover object-top aspect-video"
               />
               <img 
                 src={eventOfficeMeeting} 
                 alt="Mentorship meeting" 
-                className="rounded-xl w-full object-cover aspect-video"
+                className="rounded-xl w-full object-cover object-[center_25%] aspect-video"
               />
             </div>
           </ScrollReveal>
