@@ -14,7 +14,7 @@ const videoArticles: VideoItem[] = [
     id: 1,
     title: 'Year of Return Experience in Ghana',
     description: 'Another great experience in Ghana courtesy of TheBridgeZone who took these travelers on an unforgettable journey.',
-    thumbnailUrl: 'https://scontent.facc6-1.fna.fbcdn.net/v/t15.5256-10/69953916_508017389729127_2652408614700834816_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=df419e&_nc_ohc=GqgONqaP2bkQ7kNvgGTwQWM&_nc_zt=23&_nc_ht=scontent.facc6-1.fna&oh=00_AYH_B8rLSo2y5SQxQDN5MJQJ0yN5eMnZQ0D3iY0qW6LKAw&oe=67C3F123',
+    thumbnailUrl: 'https://scontent.facc6-1.fna.fbcdn.net/v/t15.5256-10/69953916_508017389729127_2652408614700834816_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=df419e&_nc_ohc=GqgONqaP2bkQ7kNvgGTwQWM&_nc_zt=23&_nc_ht=scontent.facc6-1.fna',
     videoUrl: 'https://www.facebook.com/yearofreturn/videos/141430231180908/',
     source: 'Facebook',
   },
@@ -49,11 +49,14 @@ const VideoSection = () => {
               style={{ animationDelay: `${(index + 1) * 150}ms`, animationFillMode: 'forwards' }}
             >
               {/* Thumbnail */}
-              <div className="aspect-video overflow-hidden relative">
+              <div className="aspect-video overflow-hidden relative bg-muted">
                 <img
                   src={video.thumbnailUrl}
                   alt={video.title}
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  onError={(e) => {
+                    e.currentTarget.src = 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=600&h=400&fit=crop';
+                  }}
                 />
                 
                 {/* Dark overlay */}
