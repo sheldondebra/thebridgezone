@@ -162,7 +162,7 @@ const galleryImages: GalleryImage[] = [
   { src: eventNightGarden, category: ['dinners'] },
   { src: eventRestaurantMeeting, category: ['dinners', 'networking'] },
   // Removed position 15: eventRestaurantDuo
-  { src: eventRestaurantGroup, category: ['dinners'] },
+  // Removed position 16: eventRestaurantGroup
   
   // Ceremonies
   { src: eventPinningCeremony, category: ['ceremonies'] },
@@ -184,7 +184,7 @@ const galleryImages: GalleryImage[] = [
   { src: eventConferenceChat, category: ['conferences'] },
   { src: eventForbesSummit, category: ['conferences'] },
   { src: eventForbesBackdrop, category: ['conferences'] },
-  { src: eventForbesSign, category: ['conferences'] },
+  // Removed position 35: eventForbesSign
   { src: eventKinSummit, category: ['conferences'] },
   { src: eventLtsMeeting, category: ['conferences', 'networking'] },
   { src: eventRadioInterview, category: ['conferences'] },
