@@ -187,10 +187,10 @@ const Footer = () => {
                   <div>
                     <span className="font-montserrat text-[10px] text-secondary-foreground/50 uppercase tracking-wider">US Number</span>
                     <a
-                      href="tel:+233243024314"
+                      href="tel:+14437690162"
                       className="font-montserrat text-sm text-secondary-foreground/70 hover:text-primary transition-colors duration-200 block"
                     >
-                      +233 24 302 4314
+                      +1 443 769 0162
                     </a>
                   </div>
                   <div>
