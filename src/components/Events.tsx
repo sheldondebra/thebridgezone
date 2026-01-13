@@ -106,7 +106,7 @@ const Events = () => {
               </p>
             </div>
             <Button variant="outline" size="lg" asChild className="self-start lg:self-auto hover-scale">
-              <Link to="/upcoming-events" className="flex items-center gap-2">
+              <Link to="/events#upcoming" className="flex items-center gap-2">
                 View Full Calendar
                 <ArrowRight className="w-4 h-4" />
               </Link>
