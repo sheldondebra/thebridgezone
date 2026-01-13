@@ -6,7 +6,7 @@ import { Linkedin, Mail } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import founderImage from '@/assets/founder.png';
 import hopeSullivan from '@/assets/hope-sullivan.jpg';
-import anneMathis from '@/assets/anne-mathis.jpg';
+import anneMathis from '@/assets/anne-mathis-new.jpg';
 import asorKyei from '@/assets/asor-kyei.jpg';
 import brightAdase from '@/assets/bright-adase.jpg';
 import jazielMensah from '@/assets/jaziel-mensah.jpg';
