@@ -92,9 +92,9 @@ const Navbar = () => {
     >
       <div className="container mx-auto px-4 lg:px-8 flex items-center justify-between">
         <Link to="/" className="flex items-center gap-2.5 group">
-          <img src={logo} alt="Bridge Zone Global" className="h-10 w-10 lg:h-11 lg:w-11 object-contain transition-transform duration-300 group-hover:scale-105" />
+          <img src={logo} alt="TheBridgeZone Global" className="h-10 w-10 lg:h-11 lg:w-11 object-contain transition-transform duration-300 group-hover:scale-105" />
           <div className="flex flex-col">
-            <span className={`font-playfair font-bold text-base lg:text-lg leading-tight transition-colors duration-300 ${isScrolled ? 'text-foreground' : 'text-secondary'}`}>Bridge Zone</span>
+            <span className={`font-playfair font-bold text-base lg:text-lg leading-tight transition-colors duration-300 ${isScrolled ? 'text-foreground' : 'text-secondary'}`}>TheBridgeZone</span>
             <span className={`text-[10px] font-montserrat tracking-[0.15em] uppercase transition-colors duration-300 ${isScrolled ? 'text-muted-foreground' : 'text-secondary/70'}`}>Global</span>
           </div>
         </Link>

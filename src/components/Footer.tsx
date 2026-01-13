@@ -88,12 +88,12 @@ const Footer = () => {
             <a href="#home" className="flex items-center gap-3 mb-6">
               <img
                 src={logo}
-                alt="Bridge Zone Global"
+                alt="TheBridgeZone Global"
                 className="h-12 w-12 object-contain"
               />
               <div>
                 <span className="font-playfair font-bold text-xl block">
-                  Bridge Zone
+                  TheBridgeZone
                 </span>
                 <span className="text-xs font-montserrat tracking-widest uppercase text-secondary-foreground/70">
                   Global
@@ -183,12 +183,20 @@ const Footer = () => {
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="w-5 h-5 text-primary flex-shrink-0" />
-                <a
-                  href="tel:+23323345559"
-                  className="font-montserrat text-sm text-secondary-foreground/70 hover:text-primary transition-colors duration-200"
-                >
-                  +233 23345559
-                </a>
+                <div className="flex flex-col">
+                  <a
+                    href="tel:+233243024314"
+                    className="font-montserrat text-sm text-secondary-foreground/70 hover:text-primary transition-colors duration-200"
+                  >
+                    +233 24 302 4314
+                  </a>
+                  <a
+                    href="tel:+233550864556"
+                    className="font-montserrat text-sm text-secondary-foreground/70 hover:text-primary transition-colors duration-200"
+                  >
+                    +233 55 086 4556
+                  </a>
+                </div>
               </li>
             </ul>
           </div>
@@ -200,7 +208,7 @@ const Footer = () => {
         <div className="container mx-auto px-4 lg:px-8 py-6">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
             <p className="font-montserrat text-xs text-secondary-foreground/60 text-center md:text-left">
-              © {new Date().getFullYear()} Bridge Zone Global. All rights reserved.
+              © {new Date().getFullYear()} TheBridgeZone Global. All rights reserved.
             </p>
             <div className="flex items-center gap-6">
               {footerLinks.legal.map((link) => (

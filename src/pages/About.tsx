@@ -44,7 +44,7 @@ const values = [
 ];
 
 const milestones = [
-  { year: '2017', title: 'Foundation', description: 'The BridgeZone Global was founded by Prince Anthony Bart-Appiah' },
+  { year: '2017', title: 'Foundation', description: 'TheBridgeZone Global was founded by Prince Anthony Bart-Appiah' },
   { year: '2019', title: 'Year of Return', description: 'Participated in Ghana\'s historic diaspora engagement initiative' },
   { year: '2023', title: 'Panama Partnership', description: 'Ghana-Panama Parliamentary Friendship Agreement established' },
   { year: '2026', title: 'Akwamu Rising', description: 'Launching strategic campaign across the United States' },
@@ -205,7 +205,7 @@ const About = () => {
               <div className="space-y-4 font-montserrat text-muted-foreground leading-relaxed">
                 <ScrollReveal animation="fade-up" delay={100}>
                   <p>
-                    The BridgeZone Global was founded in 2017 by <strong className="text-foreground">Prince Anthony 
+                    TheBridgeZone Global was founded in 2017 by <strong className="text-foreground">Prince Anthony 
                     Bart-Appiah</strong>, a Ghanaian royal, entrepreneur, and cultural diplomat from the Akwamu 
                     Traditional Family of Ghana. He is a grandson of Nana Afrakoma II, Queenmother of the 
                     Akwamu Traditional Area, and a nephew of the reigning Omanhene (paramount chief) of Akwamu.
@@ -252,7 +252,7 @@ const About = () => {
                 Our Core Values
               </h2>
               <p className="font-montserrat text-muted-foreground">
-                These principles guide everything we do at Bridge Zone Global.
+                These principles guide everything we do at TheBridgeZone Global.
               </p>
             </div>
           </ScrollReveal>

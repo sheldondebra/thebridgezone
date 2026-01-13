@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 
 const News = () => (
   <Layout>
-    <PageHeader title="News & Insights" subtitle="Stay updated with the latest from Bridge Zone Global." />
+    <PageHeader title="News & Insights" subtitle="Stay updated with the latest from TheBridgeZone Global." />
     <NewsInsights />
     <section className="py-16">
       <div className="container mx-auto px-4 text-center">
