@@ -7,7 +7,7 @@ import { GraduationCap, BookOpen, Award, Users, CheckCircle, Globe, UserCheck, H
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
 import mentorshipSession from '@/assets/mentorship-session.png';
-import villageTour from '@/assets/village-tour.png';
+import eventUbuntuClass from '@/assets/event-ubuntu-class.jpg';
 import diasporaAlliance from '@/assets/diaspora-alliance.png';
 import africaConnections from '@/assets/africa-connections.png';
 
@@ -213,9 +213,9 @@ const Education = () => {
             <ScrollReveal animation="fade-right">
               <div className="relative">
                 <img
-                  src={villageTour}
-                  alt="Cultural education tour"
-                  className="rounded-2xl shadow-xl w-full object-cover aspect-[4/3]"
+                  src={eventUbuntuClass}
+                  alt="Educational classroom session"
+                  className="rounded-2xl shadow-xl w-full object-cover object-top aspect-[4/3]"
                 />
               </div>
             </ScrollReveal>
