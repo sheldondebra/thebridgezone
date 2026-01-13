@@ -4,6 +4,7 @@ import ImpactStats from '@/components/ImpactStats';
 import Services from '@/components/Services';
 import PartnersSection from '@/components/PartnersSection';
 import FeaturedPosts from '@/components/FeaturedPosts';
+import VideoSection from '@/components/VideoSection';
 import LeadershipMoment from '@/components/LeadershipMoment';
 import Testimonials from '@/components/Testimonials';
 import CTA from '@/components/CTA';
@@ -16,6 +17,7 @@ const Index = () => {
       <Services />
       <PartnersSection />
       <FeaturedPosts />
+      <VideoSection />
       <LeadershipMoment />
       <Testimonials />
       <CTA />
