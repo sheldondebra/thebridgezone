@@ -7,23 +7,22 @@ import logo from '@/assets/logo.png';
 
 const footerLinks = {
   navigation: [
-    { label: 'Home', href: '#home' },
-    { label: 'About Us', href: '#about' },
-    { label: 'What We Do', href: '#programs' },
-    { label: 'Events', href: '#events' },
-    { label: 'News', href: '#news' },
+    { label: 'Home', href: '/' },
+    { label: 'About Us', href: '/about' },
+    { label: 'What We Do', href: '/what-we-do' },
+    { label: 'Events', href: '/events' },
+    { label: 'News', href: '/news' },
   ],
   resources: [
-    { label: 'Our Story', href: '#about' },
-    { label: 'Impact Report', href: '#' },
-    { label: 'Media Kit', href: '#' },
-    { label: 'FAQs', href: '#' },
-    { label: 'Careers', href: '#' },
+    { label: 'Our Story', href: '/about' },
+    { label: 'Gallery', href: '/gallery' },
+    { label: 'Team', href: '/team' },
+    { label: 'FAQs', href: '/get-involved#faq' },
+    { label: 'Get Involved', href: '/get-involved' },
   ],
   legal: [
-    { label: 'Privacy Policy', href: '#' },
-    { label: 'Terms of Service', href: '#' },
-    { label: 'Cookie Policy', href: '#' },
+    { label: 'Contact Us', href: '/contact' },
+    { label: 'Donate', href: '/donate' },
   ],
 };
 
