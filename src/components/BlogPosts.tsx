@@ -1,4 +1,13 @@
 import { Calendar, Clock, ExternalLink } from 'lucide-react';
+import blogMyjoyHonour from '@/assets/blog-myjoy-honour.png';
+import blogAfroRoads from '@/assets/blog-afro-roads.png';
+import blogCaliGala from '@/assets/blog-cali-gala.png';
+import blogCaracolPrince from '@/assets/blog-caracol-prince.png';
+import blogPulseDiaspora from '@/assets/blog-pulse-diaspora.png';
+import blogEltiempoPrince from '@/assets/blog-eltiempo-prince.png';
+import blogMyjoyBidec from '@/assets/blog-myjoy-bidec.png';
+import blogMyjoyTallest from '@/assets/blog-myjoy-tallest.png';
+import blogGbnTallest from '@/assets/blog-gbn-tallest.png';
 
 interface BlogPost {
   id: number;
@@ -16,8 +25,8 @@ const blogPosts: BlogPost[] = [
     id: 1,
     title: 'TheBridgeZone Global Receives Honour at Black History Festival 2025',
     excerpt: 'Recognition for promoting Pan-African unity and connecting the diaspora through cultural heritage and education.',
-    image: 'https://www.myjoyonline.com/wp-content/uploads/2025/01/Black-History-Festival-2025.jpg',
-    date: '2025-02-15',
+    image: blogMyjoyHonour,
+    date: '2025-04-15',
     readTime: '4 min read',
     category: 'Awards',
     externalLink: 'https://www.myjoyonline.com/bridgezone-global-receives-honour-at-black-history-festival-2025-for-promoting-pan-african-unity/',
@@ -26,18 +35,18 @@ const blogPosts: BlogPost[] = [
     id: 2,
     title: 'All Roads Lead to Africa: Connecting Culture and Creativity',
     excerpt: 'Exploring how TheBridgeZone Global is fostering creative connections between Africa and its diaspora communities.',
-    image: 'https://afro.com/wp-content/uploads/2024/08/All-Roads-Lead-to-Africa.jpg',
-    date: '2024-08-20',
+    image: blogAfroRoads,
+    date: '2021-12-19',
     readTime: '5 min read',
     category: 'Culture',
     externalLink: 'https://afro.com/all-roads-lead-to-africa-connects-culture-and-creativity-2/',
   },
   {
     id: 3,
-    title: 'Cali Recognizes 11 Leaders at Gala "Cali Orgullosamente Afro"',
+    title: "Cali Recognizes 11 Leaders at Gala 'Cali Orgullosamente Afro'",
     excerpt: 'Prince Anthony Bart-Appiah among personalities honored for their leadership in promoting African heritage.',
-    image: 'https://www.cali.gov.co/bienestar/imagenes/noticias/184125/gala-cali-orgullosamente-afro.jpg',
-    date: '2024-12-10',
+    image: blogCaliGala,
+    date: '2024-12-16',
     readTime: '3 min read',
     category: 'Recognition',
     externalLink: 'https://www.cali.gov.co/bienestar/publicaciones/184125/11-personalidades-fueron-reconocidos-por-su-liderazgo-en-la-gala-cali-orgullosamente-afro/',
@@ -46,18 +55,18 @@ const blogPosts: BlogPost[] = [
     id: 4,
     title: 'Ghanaian Prince Visits Cali to Strengthen Cooperation',
     excerpt: 'Prince Anthony Bart-Appiah arrives in Cali with the objective of building stronger ties between Ghana and Colombia.',
-    image: 'https://caracol.com.co/resizer/v2/GHANAIAN-PRINCE.jpg',
+    image: blogCaracolPrince,
     date: '2024-12-15',
     readTime: '4 min read',
     category: 'Diplomacy',
-    externalLink: 'https://caracol.com.co/2024/12/15/principe-de-ghana-visita-cali-con-el-objetivo-de-concretar-cooperacion-entre-los-paises/?outputType=amp',
+    externalLink: 'https://caracol.com.co/2024/12/15/principe-de-ghana-visita-cali-con-el-objetivo-de-concretar-cooperacion-entre-los-paises/',
   },
   {
     id: 5,
     title: 'The Ghanaian Royal Bridging Africa and Its Diaspora',
     excerpt: 'How Prince Anthony Bart-Appiah is building cultural and economic bridges across continents through TheBridgeZone Global.',
-    image: 'https://www.pulse.com.gh/img/incoming/prince-anthony-bart-appiah.jpg',
-    date: '2025-06-01',
+    image: blogPulseDiaspora,
+    date: '2024-03-30',
     readTime: '6 min read',
     category: 'Profile',
     externalLink: 'https://www.pulse.com.gh/story/prince-anthony-bart-appiah-the-ghanaian-royal-bridging-africa-and-its-diaspora-2025060118273311885',
@@ -66,47 +75,37 @@ const blogPosts: BlogPost[] = [
     id: 6,
     title: 'A Prince from Another Continent Arrives in Cali',
     excerpt: 'El Tiempo reports on the arrival of Ghanaian royalty to strengthen cultural and economic ties with Colombia.',
-    image: 'https://www.eltiempo.com/uploads/2024/12/principe-ghana-cali.jpg',
+    image: blogEltiempoPrince,
     date: '2024-12-16',
     readTime: '3 min read',
     category: 'International',
-    externalLink: 'https://www.eltiempo.com/amp/colombia/cali/a-cali-llego-un-principe-proveniente-de-otro-continente-de-quien-se-trata-3409600',
+    externalLink: 'https://www.eltiempo.com/colombia/cali/a-cali-llego-un-principe-proveniente-de-otro-continente-de-quien-se-trata-3409600',
   },
   {
     id: 7,
-    title: "Let's Tell the African Story from Our Own Perspectives",
-    excerpt: 'Tourism Minister emphasizes the importance of authentic African narratives in global discourse.',
-    image: 'https://www.newsghana.com.gh/wp-content/uploads/2024/tourism-minister.jpg',
-    date: '2024-09-15',
-    readTime: '4 min read',
-    category: 'Tourism',
-    externalLink: 'https://www.newsghana.com.gh/lets-tell-the-african-story-from-our-own-perspectives-tourism-minister/',
-  },
-  {
-    id: 8,
     title: 'BIDEC and Ghana Dance Association Engage GTA on Dance Tourism',
     excerpt: 'Strategic discussions on leveraging dance as a tourism driver for Ghana and the diaspora community.',
-    image: 'https://www.myjoyonline.com/wp-content/uploads/2024/bidec-gta-dance.jpg',
-    date: '2024-10-20',
+    image: blogMyjoyBidec,
+    date: '2025-04-25',
     readTime: '5 min read',
     category: 'Partnership',
     externalLink: 'https://www.myjoyonline.com/bidec-and-ghana-dance-association-engages-ghana-tourism-authority-on-dance-tourism/',
   },
   {
-    id: 9,
+    id: 8,
     title: 'TheBridgeZone Extends Help to the Tallest Man in Volta Region',
     excerpt: 'Joy News reports on how TheBridgeZone Global is making a difference in individual lives through humanitarian outreach.',
-    image: 'https://www.myjoyonline.com/wp-content/uploads/2021/08/tallest-man-volta.jpg',
-    date: '2021-08-01',
+    image: blogMyjoyTallest,
+    date: '2021-08-02',
     readTime: '3 min read',
     category: 'Humanitarian',
     externalLink: 'https://www.myjoyonline.com/joy-news-gets-results-the-bridge-zone-extends-help-to-the-tallest-man-in-volta-region/',
   },
   {
-    id: 10,
+    id: 9,
     title: 'TheBridgeZone Supports Tallest Man in Volta Region',
     excerpt: 'Ghana Business News covers the charitable support provided by TheBridgeZone to community members in need.',
-    image: 'https://www.ghanabusinessnews.com/wp-content/uploads/2021/08/volta-support.jpg',
+    image: blogGbnTallest,
     date: '2021-08-02',
     readTime: '4 min read',
     category: 'Community',
@@ -147,10 +146,7 @@ const BlogPosts = () => {
                 <img
                   src={post.image}
                   alt={post.title}
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  onError={(e) => {
-                    e.currentTarget.src = 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=600&h=400&fit=crop';
-                  }}
+                  className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                 />
                 <div className="absolute top-3 left-3">
                   <span className="inline-flex items-center gap-1 px-3 py-1 bg-primary text-primary-foreground text-xs font-montserrat font-medium rounded-full">
