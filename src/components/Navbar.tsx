@@ -135,13 +135,31 @@ const Navbar = () => {
           <ul className="space-y-1 mb-4">
             {navLinks.map((link) => (
               <li key={link.label}>
-                <Link to={link.href} className="block font-montserrat text-sm font-medium text-foreground hover:text-primary hover:bg-primary/5 px-4 py-3 rounded-lg transition-colors duration-200">{link.label}</Link>
-                {link.dropdown && (
-                  <div className="pl-8">
-                    {link.dropdown.map((item) => (
-                      <Link key={item.label} to={item.href} className="block font-montserrat text-sm text-muted-foreground hover:text-primary px-4 py-2">{item.label}</Link>
-                    ))}
+                {link.dropdown ? (
+                  <div>
+                    <button
+                      onClick={() => setOpenDropdown(openDropdown === link.label ? null : link.label)}
+                      className="w-full flex items-center justify-between font-montserrat text-sm font-medium text-foreground hover:text-primary hover:bg-primary/5 px-4 py-3 rounded-lg transition-colors duration-200"
+                    >
+                      {link.label}
+                      <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${openDropdown === link.label ? 'rotate-180' : ''}`} />
+                    </button>
+                    <div className={`overflow-hidden transition-all duration-200 ${openDropdown === link.label ? 'max-h-48 opacity-100' : 'max-h-0 opacity-0'}`}>
+                      <div className="pl-4 py-1 bg-muted/50 rounded-lg mx-4 mb-2">
+                        {link.dropdown.map((item) => (
+                          <Link 
+                            key={item.label} 
+                            to={item.href} 
+                            className="block font-montserrat text-sm text-muted-foreground hover:text-primary px-4 py-2.5 transition-colors"
+                          >
+                            {item.label}
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
                   </div>
+                ) : (
+                  <Link to={link.href} className="block font-montserrat text-sm font-medium text-foreground hover:text-primary hover:bg-primary/5 px-4 py-3 rounded-lg transition-colors duration-200">{link.label}</Link>
                 )}
               </li>
             ))}
