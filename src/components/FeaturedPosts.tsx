@@ -1,11 +1,24 @@
-import { Calendar, Clock, ExternalLink } from 'lucide-react';
+import { Calendar, Clock, ExternalLink, Play } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import articleNdgVisit from '@/assets/article-ndg-visit.jpg';
 import articleMyjoyTourism from '@/assets/article-myjoy-tourism.jpg';
 import articleGhanawebDiaspora from '@/assets/article-ghanaweb-diaspora.jpg';
 import articlePulseDiaspora from '@/assets/article-pulse-diaspora.jpg';
 
-const featuredPosts = [
+interface Post {
+  id: number;
+  title: string;
+  excerpt: string;
+  image: string;
+  date: string;
+  readTime: string;
+  category: string;
+  featured: boolean;
+  externalLink: string;
+  isVideo?: boolean;
+}
+
+const featuredPosts: Post[] = [
   {
     id: 1,
     title: 'Prince Anthony Bart-Appiah to Visit the United States for Strategic Dialogue',
@@ -16,6 +29,7 @@ const featuredPosts = [
     category: 'News',
     featured: true,
     externalLink: 'https://northdallasgazette.com/2026/01/07/ghanaian-royal-prince-anthony-bart-appiah-to-visit-the-united-states-in-january-for-strategic-dialogue-on-education-heritage-and-global-partnership/',
+    isVideo: false,
   },
   {
     id: 2,
@@ -27,19 +41,36 @@ const featuredPosts = [
     category: 'Tourism',
     featured: false,
     externalLink: 'https://www.myjoyonline.com/how-ghanas-prince-anthony-is-transforming-diaspora-tourism-in-africa/',
+    isVideo: false,
   },
   {
     id: 3,
     title: "Reconnecting the Diaspora: Tourism Mission Gains Global Attention",
-    excerpt: 'Through The BridgeZone Global, Prince Anthony is reshaping how visitors experience Ghana with authentic cultural immersion.',
+    excerpt: 'Through TheBridgeZone Global, Prince Anthony is reshaping how visitors experience Ghana with authentic cultural immersion.',
     image: articleGhanawebDiaspora,
     date: '2025-06-01',
     readTime: '4 min read',
     category: 'Heritage',
     featured: false,
     externalLink: 'https://www.ghanaweb.com/GhanaHomePage/entertainment/Reconnecting-the-Diaspora-Prince-Anthony-Bart-Appiah-s-tourism-mission-gains-global-attention-1986272',
+    isVideo: false,
   },
 ];
+
+const VideoIndicator = () => (
+  <div className="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/30 transition-colors duration-300">
+    <div className="relative">
+      <div className="absolute inset-0 bg-primary/30 rounded-full animate-ping" style={{ animationDuration: '2s' }} />
+      <div className="relative w-14 h-14 bg-primary/90 rounded-full flex items-center justify-center shadow-xl group-hover:bg-primary group-hover:scale-110 transition-all duration-300">
+        <Play className="w-5 h-5 text-primary-foreground ml-0.5" fill="currentColor" />
+      </div>
+    </div>
+    <div className="absolute top-3 left-3 bg-red-600 text-white px-2 py-1 rounded-sm text-xs font-montserrat font-bold uppercase tracking-wider flex items-center gap-1">
+      <div className="w-1.5 h-1.5 bg-white rounded-full animate-pulse" />
+      Video
+    </div>
+  </div>
+);
 
 const FeaturedPosts = () => {
   return (
@@ -73,12 +104,13 @@ const FeaturedPosts = () => {
                 rel="noopener noreferrer"
                 className="group relative overflow-hidden rounded-2xl bg-card border border-border hover-lift"
               >
-                <div className="aspect-[4/3] overflow-hidden">
+                <div className="aspect-[4/3] overflow-hidden relative">
                   <img
                     src={post.image}
                     alt={post.title}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
+                  {post.isVideo && <VideoIndicator />}
                 </div>
                 <div className="absolute inset-0 bg-gradient-to-t from-secondary via-secondary/40 to-transparent" />
                 <div className="absolute bottom-0 left-0 right-0 p-6 md:p-8">
@@ -123,17 +155,24 @@ const FeaturedPosts = () => {
                   className="group flex gap-4 bg-card border border-border rounded-xl overflow-hidden hover-lift opacity-0 animate-fade-in-up"
                   style={{ animationDelay: `${(index + 1) * 100}ms`, animationFillMode: 'forwards' }}
                 >
-                  <div className="w-32 md:w-40 flex-shrink-0 overflow-hidden">
+                  <div className="w-32 md:w-40 flex-shrink-0 overflow-hidden relative">
                     <img
                       src={post.image}
                       alt={post.title}
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
+                    {post.isVideo && (
+                      <div className="absolute inset-0 flex items-center justify-center bg-black/30">
+                        <div className="w-10 h-10 bg-primary/90 rounded-full flex items-center justify-center">
+                          <Play className="w-4 h-4 text-primary-foreground ml-0.5" fill="currentColor" />
+                        </div>
+                      </div>
+                    )}
                   </div>
                   <div className="flex flex-col justify-center py-4 pr-4">
                     <span className="inline-flex items-center gap-1 font-montserrat text-[10px] font-semibold text-primary uppercase tracking-wider mb-1">
                       {post.category}
-                      <ExternalLink className="w-2.5 h-2.5" />
+                      {post.isVideo ? <Play className="w-2.5 h-2.5" /> : <ExternalLink className="w-2.5 h-2.5" />}
                     </span>
                     <h4 className="font-playfair text-base md:text-lg font-bold text-foreground group-hover:text-primary transition-colors line-clamp-2 mb-2">
                       {post.title}

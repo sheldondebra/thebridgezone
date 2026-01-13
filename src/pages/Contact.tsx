@@ -22,7 +22,11 @@ const Contact = () => (
               </div>
               <div className="flex items-start gap-4">
                 <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center"><Phone className="w-5 h-5 text-primary" /></div>
-                <div><p className="font-montserrat font-medium text-foreground">Phone</p><a href="tel:+23323345559" className="font-montserrat text-sm text-primary hover:underline">+233 23345559</a></div>
+                <div>
+                  <p className="font-montserrat font-medium text-foreground">Phone</p>
+                  <a href="tel:+233243024314" className="font-montserrat text-sm text-primary hover:underline block">+233 24 302 4314</a>
+                  <a href="tel:+233550864556" className="font-montserrat text-sm text-primary hover:underline block">+233 55 086 4556</a>
+                </div>
               </div>
               <div className="flex items-start gap-4">
                 <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center"><Instagram className="w-5 h-5 text-primary" /></div>

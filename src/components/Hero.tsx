@@ -109,11 +109,11 @@ const Hero = () => {
                     className="relative overflow-hidden rounded-full bg-gradient-to-b from-muted/50 to-muted"
                     style={{ aspectRatio: '1' }}
                   >
-                    <img
-                      src={founderImage}
-                      alt="Prince Anthony Bart-Appiah, Founder of Bridge Zone Global"
-                      className="w-full h-full object-cover object-top scale-110"
-                    />
+                                    <img
+                                      src={founderImage}
+                                      alt="Prince Anthony Bart-Appiah, Founder of TheBridgeZone Global"
+                                      className="w-full h-full object-cover object-top scale-110"
+                                    />
                   </div>
                   
                   {/* Founder Badge */}
@@ -212,7 +212,7 @@ const Hero = () => {
                 >
                   <img
                     src={founderImage}
-                    alt="Prince Anthony Bart-Appiah, Founder of Bridge Zone Global"
+                    alt="Prince Anthony Bart-Appiah, Founder of TheBridgeZone Global"
                     className="w-full h-full object-cover object-top scale-110"
                   />
                 </div>

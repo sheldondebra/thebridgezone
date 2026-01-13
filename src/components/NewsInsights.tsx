@@ -1,4 +1,4 @@
-import { ArrowRight, Calendar, ExternalLink } from 'lucide-react';
+import { ArrowRight, Calendar, ExternalLink, Play } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
 import articleNdgVisit from '@/assets/article-ndg-visit.jpg';
@@ -6,7 +6,18 @@ import articleMyjoyTourism from '@/assets/article-myjoy-tourism.jpg';
 import articleGhanawebDiaspora from '@/assets/article-ghanaweb-diaspora.jpg';
 import articlePulseDiaspora from '@/assets/article-pulse-diaspora.jpg';
 
-const articles = [
+interface Article {
+  id: number;
+  title: string;
+  excerpt: string;
+  date: string;
+  category: string;
+  image: string;
+  link: string;
+  isVideo?: boolean;
+}
+
+const articles: Article[] = [
   {
     id: 1,
     title: 'Prince Anthony Bart-Appiah to Visit the United States for Strategic Dialogue on Education, Heritage, and Global Partnership',
@@ -15,15 +26,17 @@ const articles = [
     category: 'News',
     image: articleNdgVisit,
     link: 'https://northdallasgazette.com/2026/01/07/ghanaian-royal-prince-anthony-bart-appiah-to-visit-the-united-states-in-january-for-strategic-dialogue-on-education-heritage-and-global-partnership/',
+    isVideo: false,
   },
   {
     id: 2,
     title: "How Ghana's Prince Anthony is Transforming Diaspora Tourism in Africa",
-    excerpt: 'Ghanaian royal Prince Anthony Bart-Appiah is on a mission to elevate tourism—believing it should heal hearts and reconnect souls through The BridgeZone Global.',
+    excerpt: 'Ghanaian royal Prince Anthony Bart-Appiah is on a mission to elevate tourism—believing it should heal hearts and reconnect souls through TheBridgeZone Global.',
     date: 'June 2, 2025',
     category: 'Tourism',
     image: articleMyjoyTourism,
     link: 'https://www.myjoyonline.com/how-ghanas-prince-anthony-is-transforming-diaspora-tourism-in-africa/',
+    isVideo: false,
   },
   {
     id: 3,
@@ -33,6 +46,7 @@ const articles = [
     category: 'Heritage',
     image: articleGhanawebDiaspora,
     link: 'https://www.ghanaweb.com/GhanaHomePage/entertainment/Reconnecting-the-Diaspora-Prince-Anthony-Bart-Appiah-s-tourism-mission-gains-global-attention-1986272',
+    isVideo: false,
   },
   {
     id: 4,
@@ -42,8 +56,24 @@ const articles = [
     category: 'Culture',
     image: articlePulseDiaspora,
     link: 'https://www.pulse.com.gh/story/prince-anthony-bart-appiah-the-ghanaian-royal-bridging-africa-and-its-diaspora-2025060118273311885',
+    isVideo: false,
   },
 ];
+
+const VideoIndicator = ({ size = 'large' }: { size?: 'large' | 'small' }) => (
+  <div className="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/30 transition-colors duration-300">
+    <div className="relative">
+      <div className="absolute inset-0 bg-primary/30 rounded-full animate-ping" style={{ animationDuration: '2s' }} />
+      <div className={`relative ${size === 'large' ? 'w-16 h-16' : 'w-12 h-12'} bg-primary/90 rounded-full flex items-center justify-center shadow-xl group-hover:bg-primary group-hover:scale-110 transition-all duration-300`}>
+        <Play className={`${size === 'large' ? 'w-6 h-6' : 'w-4 h-4'} text-primary-foreground ml-0.5`} fill="currentColor" />
+      </div>
+    </div>
+    <div className="absolute top-3 left-3 bg-red-600 text-white px-2 py-1 rounded-sm text-xs font-montserrat font-bold uppercase tracking-wider flex items-center gap-1">
+      <div className="w-1.5 h-1.5 bg-white rounded-full animate-pulse" />
+      Video
+    </div>
+  </div>
+);
 
 const NewsInsights = () => {
   return (
@@ -86,10 +116,11 @@ const NewsInsights = () => {
                   alt={articles[0].title}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
+                {articles[0].isVideo && <VideoIndicator size="large" />}
                 <div className="absolute inset-0 bg-gradient-to-t from-secondary/80 to-transparent" />
                 <span className="absolute top-4 left-4 inline-flex items-center gap-1 px-3 py-1 rounded-full bg-primary text-primary-foreground font-montserrat text-xs font-medium uppercase tracking-wider animate-pulse-glow">
                   {articles[0].category}
-                  <ExternalLink className="w-3 h-3" />
+                  {articles[0].isVideo ? <Play className="w-3 h-3" /> : <ExternalLink className="w-3 h-3" />}
                 </span>
               </div>
               <div className="p-6 lg:p-8">
@@ -104,7 +135,7 @@ const NewsInsights = () => {
                   {articles[0].excerpt}
                 </p>
                 <span className="inline-flex items-center gap-2 font-montserrat text-sm font-medium text-primary group-hover:gap-3 transition-all">
-                  Read Article <ArrowRight className="w-4 h-4" />
+                  {articles[0].isVideo ? 'Watch Video' : 'Read Article'} <ArrowRight className="w-4 h-4" />
                 </span>
               </div>
             </a>
@@ -126,9 +157,10 @@ const NewsInsights = () => {
                   alt={article.title}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
+                {article.isVideo && <VideoIndicator size="small" />}
                 <span className="absolute top-4 left-4 inline-flex items-center gap-1 px-3 py-1 rounded-full bg-primary text-primary-foreground font-montserrat text-xs font-medium uppercase tracking-wider">
                   {article.category}
-                  <ExternalLink className="w-3 h-3" />
+                  {article.isVideo ? <Play className="w-3 h-3" /> : <ExternalLink className="w-3 h-3" />}
                 </span>
               </div>
               <div className="p-5">
