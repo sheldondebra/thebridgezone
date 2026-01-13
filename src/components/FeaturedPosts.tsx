@@ -1,5 +1,4 @@
-import { ArrowRight, Calendar, Clock, ExternalLink } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { Calendar, Clock, ExternalLink } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import articleNdgVisit from '@/assets/article-ndg-visit.jpg';
 import articleMyjoyTourism from '@/assets/article-myjoy-tourism.jpg';
@@ -47,7 +46,7 @@ const FeaturedPosts = () => {
     <section className="py-20 bg-muted/30">
       <div className="container mx-auto px-4 lg:px-8">
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-12">
+        <div className="mb-12">
           <div>
             <span className="font-montserrat text-xs font-semibold text-primary uppercase tracking-widest animate-float">
               Latest Stories
@@ -59,12 +58,6 @@ const FeaturedPosts = () => {
               Stay updated with the latest news about our mission to reconnect the African diaspora.
             </p>
           </div>
-          <Link to="/news/blog">
-            <Button variant="outline" className="group">
-              View All Posts
-              <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" />
-            </Button>
-          </Link>
         </div>
 
         {/* Posts Grid */}

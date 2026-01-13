@@ -61,7 +61,6 @@ import eventPalmTreeChat from '@/assets/event-palm-tree-chat.jpg';
 import eventWhiteGallery from '@/assets/event-white-gallery.jpg';
 import eventLobbyElder from '@/assets/event-lobby-elder.jpg';
 import eventStreetTrio from '@/assets/event-street-trio.jpg';
-import eventOutdoorCouple from '@/assets/event-outdoor-couple.jpg';
 // Batch 7
 import eventTourismCouple from '@/assets/event-tourism-couple.jpg';
 import eventStairwayHandshake from '@/assets/event-stairway-handshake.jpg';
@@ -266,7 +265,6 @@ const galleryImages: GalleryImage[] = [
   { src: eventAirportDashiki, category: ['community', 'cultural'] },
   { src: eventWelcomeHug, category: ['community'] },
   { src: eventCoupleOutdoor, category: ['community'] },
-  { src: eventOutdoorCouple, category: ['community'] },
   { src: eventTourismCouple, category: ['community'] },
   { src: eventBeachPalms, category: ['community'] },
   { src: eventCommunityKids, category: ['community'] },
