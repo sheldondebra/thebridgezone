@@ -150,25 +150,25 @@ const galleryImages: GalleryImage[] = [
   { src: eventDiasporaDinner, category: ['dinners'] },
   { src: eventFormalDinner, category: ['dinners'] },
   { src: eventDinnerGroup, category: ['dinners'] },
-  { src: eventDinnerDiasporaBlue, category: ['dinners'] },
+  // Removed position 4: eventDinnerDiasporaBlue
   { src: eventGalaSelfie, category: ['dinners'] },
   { src: eventGalaHandshake, category: ['dinners'] },
-  { src: eventGalaTrio, category: ['dinners'] },
+  // Removed position 7: eventGalaTrio
   { src: eventGalaDuo, category: ['dinners'] },
   { src: eventGalaThree, category: ['dinners'] },
-  { src: eventNightFormal, category: ['dinners'] },
+  // Removed position 10: eventNightFormal
   { src: eventNightGala, category: ['dinners'] },
   { src: eventWhiteParty, category: ['dinners', 'cultural'] },
   { src: eventNightGarden, category: ['dinners'] },
   { src: eventRestaurantMeeting, category: ['dinners', 'networking'] },
-  { src: eventRestaurantDuo, category: ['dinners', 'networking'] },
+  // Removed position 15: eventRestaurantDuo
   { src: eventRestaurantGroup, category: ['dinners'] },
   
   // Ceremonies
   { src: eventPinningCeremony, category: ['ceremonies'] },
   { src: eventPinningMoment, category: ['ceremonies'] },
   { src: eventTourismAwards, category: ['ceremonies'] },
-  { src: eventAwardSelfie, category: ['ceremonies'] },
+  // Removed position 21: eventAwardSelfie
   { src: eventMissGhana, category: ['ceremonies', 'cultural'] },
   { src: eventMissGhanaFlag, category: ['ceremonies', 'cultural'] },
   { src: eventMissUniverseGroup, category: ['ceremonies'] },
@@ -188,7 +188,7 @@ const galleryImages: GalleryImage[] = [
   { src: eventKinSummit, category: ['conferences'] },
   { src: eventLtsMeeting, category: ['conferences', 'networking'] },
   { src: eventRadioInterview, category: ['conferences'] },
-  { src: eventUrbanLeague, category: ['conferences'] },
+  // Removed position 41: eventUrbanLeague
   
   // Cultural Events
   { src: eventTraditionalDance, category: ['cultural'] },
@@ -215,7 +215,7 @@ const galleryImages: GalleryImage[] = [
   { src: eventTeamMeeting, category: ['networking'] },
   { src: eventOfficeMeeting, category: ['networking'] },
   { src: eventOfficeDuo, category: ['networking'] },
-  { src: eventOfficeGroupFive, category: ['networking'] },
+  // Removed position 65: eventOfficeGroupFive
   { src: eventOfficeGroupWide, category: ['networking'] },
   { src: eventLobbyGreeting, category: ['networking'] },
   { src: eventLobbyGroup, category: ['networking'] },
@@ -225,7 +225,7 @@ const galleryImages: GalleryImage[] = [
   { src: eventHallwayPair, category: ['networking'] },
   { src: eventParkingChat, category: ['networking'] },
   { src: eventPalmTreeChat, category: ['networking'] },
-  { src: eventStairwayHandshake, category: ['networking'] },
+  // Removed position 76: eventStairwayHandshake
   { src: eventBlueSuitHandshake, category: ['networking'] },
   { src: eventGtaHandshake, category: ['networking'] },
   { src: eventMayorHandshake, category: ['networking'] },
@@ -235,7 +235,7 @@ const galleryImages: GalleryImage[] = [
   { src: eventBlueSuitPhone, category: ['networking'] },
   { src: eventYellowSweater, category: ['networking'] },
   { src: eventGroupFour, category: ['networking'] },
-  { src: eventTeamSeven, category: ['networking'] },
+  // Removed position 87: eventTeamSeven
   { src: eventBackstageTrio, category: ['networking'] },
   { src: eventBackstageDuo, category: ['networking'] },
   { src: eventUsbankKente, category: ['networking'] },
@@ -245,7 +245,7 @@ const galleryImages: GalleryImage[] = [
   { src: eventUsbankFriends, category: ['networking'] },
   { src: eventEmbassyDuo, category: ['networking'] },
   { src: eventEmbassyGroup, category: ['networking'] },
-  { src: eventHatDuo, category: ['networking'] },
+  // Removed position 99: eventHatDuo
   { src: eventPanamaChat, category: ['networking'] },
   { src: eventStreetTrio, category: ['networking'] },
   { src: eventWhiteFormal, category: ['networking'] },
