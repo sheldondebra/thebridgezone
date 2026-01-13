@@ -129,136 +129,163 @@ import eventPanamaDancers from '@/assets/event-panama-dancers.jpg';
 import eventBeyondReturnTeam from '@/assets/event-beyond-return-team.jpg';
 import eventEmotionalMoment from '@/assets/event-emotional-moment.jpg';
 
-const images = [
-  eventDiasporaDinner,
-  eventGroupNetworking,
-  eventMusicaLaunch,
-  eventTeamMeeting,
-  eventTraditionalDance,
-  eventAkwaabaGroup,
-  eventLeadersFist,
-  eventHolidayGroup,
-  eventAirportWelcome,
-  eventSmileSuit,
-  eventOfficeMeeting,
-  eventRestaurantMeeting,
-  eventGalaSelfie,
-  eventGalaHandshake,
-  eventConferenceVip,
-  eventBeachPalms,
-  eventWhiteParty,
-  eventLobbyGreeting,
-  eventParkingChat,
-  eventCoupleOutdoor,
-  eventTourismAwards,
-  eventMissGhana,
-  eventUsbankKente,
-  eventUsbankDuo,
-  eventUsbankPartners,
-  eventPinningCeremony,
-  eventPinningMoment,
-  eventLtsMeeting,
-  eventForbesSummit,
-  eventYellowSweater,
-  eventLobbyGroup,
-  eventMissUniverseGroup,
-  eventForbesBackdrop,
-  eventGhanaVillage,
-  eventDinnerDiasporaBlue,
-  eventGroupFour,
-  eventKenteDress,
-  eventHighlifeLaunch,
-  eventTeamSeven,
-  eventAirportDance,
-  eventAirportCrowd,
-  eventBlueSuitHandshake,
-  eventAkwaabaLarge,
-  eventFistPump,
-  eventHolidayTree,
-  eventAirportKenteDance,
-  eventBeardedSmile,
-  eventWelcomeHug,
-  eventOfficeDuo,
-  eventGtaHandshake,
-  eventRestaurantDuo,
-  eventGalaTrio,
-  eventNightFormal,
-  eventConferenceFour,
-  eventPalmTreeChat,
-  eventWhiteGallery,
-  eventLobbyElder,
-  eventStreetTrio,
-  eventOutdoorCouple,
-  eventTourismCouple,
-  eventStairwayHandshake,
-  eventNightGarden,
-  eventMissGhanaFlag,
-  eventStreetFestival,
-  eventUsbankLady,
-  eventUsbankFriends,
-  eventOfficeGroupFive,
-  eventOfficeGroupWide,
-  // Batch 8
-  eventKinSummit,
-  eventBackstageTrio,
-  eventBackstageDuo,
-  eventHallwayPair,
-  eventForbesSign,
-  // Batch 9
-  eventEmbassyDuo,
-  eventEmbassyGroup,
-  eventHotelLobby,
-  eventAirportArrivals,
-  eventRestaurantGroup,
-  eventAkwaabaNight,
-  eventLibraryVisit,
-  eventTogaHandshake,
-  eventKenteCasual,
-  eventKenteSelfie,
-  // Batch 10
-  eventHatDuo,
-  eventAwardSelfie,
-  eventBlueSuitPhone,
-  eventDenimKente,
-  eventDenimShake,
-  eventYearReturn,
-  eventPanafest,
-  eventDignitaries,
-  eventChiefGreeting,
-  eventWhiteFormal,
-  // Batch 11
-  eventGalaDuo,
-  eventGalaThree,
-  eventWakandaGroup,
-  eventKenteBlue,
-  eventAirportDashiki,
-  eventCommunityKids,
-  // Batch 12
-  eventUbuntuClass,
-  eventFormalDinner,
-  eventCommunityOutreach,
-  eventMayorHandshake,
-  eventUrbanLeague,
-  eventDinnerGroup,
-  eventConferenceDuo,
-  eventConferenceChat,
-  eventFoodService,
-  eventRelaxGroup,
-  // Batch 13
-  eventLobbyTrio,
-  eventNightGala,
-  eventRadioInterview,
-  eventPanamaChat,
-  eventKenteHandshake,
-  eventClubDuo,
-  eventPanamaDancers,
-  eventBeyondReturnTeam,
-  eventEmotionalMoment,
+type Category = 'all' | 'dinners' | 'ceremonies' | 'conferences' | 'cultural' | 'networking' | 'community';
+
+interface GalleryImage {
+  src: string;
+  category: Category[];
+}
+
+const categories: { id: Category; label: string }[] = [
+  { id: 'all', label: 'All' },
+  { id: 'dinners', label: 'Dinners & Galas' },
+  { id: 'ceremonies', label: 'Ceremonies' },
+  { id: 'conferences', label: 'Conferences' },
+  { id: 'cultural', label: 'Cultural Events' },
+  { id: 'networking', label: 'Networking' },
+  { id: 'community', label: 'Community' },
+];
+
+const galleryImages: GalleryImage[] = [
+  // Dinners & Galas
+  { src: eventDiasporaDinner, category: ['dinners'] },
+  { src: eventFormalDinner, category: ['dinners'] },
+  { src: eventDinnerGroup, category: ['dinners'] },
+  { src: eventDinnerDiasporaBlue, category: ['dinners'] },
+  { src: eventGalaSelfie, category: ['dinners'] },
+  { src: eventGalaHandshake, category: ['dinners'] },
+  { src: eventGalaTrio, category: ['dinners'] },
+  { src: eventGalaDuo, category: ['dinners'] },
+  { src: eventGalaThree, category: ['dinners'] },
+  { src: eventNightFormal, category: ['dinners'] },
+  { src: eventNightGala, category: ['dinners'] },
+  { src: eventWhiteParty, category: ['dinners', 'cultural'] },
+  { src: eventNightGarden, category: ['dinners'] },
+  { src: eventRestaurantMeeting, category: ['dinners', 'networking'] },
+  { src: eventRestaurantDuo, category: ['dinners', 'networking'] },
+  { src: eventRestaurantGroup, category: ['dinners'] },
+  
+  // Ceremonies
+  { src: eventPinningCeremony, category: ['ceremonies'] },
+  { src: eventPinningMoment, category: ['ceremonies'] },
+  { src: eventTourismAwards, category: ['ceremonies'] },
+  { src: eventAwardSelfie, category: ['ceremonies'] },
+  { src: eventMissGhana, category: ['ceremonies', 'cultural'] },
+  { src: eventMissGhanaFlag, category: ['ceremonies', 'cultural'] },
+  { src: eventMissUniverseGroup, category: ['ceremonies'] },
+  { src: eventChiefGreeting, category: ['ceremonies', 'cultural'] },
+  { src: eventDignitaries, category: ['ceremonies'] },
+  { src: eventTogaHandshake, category: ['ceremonies'] },
+  { src: eventEmotionalMoment, category: ['ceremonies'] },
+  
+  // Conferences
+  { src: eventConferenceVip, category: ['conferences'] },
+  { src: eventConferenceFour, category: ['conferences'] },
+  { src: eventConferenceDuo, category: ['conferences'] },
+  { src: eventConferenceChat, category: ['conferences'] },
+  { src: eventForbesSummit, category: ['conferences'] },
+  { src: eventForbesBackdrop, category: ['conferences'] },
+  { src: eventForbesSign, category: ['conferences'] },
+  { src: eventKinSummit, category: ['conferences'] },
+  { src: eventLtsMeeting, category: ['conferences', 'networking'] },
+  { src: eventRadioInterview, category: ['conferences'] },
+  { src: eventUrbanLeague, category: ['conferences'] },
+  
+  // Cultural Events
+  { src: eventTraditionalDance, category: ['cultural'] },
+  { src: eventAirportKenteDance, category: ['cultural'] },
+  { src: eventAirportDance, category: ['cultural'] },
+  { src: eventPanamaDancers, category: ['cultural'] },
+  { src: eventPanafest, category: ['cultural'] },
+  { src: eventYearReturn, category: ['cultural'] },
+  { src: eventStreetFestival, category: ['cultural'] },
+  { src: eventKenteDress, category: ['cultural'] },
+  { src: eventKenteBlue, category: ['cultural'] },
+  { src: eventKenteCasual, category: ['cultural'] },
+  { src: eventKenteSelfie, category: ['cultural'] },
+  { src: eventKenteHandshake, category: ['cultural', 'networking'] },
+  { src: eventDenimKente, category: ['cultural'] },
+  { src: eventWakandaGroup, category: ['cultural'] },
+  { src: eventHighlifeLaunch, category: ['cultural'] },
+  { src: eventMusicaLaunch, category: ['cultural'] },
+  { src: eventClubDuo, category: ['cultural'] },
+  { src: eventGhanaVillage, category: ['cultural', 'community'] },
+  
+  // Networking
+  { src: eventGroupNetworking, category: ['networking'] },
+  { src: eventTeamMeeting, category: ['networking'] },
+  { src: eventOfficeMeeting, category: ['networking'] },
+  { src: eventOfficeDuo, category: ['networking'] },
+  { src: eventOfficeGroupFive, category: ['networking'] },
+  { src: eventOfficeGroupWide, category: ['networking'] },
+  { src: eventLobbyGreeting, category: ['networking'] },
+  { src: eventLobbyGroup, category: ['networking'] },
+  { src: eventLobbyElder, category: ['networking'] },
+  { src: eventLobbyTrio, category: ['networking'] },
+  { src: eventHotelLobby, category: ['networking'] },
+  { src: eventHallwayPair, category: ['networking'] },
+  { src: eventParkingChat, category: ['networking'] },
+  { src: eventPalmTreeChat, category: ['networking'] },
+  { src: eventStairwayHandshake, category: ['networking'] },
+  { src: eventBlueSuitHandshake, category: ['networking'] },
+  { src: eventGtaHandshake, category: ['networking'] },
+  { src: eventMayorHandshake, category: ['networking'] },
+  { src: eventDenimShake, category: ['networking'] },
+  { src: eventSmileSuit, category: ['networking'] },
+  { src: eventBeardedSmile, category: ['networking'] },
+  { src: eventBlueSuitPhone, category: ['networking'] },
+  { src: eventYellowSweater, category: ['networking'] },
+  { src: eventGroupFour, category: ['networking'] },
+  { src: eventTeamSeven, category: ['networking'] },
+  { src: eventBackstageTrio, category: ['networking'] },
+  { src: eventBackstageDuo, category: ['networking'] },
+  { src: eventUsbankKente, category: ['networking'] },
+  { src: eventUsbankDuo, category: ['networking'] },
+  { src: eventUsbankPartners, category: ['networking'] },
+  { src: eventUsbankLady, category: ['networking'] },
+  { src: eventUsbankFriends, category: ['networking'] },
+  { src: eventEmbassyDuo, category: ['networking'] },
+  { src: eventEmbassyGroup, category: ['networking'] },
+  { src: eventHatDuo, category: ['networking'] },
+  { src: eventPanamaChat, category: ['networking'] },
+  { src: eventStreetTrio, category: ['networking'] },
+  { src: eventWhiteFormal, category: ['networking'] },
+  { src: eventWhiteGallery, category: ['networking'] },
+  
+  // Community
+  { src: eventAkwaabaGroup, category: ['community'] },
+  { src: eventAkwaabaLarge, category: ['community'] },
+  { src: eventAkwaabaNight, category: ['community'] },
+  { src: eventLeadersFist, category: ['community'] },
+  { src: eventFistPump, category: ['community'] },
+  { src: eventHolidayGroup, category: ['community', 'cultural'] },
+  { src: eventHolidayTree, category: ['community'] },
+  { src: eventAirportWelcome, category: ['community'] },
+  { src: eventAirportCrowd, category: ['community'] },
+  { src: eventAirportArrivals, category: ['community'] },
+  { src: eventAirportDashiki, category: ['community', 'cultural'] },
+  { src: eventWelcomeHug, category: ['community'] },
+  { src: eventCoupleOutdoor, category: ['community'] },
+  { src: eventOutdoorCouple, category: ['community'] },
+  { src: eventTourismCouple, category: ['community'] },
+  { src: eventBeachPalms, category: ['community'] },
+  { src: eventCommunityKids, category: ['community'] },
+  { src: eventCommunityOutreach, category: ['community'] },
+  { src: eventUbuntuClass, category: ['community'] },
+  { src: eventLibraryVisit, category: ['community'] },
+  { src: eventFoodService, category: ['community'] },
+  { src: eventRelaxGroup, category: ['community'] },
+  { src: eventBeyondReturnTeam, category: ['community'] },
 ];
 
 const Gallery = () => {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const [isOpen, setIsOpen] = useState(false);
+  const [activeCategory, setActiveCategory] = useState<Category>('all');
+
+  const filteredImages = activeCategory === 'all' 
+    ? galleryImages 
+    : galleryImages.filter(img => img.category.includes(activeCategory));
 
   const openLightbox = (index: number) => {
     setSelectedIndex(index);
@@ -272,13 +299,13 @@ const Gallery = () => {
 
   const goToPrevious = () => {
     if (selectedIndex !== null) {
-      setSelectedIndex((selectedIndex - 1 + images.length) % images.length);
+      setSelectedIndex((selectedIndex - 1 + filteredImages.length) % filteredImages.length);
     }
   };
 
   const goToNext = () => {
     if (selectedIndex !== null) {
-      setSelectedIndex((selectedIndex + 1) % images.length);
+      setSelectedIndex((selectedIndex + 1) % filteredImages.length);
     }
   };
 
@@ -292,7 +319,7 @@ const Gallery = () => {
     <section id="gallery" className="py-16 bg-background">
       <div className="container mx-auto px-6">
         {/* Section Header */}
-        <div className="text-center mb-10">
+        <div className="text-center mb-8">
           <h2 className="font-playfair text-3xl md:text-4xl font-bold text-foreground mb-3">
             Our Community in Action
           </h2>
@@ -302,9 +329,31 @@ const Gallery = () => {
           <div className="w-24 h-1 bg-gradient-to-r from-ghana-red via-ghana-gold to-ghana-green mx-auto" />
         </div>
 
-        {/* Masonry-style Gallery Grid - No captions */}
+        {/* Category Filters */}
+        <div className="flex flex-wrap justify-center gap-2 mb-10">
+          {categories.map((cat) => (
+            <button
+              key={cat.id}
+              onClick={() => setActiveCategory(cat.id)}
+              className={`px-4 py-2 rounded-full font-montserrat text-sm font-medium transition-all duration-300 ${
+                activeCategory === cat.id
+                  ? 'bg-primary text-primary-foreground shadow-md'
+                  : 'bg-muted text-muted-foreground hover:bg-accent hover:text-accent-foreground'
+              }`}
+            >
+              {cat.label}
+              <span className="ml-2 text-xs opacity-75">
+                ({cat.id === 'all' 
+                  ? galleryImages.length 
+                  : galleryImages.filter(img => img.category.includes(cat.id)).length})
+              </span>
+            </button>
+          ))}
+        </div>
+
+        {/* Masonry-style Gallery Grid */}
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4">
-          {images.map((image, index) => (
+          {filteredImages.map((image, index) => (
             <div
               key={index}
               onClick={() => openLightbox(index)}
@@ -313,7 +362,7 @@ const Gallery = () => {
               }`}
             >
               <img
-                src={image}
+                src={image.src}
                 alt="Bridge Zone Global community event"
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
               />
@@ -373,12 +422,12 @@ const Gallery = () => {
               {/* Image */}
               <div className="flex flex-col items-center max-w-full max-h-full px-16">
                 <img
-                  src={images[selectedIndex]}
+                  src={filteredImages[selectedIndex].src}
                   alt="Bridge Zone Global community event"
                   className="max-h-[80vh] max-w-full object-contain rounded-lg"
                 />
                 <p className="mt-4 font-montserrat text-white/50 text-sm">
-                  {selectedIndex + 1} of {images.length}
+                  {selectedIndex + 1} of {filteredImages.length}
                 </p>
               </div>
 
@@ -393,7 +442,7 @@ const Gallery = () => {
 
               {/* Thumbnail Strip */}
               <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 overflow-x-auto max-w-[80vw] p-2 bg-black/50 rounded-lg">
-                {images.map((image, index) => (
+                {filteredImages.map((image, index) => (
                   <button
                     key={index}
                     onClick={() => setSelectedIndex(index)}
@@ -402,8 +451,8 @@ const Gallery = () => {
                     }`}
                   >
                     <img
-                      src={image}
-                      alt="Thumbnail"
+                      src={image.src}
+                      alt=""
                       className="w-full h-full object-cover"
                     />
                   </button>
