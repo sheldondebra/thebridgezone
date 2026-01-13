@@ -185,12 +185,18 @@ const Footer = () => {
                 <Phone className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
                 <div className="flex flex-col gap-2">
                   <div>
-                    <span className="font-montserrat text-[10px] text-secondary-foreground/50 uppercase tracking-wider">US Number</span>
+                    <span className="font-montserrat text-[10px] text-secondary-foreground/50 uppercase tracking-wider">US Numbers</span>
                     <a
                       href="tel:+14437690162"
                       className="font-montserrat text-sm text-secondary-foreground/70 hover:text-primary transition-colors duration-200 block"
                     >
                       +1 443 769 0162
+                    </a>
+                    <a
+                      href="tel:+12159808982"
+                      className="font-montserrat text-sm text-secondary-foreground/70 hover:text-primary transition-colors duration-200 block"
+                    >
+                      +1 215 980 8982
                     </a>
                   </div>
                   <div>
