@@ -22,8 +22,8 @@ const videoArticles: VideoItem[] = [
   },
   {
     id: 2,
-    title: 'Traditional Dance Welcome',
-    description: 'Witness the vibrant traditional dance performances welcoming visitors to Ghana.',
+    title: 'NeNe Leakes in Ghana 🇬🇭',
+    description: 'From global screens to the Motherland. NeNe Leakes experiences Ghana beyond the spotlight—culture, history, spirit, and connection.',
     videoUrl: '/videos/tbz-video-2.mp4',
     source: 'local',
   },
@@ -51,8 +51,8 @@ const videoArticles: VideoItem[] = [
   },
   {
     id: 6,
-    title: 'Village Experience',
-    description: 'Immerse yourself in authentic village life and connect with local traditions.',
+    title: 'Assin Manso Slave Market',
+    description: 'At this sacred ground, footsteps once marked the final stop before the long road into bondage. Assin Manso is not just a place—it is a witness. Here, names were stripped, families were broken, and humanity was tested. Today, we return not as captives, but as descendants—remembering, honoring, and reclaiming our story.',
     videoUrl: '/videos/tbz-video-8.mp4',
     source: 'local',
   },
