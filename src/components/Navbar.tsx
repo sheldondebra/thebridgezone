@@ -73,9 +73,21 @@ const Navbar = () => {
     };
   }, []);
 
+  // Lock body scroll when mobile menu is open
+  useEffect(() => {
+    if (isMobileMenuOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [isMobileMenuOpen]);
+
   return (
     <nav 
-      className={`fixed left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? 'bg-background/95 backdrop-blur-md shadow-md py-2' : 'bg-transparent py-4'}`}
+      className={`fixed left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? 'bg-[hsl(45,100%,96%)] shadow-md py-2' : 'bg-transparent py-4'}`}
       style={{ top: `${bannerHeight}px` }}
     >
       <div className="container mx-auto px-4 lg:px-8 flex items-center justify-between">
@@ -95,8 +107,8 @@ const Navbar = () => {
                 {link.dropdown && <ChevronDown className={`w-3 h-3 transition-transform ${openDropdown === link.label ? 'rotate-180' : ''}`} />}
               </Link>
               {link.dropdown && (
-                <div className={`absolute top-full left-0 pt-2 transition-all duration-200 ${openDropdown === link.label ? 'opacity-100 visible translate-y-0' : 'opacity-0 invisible -translate-y-2'}`}>
-                  <div className="bg-background border border-border rounded-xl shadow-lg py-2 min-w-[180px]">
+                <div className={`absolute top-full left-0 pt-2 z-[60] transition-all duration-200 ${openDropdown === link.label ? 'opacity-100 visible translate-y-0' : 'opacity-0 invisible -translate-y-2'}`}>
+                  <div className="bg-[hsl(45,100%,96%)] border border-border rounded-xl shadow-lg py-2 min-w-[180px]">
                     {link.dropdown.map((item) => (
                       <Link key={item.label} to={item.href} className="block px-4 py-2 font-montserrat text-sm text-foreground/80 hover:text-primary hover:bg-primary/5 transition-colors">{item.label}</Link>
                     ))}
@@ -118,7 +130,7 @@ const Navbar = () => {
         </button>
       </div>
 
-      <div className={`lg:hidden absolute top-full left-0 right-0 bg-background/98 backdrop-blur-lg shadow-lg border-t border-border transition-all duration-300 overflow-hidden ${isMobileMenuOpen ? 'max-h-[calc(100vh-80px)] opacity-100' : 'max-h-0 opacity-0'}`}>
+      <div className={`lg:hidden absolute top-full left-0 right-0 z-[60] bg-[hsl(45,100%,96%)] shadow-xl border-t border-border/50 transition-all duration-300 overflow-y-auto ${isMobileMenuOpen ? 'max-h-[calc(100vh-80px)]' : 'max-h-0'}`}>
         <div className="container mx-auto px-4 py-4">
           <ul className="space-y-1 mb-4">
             {navLinks.map((link) => (
