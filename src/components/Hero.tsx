@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Quote, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import founderImage from '@/assets/founder-hero.png';
-import heroCommunity from '@/assets/hero-community.png';
 
 const Hero = () => {
   const [offsetY, setOffsetY] = useState(0);
+  const [showQuote, setShowQuote] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -18,19 +18,11 @@ const Hero = () => {
 
   return (
     <section id="home" className="relative min-h-screen flex items-center overflow-hidden">
-      {/* Community Background Image */}
-      <div 
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-        style={{
-          backgroundImage: `url(${heroCommunity})`,
-        }}
-      />
+      {/* Solid Background */}
+      <div className="absolute inset-0 bg-muted" />
       
-      {/* Overlay to make background subtle - 70% opacity */}
-      <div className="absolute inset-0 bg-background/70" />
-      
-      {/* Additional Gradient for depth */}
-      <div className="absolute inset-0 bg-gradient-to-br from-background/50 via-background/30 to-primary/5" />
+      {/* Subtle Gradient for depth */}
+      <div className="absolute inset-0 bg-gradient-to-br from-background via-muted to-primary/5" />
       
       {/* Subtle Grid Pattern */}
       <div 
@@ -92,14 +84,15 @@ const Hero = () => {
               style={{ animationDelay: '350ms', animationFillMode: 'forwards' }}
             >
               <div 
-                className="relative"
+                className="relative cursor-pointer"
                 style={{ transform: `translateY(${offsetY * 0.1}px)` }}
+                onClick={() => setShowQuote(true)}
               >
                 {/* Background Elements */}
                 <div className="absolute -inset-8 bg-gradient-to-br from-primary/20 via-primary/10 to-transparent rounded-full blur-2xl" />
                 
                 {/* Image Container */}
-                <div className="relative w-48 sm:w-56">
+                <div className="relative w-48 sm:w-56 group">
                   {/* Decorative Ring */}
                   <div className="absolute inset-0 rounded-full border-2 border-primary/20 scale-110" />
                   <div className="absolute inset-0 rounded-full border border-primary/10 scale-[1.2]" />
@@ -109,11 +102,15 @@ const Hero = () => {
                     className="relative overflow-hidden rounded-full bg-gradient-to-b from-muted/50 to-muted"
                     style={{ aspectRatio: '1' }}
                   >
-                                    <img
-                                      src={founderImage}
-                                      alt="Prince Anthony Bart-Appiah, Founder of TheBridgeZone Global"
-                                      className="w-full h-full object-cover object-top scale-110"
-                                    />
+                    <img
+                      src={founderImage}
+                      alt="Prince Anthony Bart-Appiah, Founder of TheBridgeZone Global"
+                      className="w-full h-full object-cover object-top scale-110 transition-transform duration-500 group-hover:scale-115"
+                    />
+                    {/* Tap hint */}
+                    <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300 flex items-center justify-center">
+                      <span className="text-white/0 group-hover:text-white/80 text-xs font-montserrat transition-all duration-300">Tap for quote</span>
+                    </div>
                   </div>
                   
                   {/* Founder Badge */}
@@ -193,14 +190,15 @@ const Hero = () => {
             style={{ animationDelay: '150ms', animationFillMode: 'forwards' }}
           >
             <div 
-              className="relative"
+              className="relative cursor-pointer"
               style={{ transform: `translateY(${offsetY * 0.1}px)` }}
+              onClick={() => setShowQuote(true)}
             >
               {/* Background Elements */}
               <div className="absolute -inset-8 bg-gradient-to-br from-primary/20 via-primary/10 to-transparent rounded-full blur-2xl" />
               
               {/* Image Container */}
-              <div className="relative w-64 sm:w-72 lg:w-80 xl:w-[340px]">
+              <div className="relative w-64 sm:w-72 lg:w-80 xl:w-[340px] group">
                 {/* Decorative Ring */}
                 <div className="absolute inset-0 rounded-full border-2 border-primary/20 scale-110" />
                 <div className="absolute inset-0 rounded-full border border-primary/10 scale-[1.2]" />
@@ -213,8 +211,12 @@ const Hero = () => {
                   <img
                     src={founderImage}
                     alt="Prince Anthony Bart-Appiah, Founder of TheBridgeZone Global"
-                    className="w-full h-full object-cover object-top scale-110"
+                    className="w-full h-full object-cover object-top scale-110 transition-transform duration-500 group-hover:scale-115"
                   />
+                  {/* Click hint overlay */}
+                  <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300 flex items-center justify-center">
+                    <span className="text-white/0 group-hover:text-white/80 text-sm font-montserrat transition-all duration-300">Click for quote</span>
+                  </div>
                 </div>
                 
                 {/* Founder Badge */}
@@ -246,6 +248,43 @@ const Hero = () => {
           </div>
         </Link>
       </div>
+
+      {/* Quote Modal */}
+      {showQuote && (
+        <div 
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in"
+          onClick={() => setShowQuote(false)}
+        >
+          <div 
+            className="relative max-w-lg w-full bg-secondary rounded-2xl p-8 shadow-2xl animate-scale-in"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              onClick={() => setShowQuote(false)}
+              className="absolute top-4 right-4 w-8 h-8 rounded-full bg-secondary-foreground/10 flex items-center justify-center hover:bg-secondary-foreground/20 transition-colors"
+            >
+              <X className="w-4 h-4 text-secondary-foreground" />
+            </button>
+            
+            <Quote className="w-10 h-10 text-primary mx-auto mb-6 rotate-180" />
+            
+            <p className="font-playfair text-xl md:text-2xl text-secondary-foreground italic leading-relaxed text-center mb-6">
+              "History doesn't change by noise. It changes when brave people build bridges where the world built borders."
+            </p>
+            
+            <div className="w-16 h-0.5 bg-gradient-to-r from-ghana-red via-ghana-gold to-ghana-green mx-auto mb-4" />
+            
+            <div className="text-center">
+              <p className="font-montserrat text-sm text-secondary-foreground font-semibold">
+                Prince Anthony Bart-Appiah
+              </p>
+              <p className="font-montserrat text-xs text-secondary-foreground/70">
+                Founder, TheBridgeZone Global
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 };

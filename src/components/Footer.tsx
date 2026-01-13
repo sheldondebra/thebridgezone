@@ -181,21 +181,27 @@ const Footer = () => {
                   info@bridgezoneglobal.org
                 </a>
               </li>
-              <li className="flex items-center gap-3">
-                <Phone className="w-5 h-5 text-primary flex-shrink-0" />
-                <div className="flex flex-col">
-                  <a
-                    href="tel:+233243024314"
-                    className="font-montserrat text-sm text-secondary-foreground/70 hover:text-primary transition-colors duration-200"
-                  >
-                    +233 24 302 4314
-                  </a>
-                  <a
-                    href="tel:+233550864556"
-                    className="font-montserrat text-sm text-secondary-foreground/70 hover:text-primary transition-colors duration-200"
-                  >
-                    +233 55 086 4556
-                  </a>
+              <li className="flex items-start gap-3">
+                <Phone className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
+                <div className="flex flex-col gap-2">
+                  <div>
+                    <span className="font-montserrat text-[10px] text-secondary-foreground/50 uppercase tracking-wider">US Number</span>
+                    <a
+                      href="tel:+233243024314"
+                      className="font-montserrat text-sm text-secondary-foreground/70 hover:text-primary transition-colors duration-200 block"
+                    >
+                      +233 24 302 4314
+                    </a>
+                  </div>
+                  <div>
+                    <span className="font-montserrat text-[10px] text-secondary-foreground/50 uppercase tracking-wider">Local Ghana</span>
+                    <a
+                      href="tel:+233550864556"
+                      className="font-montserrat text-sm text-secondary-foreground/70 hover:text-primary transition-colors duration-200 block"
+                    >
+                      +233 55 086 4556
+                    </a>
+                  </div>
                 </div>
               </li>
             </ul>
