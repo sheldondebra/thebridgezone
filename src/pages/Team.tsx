@@ -21,7 +21,7 @@ const teamMembers = [
     featured: true,
   },
   {
-    name: 'Mrs. Asor Kyei',
+    name: 'Mrs. Assor Kyei',
     role: 'Chief Executive Officer (CEO)',
     bio: 'Leading our strategic operations and organizational growth with extensive experience in nonprofit management and community development. Mrs. Kyei brings decades of expertise in organizational leadership, ensuring Bridge Zone Global delivers on its mission to connect the diaspora with their heritage.',
     image: asorKyei,
