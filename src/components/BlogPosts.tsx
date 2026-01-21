@@ -22,6 +22,16 @@ interface BlogPost {
 
 const blogPosts: BlogPost[] = [
   {
+    id: 0,
+    title: 'Ghanaian Royal Prince Anthony Bart-Appiah to Visit the United States for Strategic Dialogue',
+    excerpt: 'The Ghanaian royal and cultural steward will travel to the U.S. this January 9-17 for high-level meetings focused on education, heritage, and global partnership.',
+    image: blogMyjoyHonour,
+    date: '2026-01-07',
+    readTime: '4 min read',
+    category: 'News',
+    externalLink: 'https://sdvoice.info/ghanaian-royal-prince-anthony-bart-appiah-to-visit-the-united-states-in-january-for-strategic-dialogue-on-education-heritage-and-global-partnership/',
+  },
+  {
     id: 1,
     title: 'TheBridgeZone Global Receives Honour at Black History Festival 2025',
     excerpt: 'Recognition for promoting Pan-African unity and connecting the diaspora through cultural heritage and education.',
