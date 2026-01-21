@@ -20,14 +20,14 @@ interface Post {
 const featuredPosts: Post[] = [
   {
     id: 1,
-    title: 'Prince Anthony Bart-Appiah to Visit the United States for Strategic Dialogue',
-    excerpt: 'The Ghanaian royal and cultural steward will travel to the U.S. for high-level meetings focused on education, heritage, and global partnership.',
+    title: 'Ghanaian Royal Prince Anthony Bart-Appiah to Visit the United States for Strategic Dialogue',
+    excerpt: 'The Ghanaian royal and cultural steward will travel to the U.S. this January 9-17 for high-level meetings and public engagements focused on Africa\'s role in shaping a shared global future.',
     image: articleNdgVisit,
     date: '2026-01-07',
     readTime: '4 min read',
     category: 'News',
     featured: true,
-    externalLink: 'https://northdallasgazette.com/2026/01/07/ghanaian-royal-prince-anthony-bart-appiah-to-visit-the-united-states-in-january-for-strategic-dialogue-on-education-heritage-and-global-partnership/',
+    externalLink: 'https://sdvoice.info/ghanaian-royal-prince-anthony-bart-appiah-to-visit-the-united-states-in-january-for-strategic-dialogue-on-education-heritage-and-global-partnership/',
     isVideo: false,
   },
   {
