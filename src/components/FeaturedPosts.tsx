@@ -1,6 +1,6 @@
 import { Calendar, Clock, ExternalLink, Play, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import articleSdvoicePrince from '@/assets/article-sdvoice-prince.jpg';
+import articleNdgVisit from '@/assets/article-ndg-visit.jpg';
 import articleMyjoyTourism from '@/assets/article-myjoy-tourism.jpg';
 import articleGhanawebDiaspora from '@/assets/article-ghanaweb-diaspora.jpg';
 
@@ -20,14 +20,14 @@ interface Post {
 const featuredPosts: Post[] = [
   {
     id: 1,
-    title: 'Ghanaian Royal Prince Anthony Bart-Appiah to Visit the United States for Strategic Dialogue',
-    excerpt: 'The Ghanaian royal and cultural steward will travel to the U.S. this January 9-17 for high-level meetings and public engagements focused on Africa\'s role in shaping a shared global future.',
-    image: articleSdvoicePrince,
+    title: 'Prince Anthony Bart-Appiah to Visit the United States for Strategic Dialogue',
+    excerpt: 'The Ghanaian royal and cultural steward will travel to the U.S. for high-level meetings focused on education, heritage, and global partnership.',
+    image: articleNdgVisit,
     date: '2026-01-07',
     readTime: '4 min read',
     category: 'News',
     featured: true,
-    externalLink: 'https://sdvoice.info/ghanaian-royal-prince-anthony-bart-appiah-to-visit-the-united-states-in-january-for-strategic-dialogue-on-education-heritage-and-global-partnership/',
+    externalLink: 'https://northdallasgazette.com/2026/01/07/ghanaian-royal-prince-anthony-bart-appiah-to-visit-the-united-states-in-january-for-strategic-dialogue-on-education-heritage-and-global-partnership/',
     isVideo: false,
   },
   {
