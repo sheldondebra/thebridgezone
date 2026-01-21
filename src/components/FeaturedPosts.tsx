@@ -1,6 +1,6 @@
 import { Calendar, Clock, ExternalLink, Play, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import articleNdgVisit from '@/assets/article-ndg-visit.jpg';
+import articleSdvoicePrince from '@/assets/article-sdvoice-prince.jpg';
 import articleMyjoyTourism from '@/assets/article-myjoy-tourism.jpg';
 import articleGhanawebDiaspora from '@/assets/article-ghanaweb-diaspora.jpg';
 
@@ -22,7 +22,7 @@ const featuredPosts: Post[] = [
     id: 1,
     title: 'Ghanaian Royal Prince Anthony Bart-Appiah to Visit the United States for Strategic Dialogue',
     excerpt: 'The Ghanaian royal and cultural steward will travel to the U.S. this January 9-17 for high-level meetings and public engagements focused on Africa\'s role in shaping a shared global future.',
-    image: articleNdgVisit,
+    image: articleSdvoicePrince,
     date: '2026-01-07',
     readTime: '4 min read',
     category: 'News',

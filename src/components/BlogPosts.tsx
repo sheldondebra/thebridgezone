@@ -1,4 +1,5 @@
 import { Calendar, Clock, ExternalLink } from 'lucide-react';
+import articleSdvoicePrince from '@/assets/article-sdvoice-prince.jpg';
 import blogMyjoyHonour from '@/assets/blog-myjoy-honour.png';
 import blogAfroRoads from '@/assets/blog-afro-roads.png';
 import blogCaliGala from '@/assets/blog-cali-gala.png';
@@ -25,7 +26,7 @@ const blogPosts: BlogPost[] = [
     id: 0,
     title: 'Ghanaian Royal Prince Anthony Bart-Appiah to Visit the United States for Strategic Dialogue',
     excerpt: 'The Ghanaian royal and cultural steward will travel to the U.S. this January 9-17 for high-level meetings focused on education, heritage, and global partnership.',
-    image: blogMyjoyHonour,
+    image: articleSdvoicePrince,
     date: '2026-01-07',
     readTime: '4 min read',
     category: 'News',
