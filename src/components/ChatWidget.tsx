@@ -13,8 +13,8 @@ interface Message {
 
 // Knowledge base about the organization
 const knowledgeBase = {
-  greeting: "Hello! I'm the Bridge Zone Global assistant. I can help you learn about our programs, events, team, and how to get involved. What would you like to know?",
-  about: "Bridge Zone Global (TBZ) was founded in 2017 by Prince Anthony Bart-Appiah, a Ghanaian royal and cultural diplomat. We focus on connecting Africa with its global diaspora through tourism, investment facilitation, education, and cultural exchange. Our motto is 'All Roads Lead To Ghana'.",
+  greeting: "Hello! I'm TheBridgeZone Global assistant. I can help you learn about our programs, events, team, and how to get involved. What would you like to know?",
+  about: "TheBridgeZone Global (TBZ) was founded in 2017 by Prince Anthony Bart-Appiah, a Ghanaian royal and cultural diplomat. We focus on connecting Africa with its global diaspora through tourism, investment facilitation, education, and cultural exchange. Our motto is 'All Roads Lead To Ghana'.",
   founder: "Prince Anthony Bart-Appiah is a Ghanaian royal, entrepreneur, and cultural diplomat. He is a member of the Akwamu Traditional Family of Ghana and serves as president of AfroPanama International. He served in the British Army and has worked in media and creative industries. In 2022, he married Kayra Harding, former Vice President of the National Assembly of Panama.",
   team: "Our leadership team includes: Prince Anthony Bart-Appiah (Founder), Mrs. Assor Kyei (CEO), Hope Sullivan (Director of International Affairs & Head of Fundraising), Bright Adase (Director of Operations - Ghana), Anne Mathis (Director of Partnerships), and Jaziel Mensah (PR/Social Media).",
   programs: "We offer programs in four key areas: 1) Education - Supporting creative education and youth development, 2) Tourism - Heritage tours connecting diaspora with ancestral lands, 3) Charity - Community support and humanitarian initiatives, 4) Events - Cultural exchange events and gatherings.",
@@ -22,7 +22,7 @@ const knowledgeBase = {
   events: "We host various events including cultural exchange programs, community gatherings, educational workshops, and heritage celebrations. Check our Events page for upcoming programs!",
   donate: "You can support our mission by visiting our Donate page. Your contribution helps fund education programs, community development, and cultural preservation initiatives.",
   volunteer: "We welcome volunteers! Visit our Get Involved page to learn about volunteer opportunities. You can help with events, education programs, community outreach, and more.",
-  contact: "You can reach us at: Email: info@bridgezoneglobal.org | Phone: +233 23345559 | Address: Ampomah House 1220, Olusegun Obasanjo Way, Accra, Ghana | Instagram: @thebridgezone",
+  contact: "You can reach us at: Email: info@thebridgezoneglobal.org | Phone: +233 23345559 | Address: Ampomah House 1220, Olusegun Obasanjo Way, Accra, Ghana | Instagram: @thebridgezone",
   location: "We are headquartered in Accra, Ghana at Ampomah House 1220, Olusegun Obasanjo Way. We also have operations and partnerships across the diaspora including the UK, USA, Panama, and Colombia.",
   partnership: "We partner with various organizations including the Ghana Tourism Authority, Creative Arts Agency of Ghana, and through AfroPanama International, we work with Afro-descendant communities in Latin America.",
 };
@@ -67,7 +67,7 @@ const getResponse = (message: string): string => {
     return knowledgeBase.partnership;
   }
   
-  return "I'm happy to help! I can tell you about our programs (Education, Tourism, Charity, Events), our founder and team, how to donate or volunteer, upcoming events, or how to contact us. What would you like to know more about?";
+  return "I'm happy to help! I can tell you about TheBridgeZone Global's programs (Education, Tourism, Charity, Events), our founder and team, how to donate or volunteer, upcoming events, or how to contact us. What would you like to know more about?";
 };
 
 const ChatWidget = () => {
@@ -156,17 +156,26 @@ const ChatWidget = () => {
       >
         {/* Header */}
         <div className="bg-secondary rounded-t-2xl px-4 py-4">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center">
-              <Bot className="w-5 h-5 text-primary-foreground" />
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center">
+                <Bot className="w-5 h-5 text-primary-foreground" />
+              </div>
+              <div>
+                <h4 className="font-playfair font-bold text-secondary-foreground">TheBridgeZone Assistant</h4>
+                <p className="font-montserrat text-xs text-secondary-foreground/70 flex items-center gap-1">
+                  <span className="w-2 h-2 bg-highlight rounded-full animate-pulse" />
+                  Online - Here to help
+                </p>
+              </div>
             </div>
-            <div>
-              <h4 className="font-playfair font-bold text-secondary-foreground">Bridge Zone Assistant</h4>
-              <p className="font-montserrat text-xs text-secondary-foreground/70 flex items-center gap-1">
-                <span className="w-2 h-2 bg-highlight rounded-full animate-pulse" />
-                Online - Here to help
-              </p>
-            </div>
+            <button
+              onClick={() => setIsOpen(false)}
+              className="w-8 h-8 rounded-full hover:bg-secondary-foreground/10 flex items-center justify-center transition-colors"
+              aria-label="Close chat"
+            >
+              <X className="w-5 h-5 text-secondary-foreground" />
+            </button>
           </div>
         </div>
 
@@ -238,7 +247,7 @@ const ChatWidget = () => {
             </Button>
           </form>
           <p className="font-montserrat text-[10px] text-muted-foreground text-center mt-2">
-            Powered by Bridge Zone Global
+            Powered by TheBridgeZone Global
           </p>
         </div>
       </div>
