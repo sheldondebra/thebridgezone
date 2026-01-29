@@ -23,6 +23,7 @@ const footerLinks = {
   legal: [
     { label: 'Contact Us', href: '/contact' },
     { label: 'Donate', href: '/donate' },
+    { label: 'Privacy Policy', href: '/privacy-policy' },
   ],
 };
 

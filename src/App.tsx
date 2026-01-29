@@ -26,6 +26,7 @@ import EconomicPartnerships from "./pages/programs/EconomicPartnerships";
 import CommunityBuilding from "./pages/programs/CommunityBuilding";
 import HeritagePreservation from "./pages/programs/HeritagePreservation";
 import HumanitarianOutreach from "./pages/programs/HumanitarianOutreach";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
 
 const queryClient = new QueryClient();
 
@@ -58,6 +59,7 @@ const App = () => (
           <Route path="/news/blog" element={<Blog />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/donate" element={<Donate />} />
+          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
