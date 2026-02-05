@@ -212,7 +212,7 @@ const Hero = () => {
 
           {/* Subheadline */}
           <p 
-            className="font-inter text-lg lg:text-xl text-white/80 max-w-2xl mb-8 leading-relaxed transition-all duration-700"
+            className="font-inter text-lg lg:text-xl text-white/80 font-medium max-w-2xl mb-8 leading-relaxed transition-all duration-700"
             style={{ 
               opacity: isLoaded ? 1 : 0,
               transform: isLoaded ? 'translateY(0)' : 'translateY(30px)',
