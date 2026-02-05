@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState, ReactNode, forwardRef } from 'react';
+import { useEffect, useRef, useState, ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 
 type AnimationType = 
@@ -20,7 +20,6 @@ interface ScrollRevealProps {
   duration?: number;
   threshold?: number;
   className?: string;
-  as?: keyof JSX.IntrinsicElements;
 }
 
 const animations: Record<AnimationType, { initial: string; visible: string }> = {
@@ -66,21 +65,19 @@ const animations: Record<AnimationType, { initial: string; visible: string }> = 
   },
 };
 
-const ScrollReveal = forwardRef<HTMLElement, ScrollRevealProps>(({
+const ScrollReveal = ({
   children,
   animation = 'fade-up',
   delay = 0,
   duration = 700,
   threshold = 0.1,
   className,
-  as: Component = 'div',
-}, forwardedRef) => {
-  const innerRef = useRef<HTMLElement>(null);
-  const ref = (forwardedRef as React.RefObject<HTMLElement>) || innerRef;
+}: ScrollRevealProps) => {
+  const ref = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    const element = innerRef.current;
+    const element = ref.current;
     if (!element) return;
 
     const observer = new IntersectionObserver(
@@ -102,24 +99,22 @@ const ScrollReveal = forwardRef<HTMLElement, ScrollRevealProps>(({
 
   const animConfig = animations[animation];
 
-  return React.createElement(
-    Component,
-    {
-      ref: innerRef,
-      className: cn(
+  return (
+    <div
+      ref={ref}
+      className={cn(
         'transition-all ease-out',
         isVisible ? animConfig.visible : animConfig.initial,
         className
-      ),
-      style: {
+      )}
+      style={{
         transitionDuration: `${duration}ms`,
         transitionDelay: `${delay}ms`,
-      },
-    },
-    children
+      }}
+    >
+      {children}
+    </div>
   );
-});
-
-ScrollReveal.displayName = 'ScrollReveal';
+};
 
 export default ScrollReveal;
