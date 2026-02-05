@@ -1,26 +1,65 @@
+import { useState, useEffect, useRef } from 'react';
 import afcftaMeeting from '@/assets/afcfta-meeting.jpg';
 
 const LeadershipMoment = () => {
+  const [isVisible, setIsVisible] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.2 }
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <section className="py-20 bg-secondary">
+    <section ref={sectionRef} className="py-20 bg-secondary relative overflow-hidden">
+      {/* Subtle background glow */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] bg-primary/5 rounded-full blur-3xl" />
+      
       <div className="container mx-auto px-4 lg:px-8">
         <div className="max-w-5xl mx-auto">
           <div className="grid md:grid-cols-2 gap-10 items-center">
-            <div className="relative">
-              <div className="overflow-hidden rounded">
+            <div 
+              className="relative"
+              style={{
+                opacity: isVisible ? 1 : 0,
+                transform: isVisible ? 'translateX(0)' : 'translateX(-40px)',
+                transition: 'all 700ms ease-out',
+              }}
+            >
+              <div className="overflow-hidden rounded-xl shadow-xl">
                 <img
                   src={afcftaMeeting}
                   alt="TheBridgeZone Global meeting with the Secretary General of the African Continental Free Trade Area"
-                  className="w-full aspect-[4/3] object-cover"
+                  className="w-full aspect-[4/3] object-cover transition-transform duration-500 hover:scale-105"
                 />
               </div>
-              <div className="absolute top-4 right-4 bg-white px-3 py-1.5 rounded border border-border shadow-sm">
+              <div className="absolute top-4 right-4 bg-white px-3 py-1.5 rounded-md border border-border shadow-md">
                 <p className="font-inter text-[10px] uppercase tracking-wider text-primary font-semibold">AfCFTA</p>
               </div>
             </div>
 
-            <div>
-              <span className="inline-block px-3 py-1 bg-primary/10 text-primary text-xs font-inter font-semibold uppercase tracking-wider rounded mb-4">
+            <div
+              style={{
+                opacity: isVisible ? 1 : 0,
+                transform: isVisible ? 'translateX(0)' : 'translateX(40px)',
+                transition: 'all 700ms ease-out',
+                transitionDelay: '200ms',
+              }}
+            >
+              <span className="inline-block px-3 py-1 bg-primary/10 text-primary text-xs font-inter font-semibold uppercase tracking-wider rounded-md mb-4">
                 Leadership & Diplomacy
               </span>
               <h2 className="font-playfair text-2xl md:text-3xl font-bold text-secondary-foreground mb-4">

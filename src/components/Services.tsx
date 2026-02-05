@@ -1,3 +1,4 @@
+import { useState, useEffect, useRef } from 'react';
 import { MapPin, Plane, GraduationCap, Handshake, Users, Heart, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
@@ -53,17 +54,73 @@ const services = [
   },
 ];
 
-const Services = () => {
+const ServiceCard = ({ service, index, isVisible }: { service: typeof services[0]; index: number; isVisible: boolean }) => {
   return (
-    <section id="programs" className="py-24 bg-background">
+    <Link
+      to={service.link}
+      className="group p-6 lg:p-8 rounded-lg bg-card border border-border hover:border-primary/40 transition-all duration-300"
+      style={{
+        opacity: isVisible ? 1 : 0,
+        transform: isVisible ? 'translateY(0)' : 'translateY(40px)',
+        transitionDelay: `${index * 100}ms`,
+        transitionProperty: 'opacity, transform, border-color, box-shadow',
+        transitionDuration: '500ms, 500ms, 300ms, 300ms',
+      }}
+    >
+      <div className={`w-14 h-14 rounded-lg ${service.iconBg} flex items-center justify-center mb-5 transition-transform duration-300 group-hover:scale-110`}>
+        <service.icon className={`w-7 h-7 ${service.iconColor}`} />
+      </div>
+      <h3 className="font-playfair text-xl font-bold text-foreground mb-3 group-hover:text-primary transition-colors duration-300">
+        {service.title}
+      </h3>
+      <p className="font-inter text-sm text-muted-foreground leading-relaxed mb-4">
+        {service.description}
+      </p>
+      <span className="inline-flex items-center gap-2 font-inter text-sm font-medium text-primary opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform translate-x-0 group-hover:translate-x-1">
+        Learn more <ArrowRight className="w-4 h-4" />
+      </span>
+    </Link>
+  );
+};
+
+const Services = () => {
+  const [isVisible, setIsVisible] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.1 }
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <section ref={sectionRef} id="programs" className="py-24 bg-background relative">
       <div className="container mx-auto px-4 lg:px-8">
         {/* Section Header */}
-        <div className="max-w-3xl mx-auto text-center mb-16">
+        <div 
+          className="max-w-3xl mx-auto text-center mb-16 transition-all duration-700"
+          style={{ 
+            opacity: isVisible ? 1 : 0,
+            transform: isVisible ? 'translateY(0)' : 'translateY(20px)'
+          }}
+        >
           <p className="font-inter text-sm uppercase tracking-[0.2em] text-primary mb-3">What We Do</p>
           <h2 className="font-playfair text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4">
             Building Bridges That Matter
           </h2>
-          <p className="font-inter text-muted-foreground text-lg">
+          <p className="font-inter text-muted-foreground text-lg leading-relaxed">
             Our programs are designed to create sustainable impact, fostering connections 
             that transcend borders and empower communities for generations.
           </p>
@@ -71,30 +128,19 @@ const Services = () => {
 
         {/* Services Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
-          {services.map((service) => (
-            <Link
-              key={service.title}
-              to={service.link}
-              className="group p-6 lg:p-8 rounded bg-card border border-border hover:border-primary/30 hover:shadow-sm transition-all duration-200"
-            >
-              <div className={`w-14 h-14 rounded ${service.iconBg} flex items-center justify-center mb-5`}>
-                <service.icon className={`w-7 h-7 ${service.iconColor}`} />
-              </div>
-              <h3 className="font-playfair text-xl font-bold text-foreground mb-3 group-hover:text-primary transition-colors">
-                {service.title}
-              </h3>
-              <p className="font-inter text-sm text-muted-foreground leading-relaxed mb-4">
-                {service.description}
-              </p>
-              <span className="inline-flex items-center gap-2 font-inter text-sm font-medium text-primary">
-                Learn more <ArrowRight className="w-4 h-4" />
-              </span>
-            </Link>
+          {services.map((service, index) => (
+            <ServiceCard key={service.title} service={service} index={index} isVisible={isVisible} />
           ))}
         </div>
 
         {/* CTA */}
-        <div className="text-center">
+        <div 
+          className="text-center transition-all duration-700"
+          style={{ 
+            opacity: isVisible ? 1 : 0,
+            transitionDelay: '600ms'
+          }}
+        >
           <Button variant="gold" size="lg" asChild>
             <Link to="/what-we-do" className="inline-flex items-center gap-2">
               Explore All Programs

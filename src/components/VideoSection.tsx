@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Play } from 'lucide-react';
 import VideoModal from './VideoModal';
 import videoThumbInstagram from '@/assets/video-thumb-instagram.jpg';
@@ -74,6 +74,26 @@ const videoArticles: VideoItem[] = [
 
 const VideoSection = () => {
   const [selectedVideo, setSelectedVideo] = useState<VideoItem | null>(null);
+  const [isVisible, setIsVisible] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.1 }
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, []);
 
   const handleVideoClick = (video: VideoItem, e: React.MouseEvent) => {
     if (video.source === 'instagram') {
@@ -84,43 +104,55 @@ const VideoSection = () => {
   };
 
   return (
-    <section className="py-20 bg-muted">
+    <section ref={sectionRef} className="py-20 bg-muted">
       <div className="container mx-auto px-4 lg:px-8">
         {/* Header */}
-        <div className="mb-12">
+        <div 
+          className="mb-12 transition-all duration-700"
+          style={{ 
+            opacity: isVisible ? 1 : 0,
+            transform: isVisible ? 'translateY(0)' : 'translateY(20px)'
+          }}
+        >
           <p className="font-inter text-xs font-semibold text-primary uppercase tracking-widest">
             Watch & Learn
           </p>
           <h2 className="font-playfair text-3xl md:text-4xl font-bold text-foreground mt-2">
             Featured Videos
           </h2>
-          <p className="font-inter text-muted-foreground mt-2 max-w-lg">
+          <p className="font-inter text-muted-foreground mt-2 max-w-lg leading-relaxed">
             Experience our journey through captivating video content from across the diaspora.
           </p>
         </div>
 
         {/* Video Grid - Responsive layout */}
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {videoArticles.map((video) => (
+          {videoArticles.map((video, index) => (
             <a
               key={video.id}
               href={video.source === 'instagram' ? video.videoUrl : '#'}
               target={video.source === 'instagram' ? '_blank' : undefined}
               rel={video.source === 'instagram' ? 'noopener noreferrer' : undefined}
               onClick={(e) => handleVideoClick(video, e)}
-              className="group relative overflow-hidden rounded bg-card border border-border hover:shadow-sm transition-shadow duration-200 cursor-pointer"
+              className="group relative overflow-hidden rounded-xl bg-card border border-border hover:shadow-lg hover:border-primary/30 transition-all duration-300 cursor-pointer"
+              style={{
+                opacity: isVisible ? 1 : 0,
+                transform: isVisible ? 'translateY(0)' : 'translateY(30px)',
+                transition: 'opacity 500ms ease-out, transform 500ms ease-out, box-shadow 300ms ease-out, border-color 300ms ease-out',
+                transitionDelay: `${(index % 4) * 100 + 200}ms`,
+              }}
             >
               <div className="aspect-video overflow-hidden relative bg-muted">
                 {video.source === 'instagram' && video.thumbnailUrl ? (
                   <img
                     src={video.thumbnailUrl}
                     alt={video.title}
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                   />
                 ) : (
                   <video
                     src={video.videoUrl}
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                     muted
                     playsInline
                     preload="metadata"
@@ -131,15 +163,15 @@ const VideoSection = () => {
                   />
                 )}
                 
-                <div className="absolute inset-0 bg-black/30 group-hover:bg-black/40 transition-colors duration-200" />
+                <div className="absolute inset-0 bg-black/30 group-hover:bg-black/50 transition-colors duration-300" />
                 
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="w-12 h-12 bg-primary rounded-full flex items-center justify-center">
+                  <div className="w-12 h-12 bg-primary rounded-full flex items-center justify-center shadow-lg transition-transform duration-300 group-hover:scale-110">
                     <Play className="w-5 h-5 text-primary-foreground ml-0.5" fill="currentColor" />
                   </div>
                 </div>
                 
-                <div className="absolute top-2 right-2 bg-black/60 text-white px-2 py-0.5 rounded text-[10px] font-inter">
+                <div className="absolute top-2 right-2 bg-black/60 text-white px-2 py-0.5 rounded-md text-[10px] font-inter">
                   {video.source === 'instagram' ? 'Instagram' : 'TBZ'}
                 </div>
               </div>

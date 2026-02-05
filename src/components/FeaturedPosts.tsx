@@ -1,3 +1,4 @@
+import { useState, useEffect, useRef } from 'react';
 import { Calendar, Clock, ExternalLink, Play, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import articleNdgVisit from '@/assets/article-ndg-visit.jpg';
@@ -57,11 +58,38 @@ const featuredPosts: Post[] = [
 ];
 
 const FeaturedPosts = () => {
+  const [isVisible, setIsVisible] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.1 }
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <section className="py-20 bg-muted">
+    <section ref={sectionRef} className="py-20 bg-muted">
       <div className="container mx-auto px-4 lg:px-8">
         {/* Header */}
-        <div className="mb-12">
+        <div 
+          className="mb-12 transition-all duration-700"
+          style={{ 
+            opacity: isVisible ? 1 : 0,
+            transform: isVisible ? 'translateY(0)' : 'translateY(20px)'
+          }}
+        >
           <div>
             <p className="font-inter text-xs font-semibold text-primary uppercase tracking-widest">
               Latest Stories
@@ -69,7 +97,7 @@ const FeaturedPosts = () => {
             <h2 className="font-playfair text-3xl md:text-4xl font-bold text-foreground mt-2">
               Featured Posts
             </h2>
-            <p className="font-inter text-muted-foreground mt-2 max-w-lg">
+            <p className="font-inter text-muted-foreground mt-2 max-w-lg leading-relaxed">
               Stay updated with the latest news about our mission to reconnect the African diaspora.
             </p>
           </div>
@@ -78,7 +106,15 @@ const FeaturedPosts = () => {
         {/* Posts Grid */}
         <div className="grid lg:grid-cols-2 gap-8">
           {/* Featured Post */}
-          {featuredPosts
+          <div
+            style={{
+              opacity: isVisible ? 1 : 0,
+              transform: isVisible ? 'translateY(0)' : 'translateY(30px)',
+              transition: 'all 600ms ease-out',
+              transitionDelay: '200ms',
+            }}
+          >
+            {featuredPosts
             .filter((post) => post.featured)
             .map((post) => (
               <a
@@ -86,13 +122,13 @@ const FeaturedPosts = () => {
                 href={post.externalLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative overflow-hidden rounded bg-card border border-border hover:shadow-sm transition-shadow duration-200"
+                className="group relative overflow-hidden rounded-xl bg-card border border-border hover:shadow-lg transition-all duration-300 block"
               >
                 <div className="aspect-[4/3] overflow-hidden relative">
                   <img
                     src={post.image}
                     alt={post.title}
-                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-102"
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
                 <div className="absolute inset-0 bg-gradient-to-t from-secondary via-secondary/40 to-transparent" />
@@ -124,24 +160,33 @@ const FeaturedPosts = () => {
                 </div>
               </a>
             ))}
+          </div>
 
           {/* Secondary Posts */}
-          <div className="flex flex-col gap-6">
+          <div 
+            className="flex flex-col gap-6"
+            style={{
+              opacity: isVisible ? 1 : 0,
+              transform: isVisible ? 'translateY(0)' : 'translateY(30px)',
+              transition: 'all 600ms ease-out',
+              transitionDelay: '400ms',
+            }}
+          >
             {featuredPosts
               .filter((post) => !post.featured)
-              .map((post) => (
+              .map((post, index) => (
                 <a
                   key={post.id}
                   href={post.externalLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex gap-4 bg-card border border-border rounded overflow-hidden hover:shadow-sm transition-shadow duration-200"
+                  className="group flex gap-4 bg-card border border-border rounded-lg overflow-hidden hover:shadow-md hover:border-primary/20 transition-all duration-300"
                 >
-                  <div className="w-32 md:w-40 flex-shrink-0 overflow-hidden">
+                  <div className="w-32 md:w-40 flex-shrink-0 overflow-hidden relative">
                     <img
                       src={post.image}
                       alt={post.title}
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                     />
                   </div>
                   <div className="flex flex-col justify-center py-4 pr-4">
@@ -172,7 +217,7 @@ const FeaturedPosts = () => {
             {/* View More Link */}
             <Link
               to="/news/blog"
-              className="group flex items-center justify-center gap-2 py-4 bg-card border border-border rounded hover:border-primary transition-colors duration-200"
+              className="group flex items-center justify-center gap-2 py-4 bg-card border border-border rounded-lg hover:border-primary hover:shadow-sm transition-all duration-300"
             >
               <span className="font-inter text-sm font-medium text-foreground group-hover:text-primary transition-colors">
                 View All Articles

@@ -64,33 +64,51 @@ const CountdownTimer = () => {
 
 const Hero = () => {
   const [showQuote, setShowQuote] = useState(false);
+  const [isLoaded, setIsLoaded] = useState(false);
+
+  useEffect(() => {
+    // Trigger animations after component mounts
+    const timer = setTimeout(() => setIsLoaded(true), 100);
+    return () => clearTimeout(timer);
+  }, []);
 
   return (
     <section id="home" className="relative min-h-screen flex items-center">
       {/* Background Image */}
       <div 
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat transition-transform duration-[20s] ease-out"
         style={{ backgroundImage: `url(${heroBg})` }}
       />
       
       {/* Dark Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/50 to-black/70" />
+      <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/70" />
+      
+      {/* Subtle animated gradient overlay */}
+      <div className="absolute inset-0 bg-gradient-to-tr from-primary/10 via-transparent to-transparent opacity-60" />
 
       {/* Content */}
       <div className="relative z-10 container mx-auto px-4 lg:px-8 py-32 lg:py-40">
         <div className="max-w-4xl">
           {/* Tagline */}
           <p 
-            className="font-inter text-sm md:text-base text-white/80 uppercase tracking-[0.2em] mb-4 opacity-0 animate-fade-in-up"
-            style={{ animationDelay: '100ms', animationFillMode: 'forwards' }}
+            className="font-inter text-sm md:text-base text-white/80 uppercase tracking-[0.2em] mb-4 transition-all duration-700"
+            style={{ 
+              opacity: isLoaded ? 1 : 0,
+              transform: isLoaded ? 'translateY(0)' : 'translateY(20px)',
+              transitionDelay: '100ms'
+            }}
           >
             Reconnecting Africa with Its Global Diaspora
           </p>
 
           {/* Headline */}
           <h1 
-            className="font-playfair text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold text-white leading-[1.1] mb-6 opacity-0 animate-fade-in-up"
-            style={{ animationDelay: '200ms', animationFillMode: 'forwards' }}
+            className="font-playfair text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold text-white leading-[1.1] mb-6 transition-all duration-700"
+            style={{ 
+              opacity: isLoaded ? 1 : 0,
+              transform: isLoaded ? 'translateY(0)' : 'translateY(30px)',
+              transitionDelay: '200ms'
+            }}
           >
             All Roads Lead<br />
             <span className="text-primary">To Ghana</span>
@@ -98,8 +116,12 @@ const Hero = () => {
 
           {/* Subheadline */}
           <p 
-            className="font-inter text-lg lg:text-xl text-white/80 max-w-2xl mb-8 leading-relaxed opacity-0 animate-fade-in-up"
-            style={{ animationDelay: '300ms', animationFillMode: 'forwards' }}
+            className="font-inter text-lg lg:text-xl text-white/80 max-w-2xl mb-8 leading-relaxed transition-all duration-700"
+            style={{ 
+              opacity: isLoaded ? 1 : 0,
+              transform: isLoaded ? 'translateY(0)' : 'translateY(30px)',
+              transitionDelay: '300ms'
+            }}
           >
             Through culture, education, and economic empowerment, we bridge communities 
             and create lasting connections between Africa and its global diaspora.
@@ -107,8 +129,12 @@ const Hero = () => {
 
           {/* Countdown Section */}
           <div 
-            className="mb-10 opacity-0 animate-fade-in-up"
-            style={{ animationDelay: '400ms', animationFillMode: 'forwards' }}
+            className="mb-10 transition-all duration-700"
+            style={{ 
+              opacity: isLoaded ? 1 : 0,
+              transform: isLoaded ? 'translateY(0)' : 'translateY(30px)',
+              transitionDelay: '400ms'
+            }}
           >
             <p className="font-inter text-sm text-primary font-medium mb-3 uppercase tracking-wider">
               Akwamu Rising 2026: Academic Tour
@@ -121,13 +147,17 @@ const Hero = () => {
 
           {/* CTAs */}
           <div 
-            className="flex flex-col sm:flex-row flex-wrap gap-4 mb-12 opacity-0 animate-fade-in-up"
-            style={{ animationDelay: '500ms', animationFillMode: 'forwards' }}
+            className="flex flex-col sm:flex-row flex-wrap gap-4 mb-12 transition-all duration-700"
+            style={{ 
+              opacity: isLoaded ? 1 : 0,
+              transform: isLoaded ? 'translateY(0)' : 'translateY(30px)',
+              transitionDelay: '500ms'
+            }}
           >
             <Button 
               variant="gold" 
               size="xl" 
-              className="min-w-[180px]"
+              className="min-w-[180px] shadow-lg hover:shadow-xl transition-shadow duration-300"
               asChild
             >
               <Link to="/what-we-do/events" className="flex items-center gap-2">
@@ -147,17 +177,21 @@ const Hero = () => {
 
           {/* Founder Quote Card */}
           <div 
-            className="flex items-center gap-4 cursor-pointer group opacity-0 animate-fade-in-up"
-            style={{ animationDelay: '600ms', animationFillMode: 'forwards' }}
+            className="flex items-center gap-4 cursor-pointer group transition-all duration-700"
+            style={{ 
+              opacity: isLoaded ? 1 : 0,
+              transform: isLoaded ? 'translateY(0)' : 'translateY(20px)',
+              transitionDelay: '600ms'
+            }}
             onClick={() => setShowQuote(true)}
           >
             <img
               src={founderImage}
               alt="Prince Anthony Bart-Appiah, Founder of TheBridgeZone Global"
-              className="w-14 h-14 rounded-full object-cover border-2 border-primary"
+              className="w-14 h-14 rounded-full object-cover border-2 border-primary shadow-lg transition-transform duration-300 group-hover:scale-110"
             />
             <div>
-              <p className="font-playfair text-sm text-white italic">
+              <p className="font-playfair text-sm text-white italic group-hover:text-primary/90 transition-colors duration-300">
                 "History changes when brave people build bridges where the world built borders."
               </p>
               <p className="font-inter text-xs text-white/60 mt-1">

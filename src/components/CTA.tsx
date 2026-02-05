@@ -1,18 +1,80 @@
+import { useState, useEffect, useRef } from 'react';
 import { Button } from '@/components/ui/button';
 import { ArrowRight, Heart, Users, Mail } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const CTA = () => {
+  const [isVisible, setIsVisible] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.1 }
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, []);
+
+  const cardData = [
+    {
+      icon: Heart,
+      iconBg: 'bg-primary/10',
+      iconColor: 'text-primary',
+      title: 'Make a Donation',
+      description: 'Your contribution directly funds programs that reunite families and empower communities.',
+      link: '/donate',
+      linkText: 'Donate',
+    },
+    {
+      icon: Users,
+      iconBg: 'bg-accent/10',
+      iconColor: 'text-accent',
+      title: 'Volunteer With Us',
+      description: 'Share your skills and time to help coordinate events, mentor youth, or support programs.',
+      link: '/get-involved',
+      linkText: 'Join Us',
+    },
+    {
+      icon: Mail,
+      iconBg: 'bg-highlight/10',
+      iconColor: 'text-highlight',
+      title: 'Stay Connected',
+      description: 'Subscribe to our newsletter for updates on events, stories, and opportunities to engage.',
+      link: '/contact',
+      linkText: 'Subscribe',
+    },
+  ];
+
   return (
-    <section id="involved" className="py-24 bg-background">
+    <section ref={sectionRef} id="involved" className="py-24 bg-background relative overflow-hidden">
+      {/* Subtle background accents */}
+      <div className="absolute top-0 right-0 w-96 h-96 bg-primary/3 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
+      <div className="absolute bottom-0 left-0 w-96 h-96 bg-highlight/3 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2" />
+      
       <div className="container mx-auto px-4 lg:px-8">
         {/* Main CTA */}
-        <div className="max-w-4xl mx-auto text-center mb-20">
+        <div 
+          className="max-w-4xl mx-auto text-center mb-20 transition-all duration-700"
+          style={{ 
+            opacity: isVisible ? 1 : 0,
+            transform: isVisible ? 'translateY(0)' : 'translateY(30px)'
+          }}
+        >
           <p className="font-inter text-sm uppercase tracking-[0.2em] text-primary mb-3">Get Involved</p>
           <h2 className="font-playfair text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-6">
             Be Part of the Movement
           </h2>
-          <p className="font-inter text-lg text-muted-foreground max-w-2xl mx-auto mb-10">
+          <p className="font-inter text-lg text-muted-foreground max-w-2xl mx-auto mb-10 leading-relaxed">
             Whether you donate, volunteer, or simply spread the word, every action 
             helps us build stronger bridges across continents.
           </p>
@@ -20,7 +82,7 @@ const CTA = () => {
             <Button 
               variant="gold" 
               size="xl" 
-              className="min-w-[200px]"
+              className="min-w-[200px] shadow-lg hover:shadow-xl transition-shadow duration-300"
               asChild
             >
               <Link to="/donate" className="flex items-center gap-2">
@@ -31,7 +93,7 @@ const CTA = () => {
             <Button 
               variant="outline" 
               size="xl" 
-              className="min-w-[200px]"
+              className="min-w-[200px] hover:border-primary/50 transition-colors duration-300"
               asChild
             >
               <Link to="/get-involved" className="flex items-center gap-2">
@@ -44,48 +106,39 @@ const CTA = () => {
 
         {/* Action Cards */}
         <div className="grid md:grid-cols-3 gap-6">
-          <div className="p-8 rounded bg-card border border-border text-center hover:shadow-sm hover:border-primary/30 transition-all duration-200">
-            <div className="w-14 h-14 rounded bg-primary/10 flex items-center justify-center mx-auto mb-6">
-              <Heart className="w-7 h-7 text-primary" />
+          {cardData.map((card, index) => (
+            <div 
+              key={card.title}
+              className="group p-8 rounded-xl bg-card border border-border text-center transition-all duration-300 hover:shadow-lg hover:border-primary/30 hover:-translate-y-1"
+              style={{
+                opacity: isVisible ? 1 : 0,
+                transform: isVisible ? 'translateY(0)' : 'translateY(40px)',
+                transition: 'opacity 500ms ease-out, transform 500ms ease-out',
+                transitionDelay: `${index * 150 + 300}ms`,
+              }}
+            >
+              <div className={`w-14 h-14 rounded-lg ${card.iconBg} flex items-center justify-center mx-auto mb-6 transition-transform duration-300 group-hover:scale-110`}>
+                <card.icon className={`w-7 h-7 ${card.iconColor}`} />
+              </div>
+              <h3 className="font-playfair text-xl font-bold text-foreground mb-3">{card.title}</h3>
+              <p className="font-inter text-sm text-muted-foreground mb-6 leading-relaxed">
+                {card.description}
+              </p>
+              <Button variant="outline" size="sm" className="w-full group-hover:border-primary/50 transition-colors" asChild>
+                <Link to={card.link}>{card.linkText} <ArrowRight className="w-4 h-4 ml-2" /></Link>
+              </Button>
             </div>
-            <h3 className="font-playfair text-xl font-bold text-foreground mb-3">Make a Donation</h3>
-            <p className="font-inter text-sm text-muted-foreground mb-6">
-              Your contribution directly funds programs that reunite families and empower communities.
-            </p>
-            <Button variant="outline" size="sm" className="w-full" asChild>
-              <Link to="/donate">Donate <ArrowRight className="w-4 h-4 ml-2" /></Link>
-            </Button>
-          </div>
-
-          <div className="p-8 rounded bg-card border border-border text-center hover:shadow-sm hover:border-primary/30 transition-all duration-200">
-            <div className="w-14 h-14 rounded bg-accent/10 flex items-center justify-center mx-auto mb-6">
-              <Users className="w-7 h-7 text-accent" />
-            </div>
-            <h3 className="font-playfair text-xl font-bold text-foreground mb-3">Volunteer With Us</h3>
-            <p className="font-inter text-sm text-muted-foreground mb-6">
-              Share your skills and time to help coordinate events, mentor youth, or support programs.
-            </p>
-            <Button variant="outline" size="sm" className="w-full" asChild>
-              <Link to="/get-involved">Join Us <ArrowRight className="w-4 h-4 ml-2" /></Link>
-            </Button>
-          </div>
-
-          <div className="p-8 rounded bg-card border border-border text-center hover:shadow-sm hover:border-primary/30 transition-all duration-200">
-            <div className="w-14 h-14 rounded bg-highlight/10 flex items-center justify-center mx-auto mb-6">
-              <Mail className="w-7 h-7 text-highlight" />
-            </div>
-            <h3 className="font-playfair text-xl font-bold text-foreground mb-3">Stay Connected</h3>
-            <p className="font-inter text-sm text-muted-foreground mb-6">
-              Subscribe to our newsletter for updates on events, stories, and opportunities to engage.
-            </p>
-            <Button variant="outline" size="sm" className="w-full" asChild>
-              <Link to="/contact">Subscribe <ArrowRight className="w-4 h-4 ml-2" /></Link>
-            </Button>
-          </div>
+          ))}
         </div>
 
         {/* Ghana Flag Accent */}
-        <div className="flex justify-center gap-1 mt-16">
+        <div 
+          className="flex justify-center gap-1 mt-16 transition-all duration-700"
+          style={{ 
+            opacity: isVisible ? 1 : 0,
+            transitionDelay: '800ms'
+          }}
+        >
           <div className="w-12 h-1 bg-accent rounded-l-full" />
           <div className="w-12 h-1 bg-ghana-gold" />
           <div className="w-12 h-1 bg-highlight rounded-r-full" />
