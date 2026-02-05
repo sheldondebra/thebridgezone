@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, X, Quote, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowRight, X, Quote, ChevronLeft, ChevronRight, Heart } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import founderImage from '@/assets/founder-hero.png';
 
@@ -267,6 +267,17 @@ const Hero = () => {
               asChild
             >
               <Link to="/get-involved">Join the Journey</Link>
+            </Button>
+            <Button 
+              variant="gold" 
+              size="default" 
+              className="text-[11px] sm:text-base px-2.5 sm:px-6 py-1 sm:py-3 h-auto shadow-lg hover:shadow-xl transition-shadow duration-300"
+              asChild
+            >
+              <Link to="/donate" className="flex items-center gap-1.5">
+                <Heart className="w-2.5 h-2.5 sm:w-4 sm:h-4 fill-current" />
+                Donate
+              </Link>
             </Button>
           </div>
 
