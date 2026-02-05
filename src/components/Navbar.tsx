@@ -152,7 +152,16 @@ const Navbar = () => {
         </button>
       </div>
 
-      <div className={`lg:hidden absolute top-full left-0 right-0 z-[60] bg-white shadow-lg border-t border-border transition-all duration-200 overflow-y-auto ${isMobileMenuOpen ? 'max-h-[calc(100vh-80px)]' : 'max-h-0'}`}>
+      {/* Mobile menu overlay */}
+      {isMobileMenuOpen && (
+        <div 
+          className="lg:hidden fixed inset-0 bg-white z-[55]" 
+          style={{ top: `${bannerHeight + 60}px` }}
+          onClick={() => setIsMobileMenuOpen(false)}
+        />
+      )}
+
+      <div className={`lg:hidden absolute top-full left-0 right-0 z-[60] bg-white shadow-lg border-t border-border transition-all duration-200 overflow-y-auto ${isMobileMenuOpen ? 'max-h-[calc(100vh-80px)]' : 'max-h-0 overflow-hidden'}`}>
         <div className="container mx-auto px-4 py-4">
           <ul className="space-y-1 mb-4">
             {navLinks.map((link) => (
