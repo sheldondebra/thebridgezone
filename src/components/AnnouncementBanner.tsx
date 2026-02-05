@@ -97,12 +97,12 @@ const AnnouncementBanner = () => {
           <Button 
             variant="gold" 
             size="sm" 
-            className="h-7 px-3 text-[11px] font-semibold shadow-sm hover:shadow-md transition-all"
+            className="h-7 px-4 text-[11px] font-bold shadow-lg hover:shadow-xl transition-all animate-pulse hover:animate-none"
             asChild
           >
             <Link to="/donate" className="flex items-center gap-1.5">
-              <Heart className="w-3 h-3" />
-              <span className="hidden xs:inline">Donate</span>
+              <Heart className="w-3.5 h-3.5 fill-current" />
+              <span>Donate</span>
             </Link>
           </Button>
           
