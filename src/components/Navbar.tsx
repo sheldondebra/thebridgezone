@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Menu, X, ChevronDown, Facebook, Instagram, Youtube, Twitter } from 'lucide-react';
+import { Menu, X, ChevronDown, Facebook, Instagram, Youtube } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Link, useLocation } from 'react-router-dom';
 import logo from '@/assets/logo.png';
@@ -32,7 +32,6 @@ const navLinks = [
 ];
 
 const socialLinks = [
-  { icon: Twitter, href: 'https://twitter.com/thebridgezone', label: 'Twitter' },
   { icon: Instagram, href: 'https://www.instagram.com/thebridgezone/', label: 'Instagram' },
   { icon: Facebook, href: 'https://www.facebook.com/thebridgezone/', label: 'Facebook' },
   { icon: Youtube, href: 'https://www.youtube.com/@thebridgezone', label: 'YouTube' },
