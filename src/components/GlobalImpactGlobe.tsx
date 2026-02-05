@@ -1,4 +1,5 @@
 import { Globe, MapPin } from 'lucide-react';
+import worldMap from '@/assets/world-map.svg';
 
 const impactLocations = [
   // Africa
@@ -42,29 +43,16 @@ const connections = impactLocations
 
 const GlobalImpactGlobe = () => {
   return (
-    <div className="relative w-full aspect-[16/10] md:aspect-[2/1] bg-gradient-to-b from-secondary/5 via-background to-muted/30 rounded-2xl overflow-hidden border border-border shadow-lg">
-      {/* Background world map texture */}
-      <div className="absolute inset-0 opacity-20">
-        <svg viewBox="0 0 1000 500" className="w-full h-full" preserveAspectRatio="xMidYMid slice">
-          {/* Simplified continent shapes */}
-          <defs>
-            <linearGradient id="oceanGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="hsl(var(--primary))" stopOpacity="0.1" />
-              <stop offset="100%" stopColor="hsl(var(--accent))" stopOpacity="0.05" />
-            </linearGradient>
-          </defs>
-          <rect fill="url(#oceanGradient)" width="1000" height="500" />
-          {/* Africa */}
-          <path d="M480,180 Q520,160 540,200 Q560,280 520,340 Q480,380 440,340 Q400,280 420,220 Q440,180 480,180" fill="hsl(var(--primary))" opacity="0.3" />
-          {/* Europe */}
-          <path d="M460,100 Q520,80 540,120 Q540,160 500,160 Q460,160 440,140 Q440,100 460,100" fill="hsl(var(--accent))" opacity="0.25" />
-          {/* North America */}
-          <path d="M100,100 Q200,60 280,100 Q320,160 280,220 Q200,280 140,240 Q80,180 100,100" fill="hsl(var(--highlight))" opacity="0.25" />
-          {/* South America */}
-          <path d="M220,280 Q260,260 280,300 Q300,380 260,440 Q220,460 200,400 Q180,320 220,280" fill="hsl(var(--primary))" opacity="0.25" />
-          {/* Caribbean */}
-          <ellipse cx="250" cy="240" rx="30" ry="15" fill="hsl(var(--ghana-gold))" opacity="0.3" />
-        </svg>
+    <div className="relative w-full aspect-[16/10] md:aspect-[2/1] bg-gradient-to-b from-secondary/10 via-background to-muted/30 rounded-2xl overflow-hidden border border-border shadow-lg">
+      {/* Actual world map background */}
+      <div className="absolute inset-0">
+        <img 
+          src={worldMap}
+          alt="World Map"
+          className="w-full h-full object-cover opacity-40"
+        />
+        {/* Overlay gradient for better contrast */}
+        <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-transparent to-background/60" />
       </div>
 
       {/* Connection lines */}
