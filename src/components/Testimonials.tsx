@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { ChevronLeft, ChevronRight, Quote } from 'lucide-react';
 import eventTraditionalDance from '@/assets/event-traditional-dance.jpg';
 import eventKenteCouple from '@/assets/event-kente-couple.jpg';
@@ -34,20 +34,71 @@ const testimonials = [
 
 const Testimonials = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [isVisible, setIsVisible] = useState(false);
+  const [isAnimating, setIsAnimating] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.2 }
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, []);
+
+  // Auto-advance carousel
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setIsAnimating(true);
+      setTimeout(() => {
+        setCurrentIndex((prev) => (prev + 1) % testimonials.length);
+        setIsAnimating(false);
+      }, 300);
+    }, 6000);
+    return () => clearInterval(timer);
+  }, []);
 
   const next = () => {
-    setCurrentIndex((prev) => (prev + 1) % testimonials.length);
+    setIsAnimating(true);
+    setTimeout(() => {
+      setCurrentIndex((prev) => (prev + 1) % testimonials.length);
+      setIsAnimating(false);
+    }, 300);
   };
 
   const prev = () => {
-    setCurrentIndex((prev) => (prev - 1 + testimonials.length) % testimonials.length);
+    setIsAnimating(true);
+    setTimeout(() => {
+      setCurrentIndex((prev) => (prev - 1 + testimonials.length) % testimonials.length);
+      setIsAnimating(false);
+    }, 300);
   };
 
   return (
-    <section className="py-24 bg-muted">
+    <section ref={sectionRef} className="py-24 bg-muted relative overflow-hidden">
+      {/* Subtle background decoration */}
+      <div className="absolute top-20 left-10 w-32 h-32 bg-primary/5 rounded-full blur-2xl" />
+      <div className="absolute bottom-20 right-10 w-40 h-40 bg-primary/5 rounded-full blur-2xl" />
+      
       <div className="container mx-auto px-4 lg:px-8">
         {/* Section Header */}
-        <div className="max-w-3xl mx-auto text-center mb-16">
+        <div 
+          className="max-w-3xl mx-auto text-center mb-16 transition-all duration-700"
+          style={{ 
+            opacity: isVisible ? 1 : 0,
+            transform: isVisible ? 'translateY(0)' : 'translateY(20px)'
+          }}
+        >
           <p className="font-inter text-sm uppercase tracking-[0.2em] text-primary mb-3">Testimonials</p>
           <h2 className="font-playfair text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4">
             Voices From Our Community
@@ -58,15 +109,28 @@ const Testimonials = () => {
         </div>
 
         {/* Testimonial Carousel */}
-        <div className="max-w-4xl mx-auto relative">
+        <div 
+          className="max-w-4xl mx-auto relative transition-all duration-700"
+          style={{ 
+            opacity: isVisible ? 1 : 0,
+            transform: isVisible ? 'translateY(0)' : 'translateY(30px)',
+            transitionDelay: '200ms'
+          }}
+        >
           {/* Quote Icon */}
-          <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-14 h-14 rounded bg-primary flex items-center justify-center z-10">
+          <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-14 h-14 rounded-lg bg-primary flex items-center justify-center z-10 shadow-lg">
             <Quote className="w-6 h-6 text-primary-foreground" />
           </div>
 
           {/* Testimonial Card */}
-          <div className="bg-card rounded p-8 md:p-12 shadow-sm border border-border">
-            <div className="pt-4">
+          <div className="bg-card rounded-xl p-8 md:p-12 shadow-sm border border-border">
+            <div 
+              className="pt-4 transition-all duration-300"
+              style={{
+                opacity: isAnimating ? 0 : 1,
+                transform: isAnimating ? 'translateY(10px)' : 'translateY(0)',
+              }}
+            >
               <p className="font-playfair text-xl md:text-2xl text-foreground leading-relaxed text-center mb-8 italic">
                 "{testimonials[currentIndex].quote}"
               </p>
@@ -75,7 +139,7 @@ const Testimonials = () => {
                 <img
                   src={testimonials[currentIndex].image}
                   alt={testimonials[currentIndex].author}
-                  className="w-16 h-16 rounded-full object-cover mb-4 border-2 border-primary"
+                  className="w-16 h-16 rounded-full object-cover mb-4 border-2 border-primary shadow-md"
                 />
                 <p className="font-playfair text-lg font-bold text-foreground">
                   {testimonials[currentIndex].author}

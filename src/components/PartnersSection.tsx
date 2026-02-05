@@ -2,6 +2,7 @@ import partnerGTA from '@/assets/partner-gta.png';
 import partnerMorehouse from '@/assets/partner-morehouse.png';
 import partnerBidec from '@/assets/partner-bidec.png';
 import partnerAgazy from '@/assets/partner-agazy.png';
+import { useState, useEffect, useRef } from 'react';
 
 const partners = [
   {
@@ -23,10 +24,37 @@ const partners = [
 ];
 
 const PartnersSection = () => {
+  const [isVisible, setIsVisible] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.2 }
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <section className="py-16 bg-background border-y border-border">
+    <section ref={sectionRef} className="py-16 bg-background border-y border-border">
       <div className="container mx-auto px-4 lg:px-8">
-        <div className="text-center mb-12">
+        <div 
+          className="text-center mb-12 transition-all duration-700"
+          style={{ 
+            opacity: isVisible ? 1 : 0,
+            transform: isVisible ? 'translateY(0)' : 'translateY(20px)'
+          }}
+        >
           <p className="font-inter text-xs font-semibold text-primary uppercase tracking-widest">
             Trusted Partners
           </p>
@@ -36,16 +64,22 @@ const PartnersSection = () => {
         </div>
 
         <div className="flex flex-wrap justify-center items-center gap-8 md:gap-12 lg:gap-16">
-          {partners.map((partner) => (
+          {partners.map((partner, index) => (
             <div
               key={partner.name}
               className="group"
+              style={{
+                opacity: isVisible ? 1 : 0,
+                transform: isVisible ? 'translateY(0)' : 'translateY(30px)',
+                transition: 'all 500ms ease-out',
+                transitionDelay: `${index * 100 + 200}ms`,
+              }}
             >
-              <div className="w-28 h-28 md:w-32 md:h-32 lg:w-36 lg:h-36 flex items-center justify-center p-4 bg-card rounded border border-border">
+              <div className="w-28 h-28 md:w-32 md:h-32 lg:w-36 lg:h-36 flex items-center justify-center p-4 bg-card rounded-lg border border-border transition-all duration-300 group-hover:border-primary/30 group-hover:shadow-md">
                 <img
                   src={partner.logo}
                   alt={partner.name}
-                  className="max-w-full max-h-full object-contain grayscale hover:grayscale-0 transition-all duration-200"
+                  className="max-w-full max-h-full object-contain grayscale group-hover:grayscale-0 transition-all duration-300"
                 />
               </div>
               <p className="font-inter text-xs text-muted-foreground text-center mt-3">

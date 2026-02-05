@@ -1,37 +1,131 @@
+import { useState, useEffect, useRef } from 'react';
 import { Users, Globe, Heart, Award } from 'lucide-react';
 
 const stats = [
   {
     icon: Users,
-    value: '10,000+',
+    value: 10000,
+    suffix: '+',
     label: 'Lives Impacted',
     description: 'Across communities worldwide',
   },
   {
     icon: Globe,
-    value: '15+',
+    value: 15,
+    suffix: '+',
     label: 'Countries Reached',
     description: 'Global diaspora network',
   },
   {
     icon: Heart,
-    value: '50+',
+    value: 50,
+    suffix: '+',
     label: 'Programs Launched',
     description: 'Cultural & educational initiatives',
   },
   {
     icon: Award,
-    value: '25+',
+    value: 25,
+    suffix: '+',
     label: 'Partnerships',
     description: 'Collaborative organizations',
   },
 ];
 
-const ImpactStats = () => {
+// Animated counter hook
+const useCountUp = (end: number, duration: number = 2000, start: boolean = false) => {
+  const [count, setCount] = useState(0);
+  
+  useEffect(() => {
+    if (!start) return;
+    
+    let startTime: number;
+    let animationFrame: number;
+    
+    const animate = (timestamp: number) => {
+      if (!startTime) startTime = timestamp;
+      const progress = Math.min((timestamp - startTime) / duration, 1);
+      
+      // Easing function for smooth animation
+      const easeOutQuart = 1 - Math.pow(1 - progress, 4);
+      setCount(Math.floor(easeOutQuart * end));
+      
+      if (progress < 1) {
+        animationFrame = requestAnimationFrame(animate);
+      }
+    };
+    
+    animationFrame = requestAnimationFrame(animate);
+    return () => cancelAnimationFrame(animationFrame);
+  }, [end, duration, start]);
+  
+  return count;
+};
+
+const StatCard = ({ stat, index, isVisible }: { stat: typeof stats[0]; index: number; isVisible: boolean }) => {
+  const count = useCountUp(stat.value, 2000, isVisible);
+  
   return (
-    <section className="py-20 bg-secondary">
+    <div
+      className="text-center p-6 lg:p-8 rounded-lg bg-secondary-foreground/5 border border-secondary-foreground/10 backdrop-blur-sm transition-all duration-500"
+      style={{ 
+        opacity: isVisible ? 1 : 0,
+        transform: isVisible ? 'translateY(0)' : 'translateY(30px)',
+        transitionDelay: `${index * 150}ms`
+      }}
+    >
+      <div className="w-14 h-14 rounded-lg bg-primary/20 flex items-center justify-center mx-auto mb-4 transition-transform duration-300 hover:scale-110">
+        <stat.icon className="w-7 h-7 text-primary" />
+      </div>
+      <p className="font-playfair text-4xl lg:text-5xl font-bold text-secondary-foreground mb-2">
+        {isVisible ? count.toLocaleString() : '0'}{stat.suffix}
+      </p>
+      <p className="font-inter font-semibold text-secondary-foreground mb-1">
+        {stat.label}
+      </p>
+      <p className="font-inter text-sm text-secondary-foreground/60">
+        {stat.description}
+      </p>
+    </div>
+  );
+};
+
+const ImpactStats = () => {
+  const [isVisible, setIsVisible] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.2 }
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <section ref={sectionRef} className="py-20 bg-secondary relative overflow-hidden">
+      {/* Subtle decorative elements */}
+      <div className="absolute top-0 left-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2" />
+      <div className="absolute bottom-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl translate-x-1/2 translate-y-1/2" />
+      
       <div className="container mx-auto px-4 lg:px-8">
-        <div className="text-center mb-12">
+        <div 
+          className="text-center mb-12 transition-all duration-700"
+          style={{ 
+            opacity: isVisible ? 1 : 0,
+            transform: isVisible ? 'translateY(0)' : 'translateY(20px)'
+          }}
+        >
           <p className="font-inter text-sm uppercase tracking-[0.2em] text-primary mb-3">Our Impact</p>
           <h2 className="font-playfair text-3xl md:text-4xl font-bold text-secondary-foreground">
             Making A Global Difference
@@ -39,24 +133,8 @@ const ImpactStats = () => {
         </div>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
-          {stats.map((stat) => (
-            <div
-              key={stat.label}
-              className="text-center p-6 lg:p-8 rounded bg-secondary-foreground/5 border border-secondary-foreground/10"
-            >
-              <div className="w-14 h-14 rounded bg-primary/20 flex items-center justify-center mx-auto mb-4">
-                <stat.icon className="w-7 h-7 text-primary" />
-              </div>
-              <p className="font-playfair text-4xl lg:text-5xl font-bold text-secondary-foreground mb-2">
-                {stat.value}
-              </p>
-              <p className="font-inter font-semibold text-secondary-foreground mb-1">
-                {stat.label}
-              </p>
-              <p className="font-inter text-sm text-secondary-foreground/60">
-                {stat.description}
-              </p>
-            </div>
+          {stats.map((stat, index) => (
+            <StatCard key={stat.label} stat={stat} index={index} isVisible={isVisible} />
           ))}
         </div>
       </div>
