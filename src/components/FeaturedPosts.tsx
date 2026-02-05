@@ -56,35 +56,20 @@ const featuredPosts: Post[] = [
   },
 ];
 
-const VideoIndicator = () => (
-  <div className="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/30 transition-colors duration-300">
-    <div className="relative">
-      <div className="absolute inset-0 bg-primary/30 rounded-full animate-ping" style={{ animationDuration: '2s' }} />
-      <div className="relative w-14 h-14 bg-primary/90 rounded-full flex items-center justify-center shadow-xl group-hover:bg-primary group-hover:scale-110 transition-all duration-300">
-        <Play className="w-5 h-5 text-primary-foreground ml-0.5" fill="currentColor" />
-      </div>
-    </div>
-    <div className="absolute top-3 left-3 bg-red-600 text-white px-2 py-1 rounded-sm text-xs font-montserrat font-bold uppercase tracking-wider flex items-center gap-1">
-      <div className="w-1.5 h-1.5 bg-white rounded-full animate-pulse" />
-      Video
-    </div>
-  </div>
-);
-
 const FeaturedPosts = () => {
   return (
-    <section className="py-20 bg-muted/30">
+    <section className="py-20 bg-muted">
       <div className="container mx-auto px-4 lg:px-8">
         {/* Header */}
         <div className="mb-12">
           <div>
-            <span className="font-montserrat text-xs font-semibold text-primary uppercase tracking-widest animate-float">
+            <p className="font-inter text-xs font-semibold text-primary uppercase tracking-widest">
               Latest Stories
-            </span>
+            </p>
             <h2 className="font-playfair text-3xl md:text-4xl font-bold text-foreground mt-2">
               Featured Posts
             </h2>
-            <p className="font-montserrat text-muted-foreground mt-2 max-w-lg">
+            <p className="font-inter text-muted-foreground mt-2 max-w-lg">
               Stay updated with the latest news about our mission to reconnect the African diaspora.
             </p>
           </div>
@@ -101,30 +86,29 @@ const FeaturedPosts = () => {
                 href={post.externalLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative overflow-hidden rounded-2xl bg-card border border-border hover-lift"
+                className="group relative overflow-hidden rounded bg-card border border-border hover:shadow-sm transition-shadow duration-200"
               >
                 <div className="aspect-[4/3] overflow-hidden relative">
                   <img
                     src={post.image}
                     alt={post.title}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-102"
                   />
-                  {post.isVideo && <VideoIndicator />}
                 </div>
                 <div className="absolute inset-0 bg-gradient-to-t from-secondary via-secondary/40 to-transparent" />
                 <div className="absolute bottom-0 left-0 right-0 p-6 md:p-8">
-                  <span className="inline-flex items-center gap-1 px-3 py-1 bg-primary text-primary-foreground text-xs font-montserrat font-medium rounded-full mb-3 animate-pulse-glow">
+                  <span className="inline-flex items-center gap-1 px-3 py-1 bg-primary text-primary-foreground text-xs font-inter font-medium rounded mb-3">
                     {post.category}
                     <ExternalLink className="w-3 h-3" />
                   </span>
-                  <h3 className="font-playfair text-2xl md:text-3xl font-bold text-secondary-foreground mb-2 group-hover:text-primary transition-colors">
+                  <h3 className="font-playfair text-2xl md:text-3xl font-bold text-secondary-foreground mb-2">
                     {post.title}
                   </h3>
-                  <p className="font-montserrat text-sm text-secondary-foreground/80 mb-4 line-clamp-2">
+                  <p className="font-inter text-sm text-secondary-foreground/80 mb-4 line-clamp-2">
                     {post.excerpt}
                   </p>
                   <div className="flex items-center gap-4 text-secondary-foreground/60">
-                    <span className="flex items-center gap-1 font-montserrat text-xs">
+                    <span className="flex items-center gap-1 font-inter text-xs">
                       <Calendar className="w-3 h-3" />
                       {new Date(post.date).toLocaleDateString('en-US', {
                         month: 'short',
@@ -132,7 +116,7 @@ const FeaturedPosts = () => {
                         year: 'numeric',
                       })}
                     </span>
-                    <span className="flex items-center gap-1 font-montserrat text-xs">
+                    <span className="flex items-center gap-1 font-inter text-xs">
                       <Clock className="w-3 h-3" />
                       {post.readTime}
                     </span>
@@ -145,46 +129,38 @@ const FeaturedPosts = () => {
           <div className="flex flex-col gap-6">
             {featuredPosts
               .filter((post) => !post.featured)
-              .map((post, index) => (
+              .map((post) => (
                 <a
                   key={post.id}
                   href={post.externalLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex gap-4 bg-card border border-border rounded-xl overflow-hidden hover-lift opacity-0 animate-fade-in-up"
-                  style={{ animationDelay: `${(index + 1) * 100}ms`, animationFillMode: 'forwards' }}
+                  className="group flex gap-4 bg-card border border-border rounded overflow-hidden hover:shadow-sm transition-shadow duration-200"
                 >
-                  <div className="w-32 md:w-40 flex-shrink-0 overflow-hidden relative">
+                  <div className="w-32 md:w-40 flex-shrink-0 overflow-hidden">
                     <img
                       src={post.image}
                       alt={post.title}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      className="w-full h-full object-cover"
                     />
-                    {post.isVideo && (
-                      <div className="absolute inset-0 flex items-center justify-center bg-black/30">
-                        <div className="w-10 h-10 bg-primary/90 rounded-full flex items-center justify-center">
-                          <Play className="w-4 h-4 text-primary-foreground ml-0.5" fill="currentColor" />
-                        </div>
-                      </div>
-                    )}
                   </div>
                   <div className="flex flex-col justify-center py-4 pr-4">
-                    <span className="inline-flex items-center gap-1 font-montserrat text-[10px] font-semibold text-primary uppercase tracking-wider mb-1">
+                    <span className="inline-flex items-center gap-1 font-inter text-[10px] font-semibold text-primary uppercase tracking-wider mb-1">
                       {post.category}
-                      {post.isVideo ? <Play className="w-2.5 h-2.5" /> : <ExternalLink className="w-2.5 h-2.5" />}
+                      <ExternalLink className="w-2.5 h-2.5" />
                     </span>
                     <h4 className="font-playfair text-base md:text-lg font-bold text-foreground group-hover:text-primary transition-colors line-clamp-2 mb-2">
                       {post.title}
                     </h4>
                     <div className="flex items-center gap-3 text-muted-foreground">
-                      <span className="flex items-center gap-1 font-montserrat text-xs">
+                      <span className="flex items-center gap-1 font-inter text-xs">
                         <Calendar className="w-3 h-3" />
                         {new Date(post.date).toLocaleDateString('en-US', {
                           month: 'short',
                           day: 'numeric',
                         })}
                       </span>
-                      <span className="flex items-center gap-1 font-montserrat text-xs">
+                      <span className="flex items-center gap-1 font-inter text-xs">
                         <Clock className="w-3 h-3" />
                         {post.readTime}
                       </span>
@@ -196,12 +172,12 @@ const FeaturedPosts = () => {
             {/* View More Link */}
             <Link
               to="/news/blog"
-              className="group flex items-center justify-center gap-2 py-4 bg-card border border-border rounded-xl hover:border-primary hover:bg-primary/5 transition-all duration-300"
+              className="group flex items-center justify-center gap-2 py-4 bg-card border border-border rounded hover:border-primary transition-colors duration-200"
             >
-              <span className="font-montserrat text-sm font-medium text-foreground group-hover:text-primary transition-colors">
+              <span className="font-inter text-sm font-medium text-foreground group-hover:text-primary transition-colors">
                 View All Articles
               </span>
-              <ArrowRight className="w-4 h-4 text-primary group-hover:translate-x-1 transition-transform" />
+              <ArrowRight className="w-4 h-4 text-primary" />
             </Link>
           </div>
         </div>
