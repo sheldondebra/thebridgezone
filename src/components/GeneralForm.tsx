@@ -53,9 +53,18 @@ const GeneralForm = ({ defaultType = 'general', onClose }: GeneralFormProps) => 
 
       if (error) throw error;
 
-      const successTitle = formData.type === 'donate' 
-        ? "✓ Donation Inquiry Received!" 
-        : "✓ Message Sent Successfully!";
+      const successTitles: Record<string, string> = {
+        donate: "✓ Donation Inquiry Received!",
+        volunteer: "✓ Volunteer Application Received!",
+        partner: "✓ Partnership Inquiry Received!",
+        event: "✓ Event Registration Received!",
+        tour: "✓ Tour Inquiry Received!",
+        education: "✓ Education Inquiry Received!",
+        media: "✓ Media Inquiry Received!",
+        general: "✓ Message Sent Successfully!",
+      };
+
+      const successTitle = successTitles[formData.type] || "✓ Message Sent Successfully!";
 
       toast({
         title: successTitle,
