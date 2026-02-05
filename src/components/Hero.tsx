@@ -287,10 +287,10 @@ const Hero = () => {
               className="w-9 h-9 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full object-cover border-2 border-primary shadow-lg transition-transform duration-300 group-hover:scale-110 flex-shrink-0"
             />
             <div className="min-w-0">
-              <p className="font-playfair text-xs sm:text-sm md:text-base text-white italic group-hover:text-primary/90 transition-colors duration-300 line-clamp-2">
+              <p className="font-playfair text-sm sm:text-base md:text-lg text-white italic group-hover:text-primary/90 transition-colors duration-300 line-clamp-2">
                 "History changes when brave people build bridges where the world built borders."
               </p>
-              <p className="font-inter text-[10px] sm:text-xs md:text-sm text-white/70 mt-0.5">
+              <p className="font-inter text-xs sm:text-sm md:text-base text-white/70 mt-1">
                 Prince Anthony Bart-Appiah, Founder
               </p>
             </div>
