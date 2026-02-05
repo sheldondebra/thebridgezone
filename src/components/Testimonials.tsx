@@ -85,25 +85,25 @@ const Testimonials = () => {
   };
 
   return (
-    <section ref={sectionRef} className="py-24 bg-muted relative overflow-hidden">
+    <section ref={sectionRef} className="py-12 sm:py-24 bg-muted relative overflow-hidden">
       {/* Subtle background decoration */}
-      <div className="absolute top-20 left-10 w-32 h-32 bg-primary/5 rounded-full blur-2xl" />
-      <div className="absolute bottom-20 right-10 w-40 h-40 bg-primary/5 rounded-full blur-2xl" />
+      <div className="absolute top-20 left-10 w-32 h-32 bg-primary/5 rounded-full blur-2xl hidden sm:block" />
+      <div className="absolute bottom-20 right-10 w-40 h-40 bg-primary/5 rounded-full blur-2xl hidden sm:block" />
       
-      <div className="container mx-auto px-4 lg:px-8">
+      <div className="container mx-auto px-3 sm:px-4 lg:px-8">
         {/* Section Header */}
         <div 
-          className="max-w-3xl mx-auto text-center mb-16 transition-all duration-700"
+          className="max-w-3xl mx-auto text-center mb-8 sm:mb-16 transition-all duration-700"
           style={{ 
             opacity: isVisible ? 1 : 0,
             transform: isVisible ? 'translateY(0)' : 'translateY(20px)'
           }}
         >
-          <p className="font-inter text-sm uppercase tracking-[0.2em] text-primary mb-3">Testimonials</p>
-          <h2 className="font-playfair text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4">
+          <p className="font-inter text-xs sm:text-sm uppercase tracking-[0.2em] text-primary mb-2 sm:mb-3">Testimonials</p>
+          <h2 className="font-playfair text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-2 sm:mb-4">
             Voices From Our Community
           </h2>
-          <p className="font-inter text-muted-foreground text-lg">
+          <p className="font-inter text-muted-foreground text-sm sm:text-lg">
             Hear from the people whose lives have been touched by our mission.
           </p>
         </div>
@@ -118,20 +118,20 @@ const Testimonials = () => {
           }}
         >
           {/* Quote Icon */}
-          <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-14 h-14 rounded-lg bg-primary flex items-center justify-center z-10 shadow-lg">
-            <Quote className="w-6 h-6 text-primary-foreground" />
+          <div className="absolute -top-4 sm:-top-6 left-1/2 -translate-x-1/2 w-10 h-10 sm:w-14 sm:h-14 rounded-lg bg-primary flex items-center justify-center z-10 shadow-lg">
+            <Quote className="w-4 h-4 sm:w-6 sm:h-6 text-primary-foreground" />
           </div>
 
           {/* Testimonial Card */}
-          <div className="bg-card rounded-xl p-8 md:p-12 shadow-sm border border-border">
+          <div className="bg-card rounded-xl p-5 sm:p-8 md:p-12 shadow-sm border border-border">
             <div 
-              className="pt-4 transition-all duration-300"
+              className="pt-2 sm:pt-4 transition-all duration-300"
               style={{
                 opacity: isAnimating ? 0 : 1,
                 transform: isAnimating ? 'translateY(10px)' : 'translateY(0)',
               }}
             >
-              <p className="font-playfair text-xl md:text-2xl text-foreground leading-relaxed text-center mb-8 italic">
+              <p className="font-playfair text-base sm:text-xl md:text-2xl text-foreground leading-relaxed text-center mb-4 sm:mb-8 italic">
                 "{testimonials[currentIndex].quote}"
               </p>
               
@@ -139,12 +139,12 @@ const Testimonials = () => {
                 <img
                   src={testimonials[currentIndex].image}
                   alt={testimonials[currentIndex].author}
-                  className="w-16 h-16 rounded-full object-cover mb-4 border-2 border-primary shadow-md"
+                  className="w-12 h-12 sm:w-16 sm:h-16 rounded-full object-cover mb-2 sm:mb-4 border-2 border-primary shadow-md"
                 />
-                <p className="font-playfair text-lg font-bold text-foreground">
+                <p className="font-playfair text-base sm:text-lg font-bold text-foreground">
                   {testimonials[currentIndex].author}
                 </p>
-                <p className="font-inter text-sm text-muted-foreground">
+                <p className="font-inter text-xs sm:text-sm text-muted-foreground">
                   {testimonials[currentIndex].role}
                 </p>
               </div>
@@ -152,13 +152,13 @@ const Testimonials = () => {
           </div>
 
           {/* Navigation */}
-          <div className="flex items-center justify-center gap-4 mt-8">
+          <div className="flex items-center justify-center gap-3 sm:gap-4 mt-6 sm:mt-8">
             <button
               onClick={prev}
-              className="w-10 h-10 rounded border border-border bg-background hover:bg-primary hover:border-primary hover:text-primary-foreground transition-colors duration-200 flex items-center justify-center"
+              className="w-8 h-8 sm:w-10 sm:h-10 rounded border border-border bg-background hover:bg-primary hover:border-primary hover:text-primary-foreground transition-colors duration-200 flex items-center justify-center"
               aria-label="Previous testimonial"
             >
-              <ChevronLeft className="w-5 h-5" />
+              <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5" />
             </button>
             
             {/* Dots */}
@@ -179,10 +179,10 @@ const Testimonials = () => {
             
             <button
               onClick={next}
-              className="w-10 h-10 rounded border border-border bg-background hover:bg-primary hover:border-primary hover:text-primary-foreground transition-colors duration-200 flex items-center justify-center"
+              className="w-8 h-8 sm:w-10 sm:h-10 rounded border border-border bg-background hover:bg-primary hover:border-primary hover:text-primary-foreground transition-colors duration-200 flex items-center justify-center"
               aria-label="Next testimonial"
             >
-              <ChevronRight className="w-5 h-5" />
+              <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
             </button>
           </div>
         </div>
