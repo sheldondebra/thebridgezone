@@ -44,15 +44,15 @@ const Testimonials = () => {
   };
 
   return (
-    <section className="py-24 bg-muted/50 overflow-hidden">
+    <section className="py-24 bg-muted">
       <div className="container mx-auto px-4 lg:px-8">
         {/* Section Header */}
         <div className="max-w-3xl mx-auto text-center mb-16">
-          <p className="font-montserrat text-sm uppercase tracking-[0.2em] text-primary mb-3">Testimonials</p>
+          <p className="font-inter text-sm uppercase tracking-[0.2em] text-primary mb-3">Testimonials</p>
           <h2 className="font-playfair text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4">
             Voices From Our Community
           </h2>
-          <p className="font-montserrat text-muted-foreground text-lg">
+          <p className="font-inter text-muted-foreground text-lg">
             Hear from the people whose lives have been touched by our mission.
           </p>
         </div>
@@ -60,17 +60,14 @@ const Testimonials = () => {
         {/* Testimonial Carousel */}
         <div className="max-w-4xl mx-auto relative">
           {/* Quote Icon */}
-          <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center z-10">
-            <Quote className="w-8 h-8 text-primary" />
+          <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-14 h-14 rounded bg-primary flex items-center justify-center z-10">
+            <Quote className="w-6 h-6 text-primary-foreground" />
           </div>
 
           {/* Testimonial Card */}
-          <div className="bg-card rounded-3xl p-8 md:p-12 shadow-lg border border-border relative overflow-hidden">
-            {/* Background Accent */}
-            <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
-            
-            <div className="relative z-10">
-              <p className="font-playfair text-xl md:text-2xl lg:text-3xl text-foreground leading-relaxed text-center mb-8">
+          <div className="bg-card rounded p-8 md:p-12 shadow-sm border border-border">
+            <div className="pt-4">
+              <p className="font-playfair text-xl md:text-2xl text-foreground leading-relaxed text-center mb-8 italic">
                 "{testimonials[currentIndex].quote}"
               </p>
               
@@ -78,12 +75,12 @@ const Testimonials = () => {
                 <img
                   src={testimonials[currentIndex].image}
                   alt={testimonials[currentIndex].author}
-                  className="w-16 h-16 rounded-full object-cover mb-4 ring-4 ring-primary/20"
+                  className="w-16 h-16 rounded-full object-cover mb-4 border-2 border-primary"
                 />
                 <p className="font-playfair text-lg font-bold text-foreground">
                   {testimonials[currentIndex].author}
                 </p>
-                <p className="font-montserrat text-sm text-muted-foreground">
+                <p className="font-inter text-sm text-muted-foreground">
                   {testimonials[currentIndex].role}
                 </p>
               </div>
@@ -94,7 +91,7 @@ const Testimonials = () => {
           <div className="flex items-center justify-center gap-4 mt-8">
             <button
               onClick={prev}
-              className="w-12 h-12 rounded-full border border-border bg-background hover:bg-primary hover:border-primary hover:text-primary-foreground transition-all duration-200 flex items-center justify-center"
+              className="w-10 h-10 rounded border border-border bg-background hover:bg-primary hover:border-primary hover:text-primary-foreground transition-colors duration-200 flex items-center justify-center"
               aria-label="Previous testimonial"
             >
               <ChevronLeft className="w-5 h-5" />
@@ -106,9 +103,9 @@ const Testimonials = () => {
                 <button
                   key={index}
                   onClick={() => setCurrentIndex(index)}
-                  className={`w-2 h-2 rounded-full transition-all duration-200 ${
+                  className={`w-2 h-2 rounded-full transition-colors duration-200 ${
                     index === currentIndex 
-                      ? 'bg-primary w-6' 
+                      ? 'bg-primary' 
                       : 'bg-border hover:bg-primary/50'
                   }`}
                   aria-label={`Go to testimonial ${index + 1}`}
@@ -118,7 +115,7 @@ const Testimonials = () => {
             
             <button
               onClick={next}
-              className="w-12 h-12 rounded-full border border-border bg-background hover:bg-primary hover:border-primary hover:text-primary-foreground transition-all duration-200 flex items-center justify-center"
+              className="w-10 h-10 rounded border border-border bg-background hover:bg-primary hover:border-primary hover:text-primary-foreground transition-colors duration-200 flex items-center justify-center"
               aria-label="Next testimonial"
             >
               <ChevronRight className="w-5 h-5" />

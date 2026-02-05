@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Play, ExternalLink } from 'lucide-react';
+import { Play } from 'lucide-react';
 import VideoModal from './VideoModal';
 import videoThumbInstagram from '@/assets/video-thumb-instagram.jpg';
 
@@ -22,7 +22,7 @@ const videoArticles: VideoItem[] = [
   },
   {
     id: 2,
-    title: 'NeNe Leakes in Ghana 🇬🇭',
+    title: 'NeNe Leakes in Ghana',
     description: 'From global screens to the Motherland. NeNe Leakes experiences Ghana beyond the spotlight—culture, history, spirit, and connection.',
     videoUrl: '/videos/tbz-video-2.mp4',
     source: 'local',
@@ -77,7 +77,6 @@ const VideoSection = () => {
 
   const handleVideoClick = (video: VideoItem, e: React.MouseEvent) => {
     if (video.source === 'instagram') {
-      // External link - let it navigate
       return;
     }
     e.preventDefault();
@@ -85,100 +84,82 @@ const VideoSection = () => {
   };
 
   return (
-    <section className="py-20 bg-muted/30">
+    <section className="py-20 bg-muted">
       <div className="container mx-auto px-4 lg:px-8">
         {/* Header */}
-        <div className="mb-12 opacity-0 animate-fade-in-up" style={{ animationDelay: '100ms', animationFillMode: 'forwards' }}>
-          <span className="font-montserrat text-xs font-semibold text-primary uppercase tracking-widest">
+        <div className="mb-12">
+          <p className="font-inter text-xs font-semibold text-primary uppercase tracking-widest">
             Watch & Learn
-          </span>
+          </p>
           <h2 className="font-playfair text-3xl md:text-4xl font-bold text-foreground mt-2">
             Featured Videos
           </h2>
-          <p className="font-montserrat text-muted-foreground mt-2 max-w-lg">
+          <p className="font-inter text-muted-foreground mt-2 max-w-lg">
             Experience our journey through captivating video content from across the diaspora.
           </p>
         </div>
 
         {/* Video Grid - Responsive layout */}
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {videoArticles.map((video, index) => (
+          {videoArticles.map((video) => (
             <a
               key={video.id}
               href={video.source === 'instagram' ? video.videoUrl : '#'}
               target={video.source === 'instagram' ? '_blank' : undefined}
               rel={video.source === 'instagram' ? 'noopener noreferrer' : undefined}
               onClick={(e) => handleVideoClick(video, e)}
-              className="group relative overflow-hidden rounded-xl bg-card border border-border opacity-0 animate-fade-in-up hover-lift cursor-pointer"
-              style={{ animationDelay: `${(index + 1) * 100}ms`, animationFillMode: 'forwards' }}
+              className="group relative overflow-hidden rounded bg-card border border-border hover:shadow-sm transition-shadow duration-200 cursor-pointer"
             >
-              {/* Thumbnail - Using video poster for local videos */}
               <div className="aspect-video overflow-hidden relative bg-muted">
                 {video.source === 'instagram' && video.thumbnailUrl ? (
                   <img
                     src={video.thumbnailUrl}
                     alt={video.title}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="w-full h-full object-cover"
                   />
                 ) : (
                   <video
                     src={video.videoUrl}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="w-full h-full object-cover"
                     muted
                     playsInline
                     preload="metadata"
                     onLoadedMetadata={(e) => {
-                      // Seek to 1 second to get a good thumbnail frame
                       const videoEl = e.currentTarget;
                       videoEl.currentTime = 1;
                     }}
                   />
                 )}
                 
-                {/* Dark overlay */}
-                <div className="absolute inset-0 bg-black/30 group-hover:bg-black/40 transition-colors duration-300" />
+                <div className="absolute inset-0 bg-black/30 group-hover:bg-black/40 transition-colors duration-200" />
                 
-                {/* Play button */}
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="relative">
-                    <div className="absolute inset-0 bg-primary/30 rounded-full animate-ping" style={{ animationDuration: '2s' }} />
-                    <div className="relative w-12 h-12 bg-primary/90 rounded-full flex items-center justify-center shadow-xl group-hover:bg-primary group-hover:scale-110 transition-all duration-300">
-                      <Play className="w-5 h-5 text-primary-foreground ml-0.5" fill="currentColor" />
-                    </div>
+                  <div className="w-12 h-12 bg-primary rounded-full flex items-center justify-center">
+                    <Play className="w-5 h-5 text-primary-foreground ml-0.5" fill="currentColor" />
                   </div>
                 </div>
                 
-                {/* Video badge */}
-                <div className="absolute top-2 left-2 bg-red-600 text-white px-2 py-0.5 rounded-sm text-[10px] font-montserrat font-bold uppercase tracking-wider flex items-center gap-1">
-                  <div className="w-1.5 h-1.5 bg-white rounded-full animate-pulse" />
-                  Video
-                </div>
-                
-                {/* Source badge */}
-                <div className="absolute top-2 right-2 bg-black/60 text-white px-2 py-0.5 rounded text-[10px] font-montserrat">
+                <div className="absolute top-2 right-2 bg-black/60 text-white px-2 py-0.5 rounded text-[10px] font-inter">
                   {video.source === 'instagram' ? 'Instagram' : 'TBZ'}
                 </div>
               </div>
               
-              {/* Content */}
               <div className="p-4">
                 <h3 className="font-playfair text-sm font-bold text-foreground group-hover:text-primary transition-colors line-clamp-2 mb-1">
                   {video.title}
                 </h3>
-                <p className="font-montserrat text-xs text-muted-foreground line-clamp-2 mb-2">
+                <p className="font-inter text-xs text-muted-foreground line-clamp-2 mb-2">
                   {video.description}
                 </p>
-                <div className="flex items-center gap-1 text-primary font-montserrat text-xs font-medium">
+                <p className="text-primary font-inter text-xs font-medium">
                   Watch Video
-                  {video.source === 'instagram' && <ExternalLink className="w-3 h-3" />}
-                </div>
+                </p>
               </div>
             </a>
           ))}
         </div>
       </div>
 
-      {/* Video Modal */}
       {selectedVideo && (
         <VideoModal
           isOpen={!!selectedVideo}

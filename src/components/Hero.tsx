@@ -1,262 +1,188 @@
-import { useEffect, useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, Quote, X } from 'lucide-react';
+import { ArrowRight, X, Quote } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import founderImage from '@/assets/founder-hero.png';
+import heroBg from '@/assets/event-akwaaba-large.jpg';
 
-const Hero = () => {
-  const [offsetY, setOffsetY] = useState(0);
-  const [showQuote, setShowQuote] = useState(false);
+// Countdown timer component
+const CountdownTimer = () => {
+  const [timeLeft, setTimeLeft] = useState({
+    days: 0,
+    hours: 0,
+    minutes: 0,
+    seconds: 0,
+  });
 
   useEffect(() => {
-    const handleScroll = () => {
-      setOffsetY(window.scrollY * 0.15);
+    const targetDate = new Date('2026-07-15T00:00:00');
+    
+    const calculateTimeLeft = () => {
+      const now = new Date();
+      const difference = targetDate.getTime() - now.getTime();
+      
+      if (difference > 0) {
+        setTimeLeft({
+          days: Math.floor(difference / (1000 * 60 * 60 * 24)),
+          hours: Math.floor((difference / (1000 * 60 * 60)) % 24),
+          minutes: Math.floor((difference / 1000 / 60) % 60),
+          seconds: Math.floor((difference / 1000) % 60),
+        });
+      }
     };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+
+    calculateTimeLeft();
+    const timer = setInterval(calculateTimeLeft, 1000);
+    return () => clearInterval(timer);
   }, []);
 
   return (
-    <section id="home" className="relative min-h-screen flex items-center overflow-hidden">
-      {/* Solid Background */}
-      <div className="absolute inset-0 bg-muted" />
-      
-      {/* Subtle Gradient for depth */}
-      <div className="absolute inset-0 bg-gradient-to-br from-background via-muted to-primary/5" />
-      
-      {/* Subtle Grid Pattern */}
+    <div className="flex items-center gap-3 md:gap-4">
+      {[
+        { value: timeLeft.days, label: 'Days' },
+        { value: timeLeft.hours, label: 'Hours' },
+        { value: timeLeft.minutes, label: 'Min' },
+        { value: timeLeft.seconds, label: 'Sec' },
+      ].map((item, index) => (
+        <div key={item.label} className="flex items-center gap-3 md:gap-4">
+          <div className="text-center">
+            <div className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-lg px-3 py-2 md:px-4 md:py-3 min-w-[50px] md:min-w-[60px]">
+              <span className="font-playfair text-xl md:text-2xl font-bold text-white">
+                {String(item.value).padStart(2, '0')}
+              </span>
+            </div>
+            <span className="font-inter text-[10px] md:text-xs text-white/70 uppercase tracking-wider mt-1 block">
+              {item.label}
+            </span>
+          </div>
+          {index < 3 && <span className="text-white/40 text-xl md:text-2xl font-light">:</span>}
+        </div>
+      ))}
+    </div>
+  );
+};
+
+const Hero = () => {
+  const [showQuote, setShowQuote] = useState(false);
+
+  return (
+    <section id="home" className="relative min-h-screen flex items-center">
+      {/* Background Image */}
       <div 
-        className="absolute inset-0 opacity-[0.015]"
-        style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23000000' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`
-        }}
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{ backgroundImage: `url(${heroBg})` }}
       />
       
-      {/* Decorative Shapes */}
-      <div className="absolute top-20 right-[10%] w-72 h-72 bg-primary/10 rounded-full blur-3xl" />
-      <div className="absolute bottom-20 left-[5%] w-96 h-96 bg-accent/5 rounded-full blur-3xl" />
+      {/* Dark Overlay */}
+      <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/50 to-black/70" />
 
       {/* Content */}
-      <div className="relative z-10 container mx-auto px-4 lg:px-8">
-        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center min-h-screen py-32 lg:py-24">
-          
-          {/* Text Content - Mobile: single column with specific order */}
-          <div className="text-center lg:text-left flex flex-col">
-            {/* Badge */}
-            <div 
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 mb-6 opacity-0 animate-fade-in-up self-center lg:self-start"
-              style={{ animationDelay: '100ms', animationFillMode: 'forwards' }}
-            >
-              <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-              <span className="font-montserrat text-xs font-medium text-primary uppercase tracking-wider">
-                All Roads Lead To Ghana
-              </span>
-            </div>
+      <div className="relative z-10 container mx-auto px-4 lg:px-8 py-32 lg:py-40">
+        <div className="max-w-4xl">
+          {/* Tagline */}
+          <p 
+            className="font-inter text-sm md:text-base text-white/80 uppercase tracking-[0.2em] mb-4 opacity-0 animate-fade-in-up"
+            style={{ animationDelay: '100ms', animationFillMode: 'forwards' }}
+          >
+            Reconnecting Africa with Its Global Diaspora
+          </p>
 
-            {/* Headline */}
-            <h1 
-              className="font-playfair text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold text-foreground leading-[1.1] mb-6 opacity-0 animate-fade-in-up"
-              style={{ animationDelay: '200ms', animationFillMode: 'forwards' }}
-            >
-              Reconnecting{' '}
-              <span className="relative inline-block">
-                <span className="text-primary">Communities</span>
-                <svg className="absolute -bottom-1 left-0 w-full" viewBox="0 0 200 8" preserveAspectRatio="none">
-                  <path d="M0 7 Q50 0 100 4 T200 3" stroke="hsl(var(--primary))" strokeWidth="3" fill="none" strokeLinecap="round" />
-                </svg>
-              </span>
-              <br />
-              Across Continents
-            </h1>
+          {/* Headline */}
+          <h1 
+            className="font-playfair text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold text-white leading-[1.1] mb-6 opacity-0 animate-fade-in-up"
+            style={{ animationDelay: '200ms', animationFillMode: 'forwards' }}
+          >
+            All Roads Lead<br />
+            <span className="text-primary">To Ghana</span>
+          </h1>
 
-            {/* Subheadline */}
-            <p 
-              className="font-montserrat text-lg lg:text-xl text-muted-foreground max-w-xl mx-auto lg:mx-0 mb-8 leading-relaxed opacity-0 animate-fade-in-up"
-              style={{ animationDelay: '300ms', animationFillMode: 'forwards' }}
-            >
-              Bridging the African diaspora through culture, education, and 
-              economic empowerment. Join a global movement creating lasting change.
+          {/* Subheadline */}
+          <p 
+            className="font-inter text-lg lg:text-xl text-white/80 max-w-2xl mb-8 leading-relaxed opacity-0 animate-fade-in-up"
+            style={{ animationDelay: '300ms', animationFillMode: 'forwards' }}
+          >
+            Through culture, education, and economic empowerment, we bridge communities 
+            and create lasting connections between Africa and its global diaspora.
+          </p>
+
+          {/* Countdown Section */}
+          <div 
+            className="mb-10 opacity-0 animate-fade-in-up"
+            style={{ animationDelay: '400ms', animationFillMode: 'forwards' }}
+          >
+            <p className="font-inter text-sm text-primary font-medium mb-3 uppercase tracking-wider">
+              Akwamu Rising 2026: Academic Tour
             </p>
-
-            {/* Founder Image - Mobile Only (between subtitle and CTAs) */}
-            <div 
-              className="lg:hidden flex justify-center mb-8 opacity-0 animate-fade-in-up"
-              style={{ animationDelay: '350ms', animationFillMode: 'forwards' }}
-            >
-              <div 
-                className="relative cursor-pointer"
-                style={{ transform: `translateY(${offsetY * 0.1}px)` }}
-                onClick={() => setShowQuote(true)}
-              >
-                {/* Background Elements */}
-                <div className="absolute -inset-8 bg-gradient-to-br from-primary/20 via-primary/10 to-transparent rounded-full blur-2xl" />
-                
-                {/* Image Container */}
-                <div className="relative w-48 sm:w-56 group">
-                  {/* Decorative Ring */}
-                  <div className="absolute inset-0 rounded-full border-2 border-primary/20 scale-110" />
-                  <div className="absolute inset-0 rounded-full border border-primary/10 scale-[1.2]" />
-                  
-                  {/* Image with Mask */}
-                  <div 
-                    className="relative overflow-hidden rounded-full bg-gradient-to-b from-muted/50 to-muted"
-                    style={{ aspectRatio: '1' }}
-                  >
-                    <img
-                      src={founderImage}
-                      alt="Prince Anthony Bart-Appiah, Founder of TheBridgeZone Global"
-                      className="w-full h-full object-cover object-top scale-110 transition-transform duration-500 group-hover:scale-115"
-                    />
-                    {/* Tap hint */}
-                    <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300 flex items-center justify-center">
-                      <span className="text-white/0 group-hover:text-white/80 text-xs font-montserrat transition-all duration-300">Tap for quote</span>
-                    </div>
-                  </div>
-                  
-                  {/* Founder Badge */}
-                  <div 
-                    className="absolute -bottom-4 left-1/2 -translate-x-1/2 bg-background shadow-lg px-4 py-2 rounded-full border border-border opacity-0 animate-fade-in-up"
-                    style={{ animationDelay: '500ms', animationFillMode: 'forwards' }}
-                  >
-                    <p className="font-montserrat text-[9px] uppercase tracking-[0.15em] text-primary font-medium text-center">Founder</p>
-                    <p className="font-playfair text-xs text-foreground font-medium whitespace-nowrap">Prince Anthony Bart-Appiah</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* CTAs */}
-            <div 
-              className="flex flex-col sm:flex-row flex-wrap items-center lg:items-start justify-center lg:justify-start gap-4 mb-10 opacity-0 animate-fade-in-up"
-              style={{ animationDelay: '400ms', animationFillMode: 'forwards' }}
-            >
-              <Button 
-                variant="gold" 
-                size="xl" 
-                className="min-w-[180px] group shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/30"
-                asChild
-              >
-                <Link to="/get-involved" className="flex items-center gap-2">
-                  Get Involved
-                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                </Link>
-              </Button>
-              <Button 
-                variant="hero" 
-                size="xl" 
-                className="min-w-[200px] group"
-                asChild
-              >
-                <Link to="/what-we-do/events" className="flex items-center gap-2">
-                  Akwamu Rising 2026
-                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                </Link>
-              </Button>
-              <Button 
-                variant="outline" 
-                size="xl" 
-                className="min-w-[160px] border-foreground/20 hover:border-foreground/40 hover:bg-foreground/5"
-                asChild
-              >
-                <Link to="/about">Learn More</Link>
-              </Button>
-            </div>
-
-            {/* Stats */}
-            <div 
-              className="flex flex-wrap items-center justify-center lg:justify-start gap-8 opacity-0 animate-fade-in-up"
-              style={{ animationDelay: '500ms', animationFillMode: 'forwards' }}
-            >
-              <div className="text-center lg:text-left">
-                <p className="font-playfair text-3xl font-bold text-foreground">50+</p>
-                <p className="font-montserrat text-xs text-muted-foreground uppercase tracking-wider">Programs</p>
-              </div>
-              <div className="w-px h-10 bg-border hidden sm:block" />
-              <div className="text-center lg:text-left">
-                <p className="font-playfair text-3xl font-bold text-foreground">10K+</p>
-                <p className="font-montserrat text-xs text-muted-foreground uppercase tracking-wider">Lives Touched</p>
-              </div>
-              <div className="w-px h-10 bg-border hidden sm:block" />
-              <div className="text-center lg:text-left">
-                <p className="font-playfair text-3xl font-bold text-foreground">15+</p>
-                <p className="font-montserrat text-xs text-muted-foreground uppercase tracking-wider">Countries</p>
-              </div>
-            </div>
+            <CountdownTimer />
+            <p className="font-inter text-xs text-white/60 mt-2">
+              Johns Hopkins University &amp; Hampton University
+            </p>
           </div>
 
-          {/* Founder Image - Desktop Only */}
+          {/* CTAs */}
           <div 
-            className="hidden lg:flex justify-center lg:justify-end opacity-0 animate-fade-in-up"
-            style={{ animationDelay: '150ms', animationFillMode: 'forwards' }}
+            className="flex flex-col sm:flex-row flex-wrap gap-4 mb-12 opacity-0 animate-fade-in-up"
+            style={{ animationDelay: '500ms', animationFillMode: 'forwards' }}
           >
-            <div 
-              className="relative cursor-pointer"
-              style={{ transform: `translateY(${offsetY * 0.1}px)` }}
-              onClick={() => setShowQuote(true)}
+            <Button 
+              variant="gold" 
+              size="xl" 
+              className="min-w-[180px]"
+              asChild
             >
-              {/* Background Elements */}
-              <div className="absolute -inset-8 bg-gradient-to-br from-primary/20 via-primary/10 to-transparent rounded-full blur-2xl" />
-              
-              {/* Image Container */}
-              <div className="relative w-64 sm:w-72 lg:w-80 xl:w-[340px] group">
-                {/* Decorative Ring */}
-                <div className="absolute inset-0 rounded-full border-2 border-primary/20 scale-110" />
-                <div className="absolute inset-0 rounded-full border border-primary/10 scale-[1.2]" />
-                
-                {/* Image with Mask */}
-                <div 
-                  className="relative overflow-hidden rounded-full bg-gradient-to-b from-muted/50 to-muted"
-                  style={{ aspectRatio: '1' }}
-                >
-                  <img
-                    src={founderImage}
-                    alt="Prince Anthony Bart-Appiah, Founder of TheBridgeZone Global"
-                    className="w-full h-full object-cover object-top scale-110 transition-transform duration-500 group-hover:scale-115"
-                  />
-                  {/* Click hint overlay */}
-                  <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300 flex items-center justify-center">
-                    <span className="text-white/0 group-hover:text-white/80 text-sm font-montserrat transition-all duration-300">Click for quote</span>
-                  </div>
-                </div>
-                
-                {/* Founder Badge */}
-                <div 
-                  className="absolute -bottom-4 left-1/2 -translate-x-1/2 bg-background shadow-lg px-5 py-2.5 rounded-full border border-border opacity-0 animate-fade-in-up"
-                  style={{ animationDelay: '600ms', animationFillMode: 'forwards' }}
-                >
-                  <p className="font-montserrat text-[10px] uppercase tracking-[0.15em] text-primary font-medium text-center">Founder</p>
-                  <p className="font-playfair text-sm text-foreground font-medium whitespace-nowrap">Prince Anthony Bart-Appiah</p>
-                </div>
-              </div>
+              <Link to="/what-we-do/events" className="flex items-center gap-2">
+                View Events
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </Button>
+            <Button 
+              variant="outline" 
+              size="xl" 
+              className="min-w-[180px] border-white/30 text-white hover:bg-white/10 hover:border-white/50"
+              asChild
+            >
+              <Link to="/get-involved">Join the Journey</Link>
+            </Button>
+          </div>
+
+          {/* Founder Quote Card */}
+          <div 
+            className="flex items-center gap-4 cursor-pointer group opacity-0 animate-fade-in-up"
+            style={{ animationDelay: '600ms', animationFillMode: 'forwards' }}
+            onClick={() => setShowQuote(true)}
+          >
+            <img
+              src={founderImage}
+              alt="Prince Anthony Bart-Appiah, Founder of TheBridgeZone Global"
+              className="w-14 h-14 rounded-full object-cover border-2 border-primary"
+            />
+            <div>
+              <p className="font-playfair text-sm text-white italic">
+                "History changes when brave people build bridges where the world built borders."
+              </p>
+              <p className="font-inter text-xs text-white/60 mt-1">
+                Prince Anthony Bart-Appiah, Founder
+              </p>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Scroll Indicator */}
-      <div 
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 opacity-0 animate-fade-in"
-        style={{ animationDelay: '800ms', animationFillMode: 'forwards' }}
-      >
-        <Link
-          to="/about"
-          className="flex flex-col items-center gap-2 text-muted-foreground/60 hover:text-primary transition-colors group"
-        >
-          <span className="font-montserrat text-[10px] uppercase tracking-[0.2em]">Scroll</span>
-          <div className="w-5 h-8 rounded-full border-2 border-current flex items-start justify-center p-1">
-            <div className="w-1 h-2 rounded-full bg-current animate-bounce" />
-          </div>
-        </Link>
+      {/* Ghana Colors Bar at Bottom */}
+      <div className="absolute bottom-0 left-0 right-0 h-1 flex">
+        <div className="flex-1 bg-ghana-red" />
+        <div className="flex-1 bg-ghana-gold" />
+        <div className="flex-1 bg-ghana-green" />
       </div>
 
       {/* Quote Modal */}
       {showQuote && (
         <div 
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 animate-fade-in"
           onClick={() => setShowQuote(false)}
         >
           <div 
-            className="relative max-w-lg w-full bg-secondary rounded-2xl p-8 shadow-2xl animate-scale-in"
+            className="relative max-w-lg w-full bg-secondary rounded-lg p-8 shadow-2xl animate-scale-in"
             onClick={(e) => e.stopPropagation()}
           >
             <button
@@ -275,10 +201,10 @@ const Hero = () => {
             <div className="w-16 h-0.5 bg-gradient-to-r from-ghana-red via-ghana-gold to-ghana-green mx-auto mb-4" />
             
             <div className="text-center">
-              <p className="font-montserrat text-sm text-secondary-foreground font-semibold">
+              <p className="font-inter text-sm text-secondary-foreground font-semibold">
                 Prince Anthony Bart-Appiah
               </p>
-              <p className="font-montserrat text-xs text-secondary-foreground/70">
+              <p className="font-inter text-xs text-secondary-foreground/70">
                 Founder, TheBridgeZone Global
               </p>
             </div>
