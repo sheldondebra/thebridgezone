@@ -1,9 +1,25 @@
 import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, X, Quote } from 'lucide-react';
+import { ArrowRight, X, Quote, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import founderImage from '@/assets/founder-hero.png';
-import heroBg from '@/assets/event-akwaaba-large.jpg';
+
+// Import slideshow images
+import slide1 from '@/assets/event-akwaaba-large.jpg';
+import slide2 from '@/assets/event-forbes-summit.jpg';
+import slide3 from '@/assets/event-traditional-dance.jpg';
+import slide4 from '@/assets/event-panafest.jpg';
+import slide5 from '@/assets/event-dignitaries.jpg';
+import slide6 from '@/assets/event-airport-kente-dance.jpg';
+
+const heroSlides = [
+  { image: slide1, alt: 'Akwaaba Welcome Ceremony' },
+  { image: slide2, alt: 'Forbes Summit Conference' },
+  { image: slide3, alt: 'Traditional Dance Performance' },
+  { image: slide4, alt: 'Panafest Cultural Festival' },
+  { image: slide5, alt: 'Meeting with Dignitaries' },
+  { image: slide6, alt: 'Airport Welcome Dance' },
+];
 
 // Countdown timer component
 const CountdownTimer = () => {
@@ -65,6 +81,8 @@ const CountdownTimer = () => {
 const Hero = () => {
   const [showQuote, setShowQuote] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const [isTransitioning, setIsTransitioning] = useState(false);
 
   useEffect(() => {
     // Trigger animations after component mounts
@@ -72,19 +90,97 @@ const Hero = () => {
     return () => clearTimeout(timer);
   }, []);
 
+  // Auto-advance slideshow
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setIsTransitioning(true);
+      setTimeout(() => {
+        setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
+        setIsTransitioning(false);
+      }, 500);
+    }, 6000);
+    return () => clearInterval(interval);
+  }, []);
+
+  const goToSlide = (index: number) => {
+    if (index === currentSlide) return;
+    setIsTransitioning(true);
+    setTimeout(() => {
+      setCurrentSlide(index);
+      setIsTransitioning(false);
+    }, 500);
+  };
+
+  const nextSlide = () => {
+    setIsTransitioning(true);
+    setTimeout(() => {
+      setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
+      setIsTransitioning(false);
+    }, 500);
+  };
+
+  const prevSlide = () => {
+    setIsTransitioning(true);
+    setTimeout(() => {
+      setCurrentSlide((prev) => (prev - 1 + heroSlides.length) % heroSlides.length);
+      setIsTransitioning(false);
+    }, 500);
+  };
+
   return (
     <section id="home" className="relative min-h-screen flex items-center">
-      {/* Background Image */}
-      <div 
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat transition-transform duration-[20s] ease-out"
-        style={{ backgroundImage: `url(${heroBg})` }}
-      />
+      {/* Background Slideshow */}
+      {heroSlides.map((slide, index) => (
+        <div
+          key={index}
+          className={`absolute inset-0 bg-cover bg-center bg-no-repeat transition-opacity duration-1000 ease-in-out ${
+            index === currentSlide ? 'opacity-100' : 'opacity-0'
+          } ${isTransitioning && index === currentSlide ? 'scale-105' : 'scale-100'}`}
+          style={{ 
+            backgroundImage: `url(${slide.image})`,
+            transform: index === currentSlide ? 'scale(1.05)' : 'scale(1)',
+            transition: 'opacity 1s ease-in-out, transform 8s ease-out'
+          }}
+        />
+      ))}
       
       {/* Dark Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/70" />
+      <div className="absolute inset-0 bg-gradient-to-b from-black/65 via-black/45 to-black/75" />
       
       {/* Subtle animated gradient overlay */}
       <div className="absolute inset-0 bg-gradient-to-tr from-primary/10 via-transparent to-transparent opacity-60" />
+
+      {/* Slideshow Navigation Arrows */}
+      <button
+        onClick={prevSlide}
+        className="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 z-20 w-10 h-10 md:w-12 md:h-12 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center text-white hover:bg-white/20 transition-all duration-300 group"
+        aria-label="Previous slide"
+      >
+        <ChevronLeft className="w-5 h-5 md:w-6 md:h-6 group-hover:-translate-x-0.5 transition-transform" />
+      </button>
+      <button
+        onClick={nextSlide}
+        className="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 z-20 w-10 h-10 md:w-12 md:h-12 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center text-white hover:bg-white/20 transition-all duration-300 group"
+        aria-label="Next slide"
+      >
+        <ChevronRight className="w-5 h-5 md:w-6 md:h-6 group-hover:translate-x-0.5 transition-transform" />
+      </button>
+
+      {/* Slide Indicators */}
+      <div className="absolute bottom-20 md:bottom-8 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2">
+        {heroSlides.map((_, index) => (
+          <button
+            key={index}
+            onClick={() => goToSlide(index)}
+            className={`h-1.5 rounded-full transition-all duration-300 ${
+              index === currentSlide 
+                ? 'w-8 bg-primary' 
+                : 'w-2 bg-white/40 hover:bg-white/60'
+            }`}
+            aria-label={`Go to slide ${index + 1}`}
+          />
+        ))}
+      </div>
 
       {/* Content */}
       <div className="relative z-10 container mx-auto px-4 lg:px-8 py-32 lg:py-40">
