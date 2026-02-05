@@ -53,25 +53,25 @@ const CountdownTimer = () => {
   }, []);
 
   return (
-    <div className="flex items-center gap-1 sm:gap-2 md:gap-4">
+    <div className="flex items-center gap-0.5 sm:gap-2 md:gap-4">
       {[
         { value: timeLeft.days, label: 'Days' },
         { value: timeLeft.hours, label: 'Hours' },
         { value: timeLeft.minutes, label: 'Min' },
         { value: timeLeft.seconds, label: 'Sec' },
       ].map((item, index) => (
-        <div key={item.label} className="flex items-center gap-1 sm:gap-2 md:gap-4">
+        <div key={item.label} className="flex items-center gap-0.5 sm:gap-2 md:gap-4">
           <div className="text-center">
-            <div className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-md sm:rounded-lg px-1.5 py-1 sm:px-2 sm:py-1.5 md:px-4 md:py-3 min-w-[38px] sm:min-w-[44px] md:min-w-[60px]">
-              <span className="font-playfair text-base sm:text-lg md:text-2xl font-bold text-white">
+            <div className="bg-white/10 backdrop-blur-sm border border-white/20 rounded sm:rounded-lg px-1 py-0.5 sm:px-2 sm:py-1.5 md:px-4 md:py-3 min-w-[32px] sm:min-w-[44px] md:min-w-[60px]">
+              <span className="font-playfair text-sm sm:text-lg md:text-2xl font-bold text-white">
                 {String(item.value).padStart(2, '0')}
               </span>
             </div>
-            <span className="font-inter text-[7px] sm:text-[9px] md:text-xs text-white/70 uppercase tracking-wider mt-0.5 md:mt-1 block">
+            <span className="font-inter text-[6px] sm:text-[9px] md:text-xs text-white/70 uppercase tracking-wide mt-0.5 block">
               {item.label}
             </span>
           </div>
-          {index < 3 && <span className="text-white/40 text-sm sm:text-base md:text-2xl font-light">:</span>}
+          {index < 3 && <span className="text-white/40 text-xs sm:text-base md:text-2xl font-light">:</span>}
         </div>
       ))}
     </div>
@@ -128,7 +128,7 @@ const Hero = () => {
   };
 
   return (
-    <section id="home" className="relative min-h-screen flex items-center">
+    <section id="home" className="relative min-h-[100svh] flex items-center">
       {/* Background Slideshow */}
       {heroSlides.map((slide, index) => (
         <div
@@ -183,11 +183,11 @@ const Hero = () => {
       </div>
 
       {/* Content */}
-      <div className="relative z-10 container mx-auto px-4 lg:px-8 pt-20 pb-16 md:py-32 lg:py-40">
+      <div className="relative z-10 container mx-auto px-3 sm:px-4 lg:px-8 pt-16 pb-12 md:py-32 lg:py-40">
         <div className="max-w-4xl">
           {/* Tagline */}
           <p 
-            className="font-inter text-[10px] sm:text-sm md:text-base text-white/80 uppercase tracking-[0.12em] sm:tracking-[0.2em] mb-2 sm:mb-4 transition-all duration-700"
+            className="font-inter text-[9px] sm:text-sm md:text-base text-white/80 uppercase tracking-[0.1em] sm:tracking-[0.2em] mb-1 sm:mb-4 transition-all duration-700"
             style={{ 
               opacity: isLoaded ? 1 : 0,
               transform: isLoaded ? 'translateY(0)' : 'translateY(20px)',
@@ -199,7 +199,7 @@ const Hero = () => {
 
           {/* Headline */}
           <h1 
-            className="font-playfair text-[2rem] sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-white leading-[1.1] mb-3 sm:mb-6 transition-all duration-700"
+            className="font-playfair text-[1.75rem] sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-white leading-[1.05] mb-2 sm:mb-6 transition-all duration-700"
             style={{ 
               opacity: isLoaded ? 1 : 0,
               transform: isLoaded ? 'translateY(0)' : 'translateY(30px)',
@@ -212,7 +212,7 @@ const Hero = () => {
 
           {/* Subheadline */}
           <p 
-            className="font-inter text-sm sm:text-base lg:text-xl text-white/80 max-w-2xl mb-4 sm:mb-8 leading-relaxed transition-all duration-700"
+            className="font-inter text-xs sm:text-base lg:text-xl text-white/80 max-w-2xl mb-3 sm:mb-8 leading-snug transition-all duration-700"
             style={{ 
               opacity: isLoaded ? 1 : 0,
               transform: isLoaded ? 'translateY(0)' : 'translateY(30px)',
@@ -225,25 +225,25 @@ const Hero = () => {
 
           {/* Countdown Section */}
           <div 
-            className="mb-4 sm:mb-6 md:mb-10 transition-all duration-700"
+            className="mb-3 sm:mb-6 md:mb-10 transition-all duration-700"
             style={{ 
               opacity: isLoaded ? 1 : 0,
               transform: isLoaded ? 'translateY(0)' : 'translateY(30px)',
               transitionDelay: '400ms'
             }}
           >
-            <p className="font-inter text-[10px] sm:text-xs md:text-sm text-primary font-medium mb-1.5 sm:mb-2 md:mb-3 uppercase tracking-wider">
+            <p className="font-inter text-[9px] sm:text-xs md:text-sm text-primary font-medium mb-1 sm:mb-2 md:mb-3 uppercase tracking-wide">
               Akwamu Rising 2026: Academic Tour
             </p>
             <CountdownTimer />
-            <p className="font-inter text-[9px] sm:text-[10px] md:text-xs text-white/60 mt-1 sm:mt-1.5 md:mt-2">
+            <p className="font-inter text-[8px] sm:text-[10px] md:text-xs text-white/60 mt-0.5 sm:mt-1.5 md:mt-2">
               Johns Hopkins University &amp; Hampton University
             </p>
           </div>
 
           {/* CTAs */}
           <div 
-            className="flex flex-row flex-wrap gap-2 sm:gap-4 mb-6 sm:mb-8 md:mb-12 transition-all duration-700"
+            className="flex flex-row gap-2 sm:gap-4 mb-4 sm:mb-8 md:mb-12 transition-all duration-700"
             style={{ 
               opacity: isLoaded ? 1 : 0,
               transform: isLoaded ? 'translateY(0)' : 'translateY(30px)',
@@ -253,18 +253,18 @@ const Hero = () => {
             <Button 
               variant="gold" 
               size="default" 
-              className="text-sm sm:text-base px-4 sm:px-6 py-2 sm:py-3 shadow-lg hover:shadow-xl transition-shadow duration-300"
+              className="text-xs sm:text-base px-3 sm:px-6 py-1.5 sm:py-3 shadow-lg hover:shadow-xl transition-shadow duration-300"
               asChild
             >
-              <Link to="/what-we-do/events" className="flex items-center gap-2">
+              <Link to="/what-we-do/events" className="flex items-center gap-1.5">
                 View Events
-                <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                <ArrowRight className="w-3 h-3 sm:w-4 sm:h-4" />
               </Link>
             </Button>
             <Button 
               variant="outline" 
               size="default" 
-              className="text-sm sm:text-base px-4 sm:px-6 py-2 sm:py-3 border-white text-white bg-white/10 hover:bg-white/20 hover:border-white"
+              className="text-xs sm:text-base px-3 sm:px-6 py-1.5 sm:py-3 border-white text-white bg-white/10 hover:bg-white/20 hover:border-white"
               asChild
             >
               <Link to="/get-involved">Join the Journey</Link>
@@ -273,7 +273,7 @@ const Hero = () => {
 
           {/* Founder Quote Card */}
           <div 
-            className="flex items-center gap-2 sm:gap-4 cursor-pointer group transition-all duration-700"
+            className="flex items-center gap-2 sm:gap-4 cursor-pointer group transition-all duration-700 max-w-sm"
             style={{ 
               opacity: isLoaded ? 1 : 0,
               transform: isLoaded ? 'translateY(0)' : 'translateY(20px)',
@@ -284,13 +284,13 @@ const Hero = () => {
             <img
               src={founderImage}
               alt="Prince Anthony Bart-Appiah, Founder of TheBridgeZone Global"
-              className="w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full object-cover border-2 border-primary shadow-lg transition-transform duration-300 group-hover:scale-110 flex-shrink-0"
+              className="w-9 h-9 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full object-cover border-2 border-primary shadow-lg transition-transform duration-300 group-hover:scale-110 flex-shrink-0"
             />
-            <div>
-              <p className="font-playfair text-[11px] sm:text-xs md:text-sm text-white italic group-hover:text-primary/90 transition-colors duration-300 line-clamp-2">
+            <div className="min-w-0">
+              <p className="font-playfair text-[10px] sm:text-xs md:text-sm text-white italic group-hover:text-primary/90 transition-colors duration-300 line-clamp-2">
                 "History changes when brave people build bridges where the world built borders."
               </p>
-              <p className="font-inter text-[9px] sm:text-[10px] md:text-xs text-white/60 mt-0.5 sm:mt-1">
+              <p className="font-inter text-[8px] sm:text-[10px] md:text-xs text-white/60 mt-0.5">
                 Prince Anthony Bart-Appiah, Founder
               </p>
             </div>
