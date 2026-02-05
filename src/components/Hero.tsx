@@ -138,7 +138,7 @@ const Hero = () => {
             <Button 
               variant="outline" 
               size="xl" 
-              className="min-w-[180px] border-white/30 text-white hover:bg-white/10 hover:border-white/50"
+              className="min-w-[180px] border-white text-white bg-white/10 hover:bg-white/20 hover:border-white"
               asChild
             >
               <Link to="/get-involved">Join the Journey</Link>
