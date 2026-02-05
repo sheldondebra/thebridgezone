@@ -4,7 +4,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useToast } from '@/hooks/use-toast';
-import { Send, Loader2 } from 'lucide-react';
+import { Send, Loader2, CheckCircle } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 
 interface GeneralFormProps {
@@ -54,8 +54,8 @@ const GeneralForm = ({ defaultType = 'general', onClose }: GeneralFormProps) => 
       if (error) throw error;
 
       toast({
-        title: "Message Sent!",
-        description: "We'll get back to you within 24-48 hours.",
+        title: "✓ Message Sent Successfully!",
+        description: "Our team will be in touch shortly.",
       });
       setFormData({
         name: '',
