@@ -16,6 +16,7 @@ export default {
       fontFamily: {
         'playfair': ['Playfair Display', 'serif'],
         'inter': ['Inter', 'sans-serif'],
+        'montserrat': ['Inter', 'sans-serif'], // Alias for montserrat to use Inter
       },
       colors: {
         border: "hsl(var(--border))",
