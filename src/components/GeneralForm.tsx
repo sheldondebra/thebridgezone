@@ -53,8 +53,12 @@ const GeneralForm = ({ defaultType = 'general', onClose }: GeneralFormProps) => 
 
       if (error) throw error;
 
+      const successTitle = formData.type === 'donate' 
+        ? "✓ Donation Inquiry Received!" 
+        : "✓ Message Sent Successfully!";
+
       toast({
-        title: "✓ Message Sent Successfully!",
+        title: successTitle,
         description: "Our team will be in touch shortly.",
       });
       setFormData({
