@@ -104,11 +104,11 @@ const VideoSection = () => {
   };
 
   return (
-    <section ref={sectionRef} className="py-20 bg-muted">
-      <div className="container mx-auto px-4 lg:px-8">
+    <section ref={sectionRef} className="py-10 sm:py-20 bg-muted">
+      <div className="container mx-auto px-3 sm:px-4 lg:px-8">
         {/* Header */}
         <div 
-          className="mb-12 transition-all duration-700"
+          className="mb-6 sm:mb-12 transition-all duration-700"
           style={{ 
             opacity: isVisible ? 1 : 0,
             transform: isVisible ? 'translateY(0)' : 'translateY(20px)'
@@ -117,16 +117,16 @@ const VideoSection = () => {
           <p className="font-inter text-xs font-semibold text-primary uppercase tracking-widest">
             Watch & Learn
           </p>
-          <h2 className="font-playfair text-3xl md:text-4xl font-bold text-foreground mt-2">
+          <h2 className="font-playfair text-2xl sm:text-3xl md:text-4xl font-bold text-foreground mt-1 sm:mt-2">
             Featured Videos
           </h2>
-          <p className="font-inter text-muted-foreground mt-2 max-w-lg leading-relaxed">
+          <p className="font-inter text-sm sm:text-base text-muted-foreground mt-1 sm:mt-2 max-w-lg leading-relaxed">
             Experience our journey through captivating video content from across the diaspora.
           </p>
         </div>
 
         {/* Video Grid - Responsive layout */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
           {videoArticles.map((video, index) => (
             <a
               key={video.id}
@@ -142,7 +142,7 @@ const VideoSection = () => {
                 transitionDelay: `${(index % 4) * 100 + 200}ms`,
               }}
             >
-              <div className="aspect-video overflow-hidden relative bg-muted">
+              <div className="aspect-video overflow-hidden relative bg-muted rounded-t-lg sm:rounded-t-xl">
                 {video.source === 'instagram' && video.thumbnailUrl ? (
                   <img
                     src={video.thumbnailUrl}
@@ -166,24 +166,24 @@ const VideoSection = () => {
                 <div className="absolute inset-0 bg-black/30 group-hover:bg-black/50 transition-colors duration-300" />
                 
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="w-12 h-12 bg-primary rounded-full flex items-center justify-center shadow-lg transition-transform duration-300 group-hover:scale-110">
-                    <Play className="w-5 h-5 text-primary-foreground ml-0.5" fill="currentColor" />
+                  <div className="w-8 h-8 sm:w-12 sm:h-12 bg-primary rounded-full flex items-center justify-center shadow-lg transition-transform duration-300 group-hover:scale-110">
+                    <Play className="w-3 h-3 sm:w-5 sm:h-5 text-primary-foreground ml-0.5" fill="currentColor" />
                   </div>
                 </div>
                 
-                <div className="absolute top-2 right-2 bg-black/60 text-white px-2 py-0.5 rounded-md text-[10px] font-inter">
+                <div className="absolute top-1 right-1 sm:top-2 sm:right-2 bg-black/60 text-white px-1.5 sm:px-2 py-0.5 rounded text-[8px] sm:text-[10px] font-inter">
                   {video.source === 'instagram' ? 'Instagram' : 'TBZ'}
                 </div>
               </div>
               
-              <div className="p-4">
-                <h3 className="font-playfair text-sm font-bold text-foreground group-hover:text-primary transition-colors line-clamp-2 mb-1">
+              <div className="p-2 sm:p-4">
+                <h3 className="font-playfair text-xs sm:text-sm font-bold text-foreground group-hover:text-primary transition-colors line-clamp-2 mb-0.5 sm:mb-1">
                   {video.title}
                 </h3>
-                <p className="font-inter text-xs text-muted-foreground line-clamp-2 mb-2">
+                <p className="font-inter text-[10px] sm:text-xs text-muted-foreground line-clamp-2 mb-1 sm:mb-2 hidden sm:block">
                   {video.description}
                 </p>
-                <p className="text-primary font-inter text-xs font-medium">
+                <p className="text-primary font-inter text-[10px] sm:text-xs font-medium">
                   Watch Video
                 </p>
               </div>
