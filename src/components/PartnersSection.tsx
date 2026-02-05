@@ -46,10 +46,10 @@ const PartnersSection = () => {
   }, []);
 
   return (
-    <section ref={sectionRef} className="py-16 bg-background border-y border-border">
-      <div className="container mx-auto px-4 lg:px-8">
+    <section ref={sectionRef} className="py-8 sm:py-16 bg-background border-y border-border">
+      <div className="container mx-auto px-3 sm:px-4 lg:px-8">
         <div 
-          className="text-center mb-12 transition-all duration-700"
+          className="text-center mb-6 sm:mb-12 transition-all duration-700"
           style={{ 
             opacity: isVisible ? 1 : 0,
             transform: isVisible ? 'translateY(0)' : 'translateY(20px)'
@@ -58,16 +58,16 @@ const PartnersSection = () => {
           <p className="font-inter text-xs font-semibold text-primary uppercase tracking-widest">
             Trusted Partners
           </p>
-          <h2 className="font-playfair text-2xl md:text-3xl font-bold text-foreground mt-2">
+          <h2 className="font-playfair text-xl sm:text-2xl md:text-3xl font-bold text-foreground mt-1 sm:mt-2">
             Organizations We Work With
           </h2>
         </div>
 
-        <div className="flex flex-wrap justify-center items-center gap-8 md:gap-12 lg:gap-16">
+        <div className="grid grid-cols-2 sm:flex sm:flex-wrap justify-center items-center gap-4 sm:gap-8 md:gap-12 lg:gap-16">
           {partners.map((partner, index) => (
             <div
               key={partner.name}
-              className="group"
+              className="group flex flex-col items-center"
               style={{
                 opacity: isVisible ? 1 : 0,
                 transform: isVisible ? 'translateY(0)' : 'translateY(30px)',
@@ -75,14 +75,14 @@ const PartnersSection = () => {
                 transitionDelay: `${index * 100 + 200}ms`,
               }}
             >
-              <div className="w-28 h-28 md:w-32 md:h-32 lg:w-36 lg:h-36 flex items-center justify-center p-4 bg-card rounded-lg border border-border transition-all duration-300 group-hover:border-primary/30 group-hover:shadow-md">
+              <div className="w-20 h-20 sm:w-28 sm:h-28 md:w-32 md:h-32 lg:w-36 lg:h-36 flex items-center justify-center p-2 sm:p-4 bg-card rounded-lg border border-border transition-all duration-300 group-hover:border-primary/30 group-hover:shadow-md">
                 <img
                   src={partner.logo}
                   alt={partner.name}
                   className="max-w-full max-h-full object-contain grayscale group-hover:grayscale-0 transition-all duration-300"
                 />
               </div>
-              <p className="font-inter text-xs text-muted-foreground text-center mt-3">
+              <p className="font-inter text-[10px] sm:text-xs text-muted-foreground text-center mt-2 sm:mt-3 line-clamp-1">
                 {partner.name}
               </p>
             </div>
